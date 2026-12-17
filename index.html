@@ -1593,6 +1593,377 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </script>
 
+
+<!-- EVER AFTER — INDEPENDENT ENDING SCREEN -->
+
+<style>
+
+html {
+  background: #21040d;
+}
+
+/* The End navigation */
+
+.ending-gateway {
+  width: 100%;
+  padding: 65px 20px 80px;
+  text-align: center;
+  color: #f6dfa0;
+}
+
+.ending-ornament {
+  font-size: 16px;
+  letter-spacing: 12px;
+  opacity: .7;
+  margin-bottom: 22px;
+}
+
+.the-end-button {
+  display: inline-block;
+  padding: 12px 35px;
+  border: none;
+  background: transparent;
+  color: #f6dfa0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 6vw, 56px);
+  font-style: italic;
+  cursor: pointer;
+  transition:
+    text-shadow .6s ease,
+    transform .6s ease;
+  animation: endingPulse 3s ease-in-out infinite;
+}
+
+.the-end-button:hover {
+  transform: scale(1.05);
+  text-shadow: 0 0 25px #f6dfa0;
+}
+
+.ending-hint {
+  margin-top: 15px;
+  font-family: Georgia, serif;
+  font-size: 9px;
+  letter-spacing: 4px;
+  opacity: .6;
+}
+
+/* Story fade-out */
+
+#story.ending-fade-out {
+  opacity: 0 !important;
+  animation: none !important;
+  transition: opacity 1.5s ease;
+  pointer-events: none;
+}
+
+/* Independent ending screen */
+
+#final-reunion {
+  width: 100%;
+  min-height: 100svh;
+  margin: 0;
+  padding: 45px 15px;
+  box-sizing: border-box;
+  background: radial-gradient(
+    ellipse at center,
+    #8d1930 0%,
+    #650d20 50%,
+    #21040d 100%
+  );
+}
+
+#final-reunion[hidden] {
+  display: none !important;
+}
+
+#final-reunion.ending-arrival {
+  animation: endingArrival 2s ease both;
+}
+
+#final-reunion .reunion-stage {
+  width: min(78vw, 550px, 65svh);
+}
+
+/* Return to beginning */
+
+.return-beginning {
+  position: relative;
+  display: inline-block;
+  margin-top: 30px;
+  padding: 10px 15px;
+  border: none;
+  background: transparent;
+  color: #f6dfa0;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1.5s ease,
+    visibility 1.5s ease;
+}
+
+#final-reunion.is-joined .return-beginning {
+  opacity: .75;
+  visibility: visible;
+  transition-delay: 2.5s;
+}
+
+.return-beginning:hover {
+  opacity: 1 !important;
+  text-shadow: 0 0 15px #f6dfa0;
+}
+
+.the-end-button:focus-visible,
+.return-beginning:focus-visible {
+  outline: 1px solid #f6dfa0;
+  outline-offset: 6px;
+}
+
+/* Dark transition screen */
+
+.ending-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #21040d;
+  color: #f6dfa0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.ending-transition.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ending-transition-star {
+  font-size: 30px;
+  animation: endingPulse 2s ease-in-out infinite;
+}
+
+/* Animations */
+
+@keyframes endingPulse {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(246,223,160,.2);
+  }
+  50% {
+    text-shadow: 0 0 25px rgba(246,223,160,.8);
+  }
+}
+
+@keyframes endingArrival {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .ending-gateway {
+    padding: 45px 15px 65px;
+  }
+
+  #final-reunion {
+    padding: 35px 12px;
+  }
+
+  #final-reunion .reunion-stage {
+    width: 82vw;
+  }
+
+  .return-beginning {
+    font-size: 9px;
+  }
+
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .the-end-button,
+  .ending-transition-star,
+  #final-reunion.ending-arrival {
+    animation: none !important;
+  }
+
+  #story.ending-fade-out,
+  .ending-transition,
+  .return-beginning {
+    transition: none !important;
+  }
+
+}
+
+</style>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const story = document.getElementById("story");
+  const reunion = document.getElementById("final-reunion");
+
+  if (!story || !reunion) return;
+
+  if (document.getElementById("ending-gateway")) return;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  let transitioning = false;
+
+  /* Move the chibi section outside the story */
+
+  reunion.hidden = true;
+
+  document.body.appendChild(reunion);
+
+  /* Create The End button */
+
+  const gateway = document.createElement("div");
+
+  gateway.id = "ending-gateway";
+  gateway.className = "ending-gateway";
+
+  gateway.innerHTML = `
+    <div class="ending-ornament" aria-hidden="true">
+      ✧ ─── ✦ ─── ✧
+    </div>
+
+    <button
+      type="button"
+      class="the-end-button"
+      id="the-end-button"
+    >
+      The End
+    </button>
+
+    <div class="ending-hint">
+      TAP TO CONTINUE
+    </div>
+  `;
+
+  story.appendChild(gateway);
+
+  /* Create transition screen */
+
+  const transition = document.createElement("div");
+
+  transition.className = "ending-transition";
+
+  transition.setAttribute("aria-hidden", "true");
+
+  transition.innerHTML = `
+    <span class="ending-transition-star">✦</span>
+  `;
+
+  document.body.appendChild(transition);
+
+  /* Return to beginning button */
+
+  const returnButton = document.createElement("button");
+
+  returnButton.type = "button";
+
+  returnButton.className = "return-beginning";
+
+  returnButton.textContent = "RETURN TO THE BEGINNING";
+
+  reunion.appendChild(returnButton);
+
+  /* Enter independent ending screen */
+
+  function enterEnding() {
+
+    if (transitioning) return;
+
+    transitioning = true;
+
+    transition.classList.add("is-visible");
+
+    story.classList.add("ending-fade-out");
+
+    setTimeout(function () {
+
+      story.hidden = true;
+
+      reunion.hidden = false;
+
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant"
+      });
+
+      setTimeout(function () {
+
+        reunion.classList.add("ending-arrival");
+
+        transition.classList.remove("is-visible");
+
+        transitioning = false;
+
+        const heart = reunion.querySelector(".reunion-stage");
+
+        if (heart) {
+          heart.focus({ preventScroll: true });
+        }
+
+      }, reducedMotion ? 0 : 1000);
+
+    }, reducedMotion ? 0 : 1500);
+
+  }
+
+  /* Return to cover */
+
+  function returnToBeginning() {
+
+    if (transitioning) return;
+
+    transitioning = true;
+
+    transition.classList.add("is-visible");
+
+    setTimeout(function () {
+
+      window.location.reload();
+
+    }, reducedMotion ? 0 : 1500);
+
+  }
+
+  document
+    .getElementById("the-end-button")
+    .addEventListener("click", enterEnding);
+
+  returnButton.addEventListener(
+    "click",
+    returnToBeginning
+  );
+
+});
+
+</script>
+
 </body>
+
 
 </html>
