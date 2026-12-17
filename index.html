@@ -144,6 +144,39 @@
     object-position: center;
   }
 }
+    .cover {
+  transition: opacity 1.2s ease;
+}
+
+.cover.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.story {
+  animation: storyReveal 1.8s ease both;
+}
+
+@keyframes storyReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover {
+    transition: none;
+  }
+
+  .story {
+    animation: none;
+  }
+}
   </style>
 </head>
 
@@ -187,13 +220,23 @@
   </section>
 
   <script>
-    function enterStory() {
-      document.getElementById("cover").style.display = "none";
-      const story = document.getElementById("story");
+    <script>
+  function enterStory() {
+    const cover = document.getElementById("cover");
+    const story = document.getElementById("story");
+
+    if (cover.classList.contains("fade-out")) return;
+
+    cover.classList.add("fade-out");
+
+    setTimeout(() => {
+      cover.style.display = "none";
       story.hidden = false;
-      story.style.display = "grid";
+      story.style.display = "block";
       window.scrollTo(0, 0);
-    }
+    }, 1200);
+  }
+</script>
   </script>
 
 </body>
