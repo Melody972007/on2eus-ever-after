@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,12 +11,18 @@
       box-sizing: border-box;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     body {
       margin: 0;
       background: #650d20;
       color: #f6dfa0;
-      font-family: Georgia, serif;
+      font-family: Georgia, "Times New Roman", serif;
     }
+
+    /* COVER PAGE */
 
     .cover {
       min-height: 100svh;
@@ -23,6 +30,12 @@
       justify-content: center;
       align-items: center;
       overflow: hidden;
+      transition: opacity 1.2s ease;
+    }
+
+    .cover.fade-out {
+      opacity: 0;
+      pointer-events: none;
     }
 
     .artwork {
@@ -31,18 +44,6 @@
       aspect-ratio: 9 / 16;
       overflow: hidden;
     }
-
-    @media (max-width: 600px) {
-  .artwork {
-    width: 100vw;
-    height: 100svh;
-    aspect-ratio: auto;
-  }
-
-  .layer {
-    object-fit: cover;
-  }
-}
 
     .layer {
       position: absolute;
@@ -91,13 +92,57 @@
       background: rgba(246, 223, 160, 0.2);
     }
 
+    /* STORY PAGE */
+
     .story {
       min-height: 100svh;
-      display: grid;
-      place-content: center;
-      text-align: center;
-      padding: 30px;
+      background: #650d20;
+      padding: 35px 18px;
+      animation: storyReveal 1.8s ease both;
     }
+
+    .story-header {
+      text-align: center;
+      color: #f6dfa0;
+      padding: 20px 0 35px;
+      letter-spacing: 4px;
+      font-size: 11px;
+    }
+
+    .story-paper {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 35px 24px;
+      background: #f3e9d4;
+      color: #48272b;
+      border: 1px solid #c9a66b;
+      outline: 1px solid #c9a66b;
+      outline-offset: -7px;
+      box-shadow: 0 10px 40px #30000f55;
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    .story-paper p {
+      margin: 0 0 22px;
+    }
+
+    .ornament {
+      text-align: center;
+      color: #a47b40;
+      font-size: 23px;
+      margin: 20px 0 30px;
+    }
+
+    .story-footer {
+      text-align: center;
+      padding: 35px 0;
+      color: #f6dfa0;
+      font-style: italic;
+      font-size: 13px;
+    }
+
+    /* ANIMATIONS */
 
     @keyframes fadeIn {
       from {
@@ -119,68 +164,58 @@
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .layer, .enter-button {
-        animation: none;
+    @keyframes storyReveal {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
     }
+
+    /* MOBILE */
+
     @media (max-width: 600px) {
-  .cover {
-    width: 100%;
-    height: 100svh;
-    overflow: hidden;
-  }
+      .cover {
+        width: 100%;
+        height: 100svh;
+        overflow: hidden;
+      }
 
-  .artwork {
-    width: 100% !important;
-    height: 100svh !important;
-    aspect-ratio: auto !important;
-  }
+      .artwork {
+        width: 100%;
+        height: 100svh;
+        aspect-ratio: auto;
+      }
 
-  .layer {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center;
-  }
-}
-    .cover {
-  transition: opacity 1.2s ease;
-}
+      .layer {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
 
-.cover.fade-out {
-  opacity: 0;
-  pointer-events: none;
-}
+    @media (prefers-reduced-motion: reduce) {
+      .layer,
+      .enter-button,
+      .story {
+        animation: none;
+      }
 
-.story {
-  animation: storyReveal 1.8s ease both;
-}
+      .cover {
+        transition: none;
+      }
+    }
 
-@keyframes storyReveal {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cover {
-    transition: none;
-  }
-
-  .story {
-    animation: none;
-  }
-}
   </style>
 </head>
 
 <body>
+
+  <!-- COVER PAGE -->
 
   <main class="cover" id="cover">
 
@@ -202,7 +237,8 @@
         src="assets/Title_EVER_AFTER_MOBILE.png"
         alt="Ever After">
 
-      <button class="enter-button" onclick="enterStory()">
+      <button class="enter-button"
+        onclick="enterStory()">
         ENTER THE STORY
       </button>
 
@@ -210,33 +246,68 @@
 
   </main>
 
-  <section class="story" id="story" hidden
-    style="display: none;">
+  <!-- STORY PAGE -->
 
-    <p>CHAPTER I</p>
-    <h1>Once Upon a Time...</h1>
-    <p>The Prince & The Moonlight Knight</p>
+  <section class="story" id="story" hidden>
+
+    <header class="story-header">
+      ✦ ON2EUS PRESENTS ✦
+    </header>
+
+    <article class="story-paper">
+
+      <div class="ornament">
+        ✧ ─── ♔ ─── ✧
+      </div>
+
+      <p>
+        Căn phòng nhỏ chỉ rộng vẻn vẹn hơn 30 mét vuông.
+        Đồ trang trí hết sức hạn chế, sắp xếp tùy tiện,
+        trông qua không hề có chút dụng tâm nào.
+        Đèn trong phòng được tắt quá nửa, thậm chí
+        còn chẳng sáng bằng ánh trăng bên ngoài cửa sổ.
+      </p>
+
+      <p>
+        Choi Wooje hạ tầm mắt từ tấm rèm nhung đen
+        xuống tấm khăn trải bàn được thêu xen kẽ
+        những họa tiết kỳ quái. Dường như đó là hai
+        thứ cầu kỳ nhất trong căn phòng này.
+      </p>
+
+      <div class="ornament">
+        ✦
+      </div>
+
+    </article>
+
+    <footer class="story-footer">
+      Ever After — ON2EUS
+    </footer>
 
   </section>
 
+  <!-- JAVASCRIPT -->
+
   <script>
-    <script>
-  function enterStory() {
-    const cover = document.getElementById("cover");
-    const story = document.getElementById("story");
+    function enterStory() {
+      const cover = document.getElementById("cover");
+      const story = document.getElementById("story");
 
-    if (cover.classList.contains("fade-out")) return;
+      if (cover.classList.contains("fade-out")) return;
 
-    cover.classList.add("fade-out");
+      cover.classList.add("fade-out");
 
-    setTimeout(() => {
-      cover.style.display = "none";
-      story.hidden = false;
-      story.style.display = "block";
-      window.scrollTo(0, 0);
-    }, 1200);
-  }
-</script>
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      setTimeout(() => {
+        cover.hidden = true;
+        story.hidden = false;
+        window.scrollTo(0, 0);
+      }, reducedMotion ? 0 : 1200);
+    }
   </script>
 
 </body>
