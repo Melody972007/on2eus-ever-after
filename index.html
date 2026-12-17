@@ -1235,5 +1235,364 @@ window.addEventListener(
 
 </script>
 
+
+<!-- EVER AFTER — FINAL REUNION -->
+
+<style>
+
+.final-reunion {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 90svh;
+  padding: 65px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  text-align: center;
+  color: #f6dfa0;
+  background: radial-gradient(
+    ellipse at center,
+    #8d1930 0%,
+    #650d20 55%,
+    #390611 100%
+  );
+}
+
+.reunion-stage {
+  position: relative;
+  width: min(78%, 580px);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  overflow: visible;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.reunion-heart {
+  position: relative;
+  width: 100%;
+  animation: heartFloating 4s ease-in-out infinite;
+}
+
+.reunion-half {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition:
+    transform 2s cubic-bezier(.22,.61,.36,1),
+    filter 2s ease,
+    opacity 2s ease;
+  pointer-events: none;
+}
+
+.reunion-left {
+  position: relative;
+  transform: translate(-12%, -2%) rotate(-5deg);
+  opacity: 0.9;
+}
+
+.reunion-right {
+  position: absolute;
+  inset: 0;
+  transform: translate(12%, 2%) rotate(5deg);
+  opacity: 0.9;
+}
+
+/* Golden light */
+
+.reunion-glow {
+  position: absolute;
+  inset: -15%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 218, 143, .45),
+    rgba(255, 200, 100, .12) 45%,
+    transparent 70%
+  );
+  opacity: 0;
+  transform: scale(.7);
+  transition:
+    opacity 2s ease,
+    transform 2.5s ease;
+  pointer-events: none;
+}
+
+/* Floating stars */
+
+.reunion-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.reunion-star {
+  position: absolute;
+  color: #f6dfa0;
+  text-shadow: 0 0 12px #f6dfa0;
+  opacity: .25;
+  animation: reunionTwinkle 3s ease-in-out infinite;
+  transition: opacity 1.5s ease;
+}
+
+/* Ever After title */
+
+.reunion-title {
+  position: relative;
+  margin: 10px 0 25px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 7vw, 75px);
+  font-style: italic;
+  font-weight: normal;
+  line-height: 1.2;
+  color: #f6dfa0;
+  opacity: 0;
+  transform: translateY(15px);
+  transition:
+    opacity 1.8s ease,
+    transform 1.8s ease;
+  text-shadow: 0 0 25px rgba(246,223,160,.45);
+}
+
+/* Interaction button */
+
+.reunion-button {
+  position: relative;
+  padding: 14px 24px;
+  border: 1px solid #d9b574;
+  background: rgba(65, 0, 15, .4);
+  color: #f6dfa0;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition:
+    background .4s ease,
+    box-shadow .4s ease;
+}
+
+.reunion-button:hover {
+  background: rgba(246,223,160,.15);
+  box-shadow: 0 0 25px rgba(246,223,160,.2);
+}
+
+.reunion-button:focus-visible,
+.reunion-stage:focus-visible {
+  outline: 2px solid #f6dfa0;
+  outline-offset: 6px;
+}
+
+/* Joined heart */
+
+.final-reunion.is-joined .reunion-half {
+  transform: translate(0, 0) rotate(0deg);
+  opacity: 1;
+  filter: drop-shadow(
+    0 0 12px rgba(255,220,150,.25)
+  );
+}
+
+.final-reunion.is-joined .reunion-glow {
+  opacity: 1;
+  transform: scale(1.2);
+  transition-delay: .8s;
+}
+
+.final-reunion.is-joined .reunion-title {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 1.5s;
+}
+
+.final-reunion.is-joined .reunion-star {
+  opacity: 1;
+}
+
+/* Animations */
+
+@keyframes heartFloating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes reunionTwinkle {
+  0%, 100% {
+    transform: scale(.7);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .final-reunion {
+    min-height: 85svh;
+    padding: 45px 12px;
+  }
+
+  .reunion-stage {
+    width: 82%;
+  }
+
+  .reunion-title {
+    font-size: 44px;
+  }
+
+  .reunion-button {
+    padding: 12px 18px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .final-reunion *,
+  .final-reunion *::before,
+  .final-reunion *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
+</style>
+
+<template id="reunion-template">
+
+  <section class="final-reunion" id="final-reunion">
+
+    <div class="reunion-stars" aria-hidden="true"></div>
+
+    <button
+      type="button"
+      class="reunion-stage"
+      aria-label="Bring the two hearts together"
+      aria-pressed="false"
+    >
+
+      <div class="reunion-glow"></div>
+
+      <div class="reunion-heart">
+
+        <img
+          class="reunion-half reunion-left"
+          src="assets/chibi-left.png"
+          alt="The Prince"
+          loading="lazy"
+        >
+
+        <img
+          class="reunion-half reunion-right"
+          src="assets/chibi-right.png"
+          alt="The Knight"
+          loading="lazy"
+        >
+
+      </div>
+
+    </button>
+
+    <h2 class="reunion-title">
+      Ever After
+    </h2>
+
+    <button
+      type="button"
+      class="reunion-button"
+      aria-pressed="false"
+    >
+      BRING THEM TOGETHER
+    </button>
+
+  </section>
+
+</template>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const story = document.getElementById("story");
+  const template = document.getElementById("reunion-template");
+
+  if (!story || !template) return;
+  if (document.getElementById("final-reunion")) return;
+
+  story.appendChild(
+    template.content.cloneNode(true)
+  );
+
+  const reunion = document.getElementById("final-reunion");
+
+  const stage = reunion.querySelector(".reunion-stage");
+  const button = reunion.querySelector(".reunion-button");
+  const stars = reunion.querySelector(".reunion-stars");
+
+  /* Create decorative stars */
+
+  for (let i = 0; i < 32; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "reunion-star";
+    star.textContent = i % 3 === 0 ? "✧" : "✦";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.fontSize =
+      (7 + Math.random() * 13) + "px";
+
+    star.style.animationDelay =
+      (Math.random() * 4) + "s";
+
+    star.style.animationDuration =
+      (2 + Math.random() * 3) + "s";
+
+    stars.appendChild(star);
+
+  }
+
+  /* Join or replay */
+
+  function toggleReunion() {
+
+    const joined = reunion.classList.toggle("is-joined");
+
+    button.textContent = joined
+      ? "REPLAY"
+      : "BRING THEM TOGETHER";
+
+    button.setAttribute("aria-pressed", String(joined));
+    stage.setAttribute("aria-pressed", String(joined));
+
+  }
+
+  stage.addEventListener("click", toggleReunion);
+  button.addEventListener("click", toggleReunion);
+
+});
+
+</script>
+
 </body>
+
 </html>
