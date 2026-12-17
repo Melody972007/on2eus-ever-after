@@ -2458,7 +2458,162 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </script>
 
+
+<!-- EVER AFTER — MAGICAL STORY BACKGROUND -->
+
+<style>
+
+#story {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Background star layer */
+
+.story-starlight {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Individual golden stars */
+
+.story-star {
+  position: absolute;
+  display: block;
+  color: #f6dfa0;
+  line-height: 1;
+  opacity: .3;
+  text-shadow:
+    0 0 5px rgba(246,223,160,.7),
+    0 0 15px rgba(246,223,160,.3);
+  animation: storyStarTwinkle
+    var(--duration) ease-in-out infinite;
+  animation-delay: var(--delay);
+  will-change: opacity, transform;
+}
+
+/* Gentle twinkling */
+
+@keyframes storyStarTwinkle {
+
+  0%, 100% {
+    opacity: .15;
+    transform: scale(.75);
+  }
+
+  50% {
+    opacity: .85;
+    transform: scale(1.2);
+  }
+
+}
+
+/* Small golden particles */
+
+.story-star.is-dust {
+  border-radius: 50%;
+  background: #f6dfa0;
+  box-shadow: 0 0 6px #f6dfa0;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .story-star {
+    text-shadow: 0 0 6px rgba(246,223,160,.6);
+  }
+
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .story-star {
+    animation: none !important;
+    opacity: .4;
+  }
+
+}
+
+</style>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const story = document.getElementById("story");
+
+  if (!story) return;
+
+  if (story.querySelector(".story-starlight")) return;
+
+  const starlight = document.createElement("div");
+
+  starlight.className = "story-starlight";
+  starlight.setAttribute("aria-hidden", "true");
+
+  story.prepend(starlight);
+
+  const isMobile = window.matchMedia(
+    "(max-width: 600px)"
+  ).matches;
+
+  const starCount = isMobile ? 45 : 85;
+
+  for (let i = 0; i < starCount; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "story-star";
+
+    const isDust = i % 3 === 0;
+
+    if (isDust) {
+
+      star.classList.add("is-dust");
+
+      const size = 1 + Math.random() * 2;
+
+      star.style.width = size + "px";
+      star.style.height = size + "px";
+
+    } else {
+
+      star.textContent = i % 4 === 0 ? "✧" : "✦";
+
+      star.style.fontSize =
+        (5 + Math.random() * 11) + "px";
+
+    }
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.setProperty(
+      "--duration",
+      (2.5 + Math.random() * 4) + "s"
+    );
+
+    star.style.setProperty(
+      "--delay",
+      (-Math.random() * 6) + "s"
+    );
+
+    starlight.appendChild(star);
+
+  }
+
+});
+
+</script>
+
 </body>
+
 
 
 
