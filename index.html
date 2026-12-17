@@ -1324,40 +1324,7 @@ body.effects-paused .secret-arrow {
 
 </style>
 
-
-<style>
-
-.soundtrack-player {
-  width: 100%;
-  height: 152px;
-  min-height: 152px;
-  margin-top: 22px;
-  aspect-ratio: auto;
-  background: transparent;
-  border: none;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.soundtrack-player iframe {
-  display: block;
-  width: 100%;
-  height: 152px;
-  min-height: 152px;
-  border: none;
-  border-radius: 12px;
-}
-
-.ending-soundtrack {
-  width: min(100%, 440px);
-  padding-left: 0;
-  padding-right: 0;
-}
-
-</style>
-
 </head>
-
 
 <body>
 
@@ -1924,11 +1891,11 @@ body.effects-paused .secret-arrow {
 
     <a
       class="soundtrack-link"
-      href="https://open.spotify.com/track/62oJI8qLl1kFx77NQiCFo7"
+      href="https://www.youtube.com/watch?v=rCKzH0VPVMM"
       target="_blank"
       rel="noopener noreferrer"
     >
-      Listen on Spotify ↗
+      Listen on YouTube ↗
     </a>
 
   </section>
@@ -2884,25 +2851,22 @@ function stopSoundtrack() {
 
 }
 
-
 function playSoundtrack() {
 
-  const iframe = document.createElement("iframe");
+  const iframe =
+    document.createElement("iframe");
 
   iframe.src =
-    "https://open.spotify.com/embed/track/62oJI8qLl1kFx77NQiCFo7?theme=0";
+    "https://www.youtube-nocookie.com/embed/rCKzH0VPVMM?autoplay=1&playsinline=1&rel=0";
 
   iframe.title =
     "Kỵ Sĩ Và Ánh Sao — Đông Nhi";
 
-  iframe.width = "100%";
-  iframe.height = "152";
-
-  iframe.style.border = "0";
-  iframe.style.borderRadius = "12px";
-
   iframe.allow =
-    "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    "autoplay; encrypted-media; picture-in-picture; fullscreen";
+
+  iframe.referrerPolicy =
+    "strict-origin-when-cross-origin";
 
   iframe.allowFullscreen = true;
 
@@ -2913,7 +2877,7 @@ function playSoundtrack() {
   musicPlaying = true;
 
   musicButton.textContent =
-    "✦ CLOSE SOUNDTRACK";
+    "■  CLOSE SOUNDTRACK";
 
   musicButton.setAttribute(
     "aria-expanded",
