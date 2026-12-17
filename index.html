@@ -1346,7 +1346,49 @@ body.effects-paused .secret-arrow {
 
 </style>
 
+
+<style>
+
+.story-back-button {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 90;
+
+  padding: 10px 14px;
+  background: rgba(65, 5, 20, 0.85);
+  border: 1px solid rgba(217, 181, 116, 0.6);
+  border-radius: 3px;
+
+  color: #f6dfa0;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.story-back-button:hover {
+  background: #650d20;
+  border-color: #f6dfa0;
+}
+
+@media (max-width: 600px) {
+  .story-back-button {
+    top: 12px;
+    left: 10px;
+    font-size: 9px;
+    padding: 9px 11px;
+    letter-spacing: 1px;
+  }
+}
+
+</style>
+
 </head>
+
 
 
 <body>
@@ -3109,5 +3151,37 @@ updateVisibility();
 
 </script>
 
+
+<script>
+
+const storyBackButton = document.createElement("button");
+
+storyBackButton.id = "storyBackButton";
+storyBackButton.className = "story-back-button";
+storyBackButton.type = "button";
+storyBackButton.textContent = "← RETURN TO THE BEGINNING";
+
+document.getElementById("story").prepend(storyBackButton);
+
+storyBackButton.addEventListener("click", async () => {
+
+  if (transitioning) return;
+
+  saveReadingPosition();
+
+  await changeScreen(
+    story,
+    cover,
+    "cover",
+    () => {
+      resumeButton.hidden = !getSavedPosition();
+    }
+  );
+
+});
+
+</script>
+
 </body>
+
 </html>
