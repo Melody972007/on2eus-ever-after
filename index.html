@@ -1509,7 +1509,68 @@ body.effects-paused .secret-arrow {
 
 </style>
 
-</head>
+
+<style>
+
+/* EVER AFTER — BRAND IDENTITY */
+
+.story-brand-logo {
+  display: block;
+  width: 65px;
+  height: auto;
+  margin: 0 auto 18px;
+  filter: drop-shadow(
+    0 0 12px rgba(246, 223, 160, 0.4)
+  );
+}
+
+.secret-seal-logo {
+  display: block;
+  width: 58%;
+  height: 58%;
+  object-fit: contain;
+  margin: auto;
+  pointer-events: none;
+  filter: drop-shadow(
+    0 0 8px rgba(246, 223, 160, 0.5)
+  );
+}
+
+.secret-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.secret-seal::before,
+.secret-seal::after {
+  pointer-events: none;
+}
+
+.credits-brand-logo {
+  display: block;
+  width: 48px;
+  height: auto;
+  margin: 0 auto 18px;
+  filter: drop-shadow(
+    0 0 10px rgba(246, 223, 160, 0.3)
+  );
+}
+
+@media (max-width: 600px) {
+
+  .story-brand-logo {
+    width: 48px;
+  }
+
+  .credits-brand-logo {
+    width: 38px;
+  }
+
+}
+
+</style>
+
 
 
 
@@ -1627,9 +1688,19 @@ body.effects-paused .secret-arrow {
 
 <main class="story" id="story" hidden>
 
-  <header class="story-header">
-    ✦ ON2EUS PRESENTS ✦
-  </header>
+  
+<header class="story-header">
+
+  <img
+    class="story-brand-logo"
+    src="assets/moon-thunder.png"
+    alt="ON2EUS"
+  >
+
+  <div>✦ ON2EUS PRESENTS ✦</div>
+
+</header>
+
 
   <article class="story-paper">
 
@@ -1942,14 +2013,20 @@ body.effects-paused .secret-arrow {
           aria-hidden="true"
         ></div>
 
-        <button
-          type="button"
-          class="secret-seal"
-          id="secretSeal"
-          aria-label="Open the secret ending"
-        >
-          ✦
-        </button>
+        
+<button
+  type="button"
+  class="secret-seal"
+  id="secretSeal"
+  aria-label="Open the secret ending"
+>
+  <img
+    class="secret-seal-logo"
+    src="assets/moon-thunder.png"
+    alt=""
+  >
+</button>
+
 
       </div>
 
@@ -2021,9 +2098,17 @@ body.effects-paused .secret-arrow {
 
   </button>
 
-  <h2 class="reunion-title">
-    Ever After
-  </h2>
+  
+<h2 class="reunion-title">
+
+  <img
+    class="ending-title-artwork"
+    src="assets/title-desktop.png"
+    alt="Ever After"
+  >
+
+</h2>
+
 
   <button
     type="button"
@@ -2098,9 +2183,17 @@ body.effects-paused .secret-arrow {
     hidden
   >
 
-    <div class="credits-name">
-      EVER AFTER — ON2EUS
-    </div>
+    
+<img
+  class="credits-brand-logo"
+  src="assets/moon-thunder.png"
+  alt="ON2EUS"
+>
+
+<div class="credits-name">
+  EVER AFTER — ON2EUS
+</div>
+
 
     <div>
       An Interactive Fairytale
