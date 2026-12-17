@@ -2612,7 +2612,251 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </script>
 
+
+<!-- EVER AFTER — ENHANCED STARLIGHT & CINEMATIC TRANSITIONS -->
+
+<style>
+
+/* Brighter and denser starlight */
+
+#story .story-star {
+  color: #ffe6a8;
+  text-shadow:
+    0 0 5px rgba(255,230,168,.9),
+    0 0 12px rgba(246,223,160,.55);
+  animation-name: enhancedStarTwinkle;
+}
+
+#story .story-star.is-dust {
+  background: #ffe6a8;
+  box-shadow: 0 0 7px #f6dfa0;
+}
+
+@keyframes enhancedStarTwinkle {
+
+  0%, 100% {
+    opacity: .25;
+    transform: scale(.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+
+}
+
+/* Cinematic cover transition */
+
+#cover.cinematic-leaving {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 1.5s ease !important;
+}
+
+/* Story entrance */
+
+#story.cinematic-arrival {
+  animation: cinematicStoryArrival 2s ease both;
+}
+
+@keyframes cinematicStoryArrival {
+
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+/* Consistent transition star */
+
+.ending-transition-star {
+  color: #f6dfa0;
+  font-size: 30px;
+  text-shadow:
+    0 0 15px rgba(246,223,160,.7),
+    0 0 35px rgba(246,223,160,.4);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #story .story-star {
+    animation: none !important;
+    opacity: .5;
+  }
+
+  #cover.cinematic-leaving {
+    transition: none !important;
+  }
+
+  #story.cinematic-arrival {
+    animation: none !important;
+  }
+
+}
+
+</style>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const cover = document.getElementById("cover");
+  const story = document.getElementById("story");
+
+  if (!cover || !story) return;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  /* PART 1 — Increase the number of stars */
+
+  const starlight = story.querySelector(".story-starlight");
+
+  if (starlight) {
+
+    starlight.replaceChildren();
+
+    const isMobile = window.matchMedia(
+      "(max-width: 600px)"
+    ).matches;
+
+    const starCount = isMobile ? 140 : 240;
+
+    for (let i = 0; i < starCount; i++) {
+
+      const star = document.createElement("span");
+
+      star.className = "story-star";
+
+      const isDust = i % 3 === 0;
+
+      if (isDust) {
+
+        star.classList.add("is-dust");
+
+        const size = 1 + Math.random() * 2.5;
+
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+
+      } else {
+
+        star.textContent =
+          i % 4 === 0 ? "✧" : "✦";
+
+        const size = i % 8 === 0
+          ? 15 + Math.random() * 8
+          : 5 + Math.random() * 10;
+
+        star.style.fontSize = size + "px";
+
+      }
+
+      star.style.left = Math.random() * 100 + "%";
+      star.style.top = Math.random() * 100 + "%";
+
+      star.style.setProperty(
+        "--duration",
+        (2.5 + Math.random() * 4) + "s"
+      );
+
+      star.style.setProperty(
+        "--delay",
+        (-Math.random() * 7) + "s"
+      );
+
+      starlight.appendChild(star);
+
+    }
+
+  }
+
+  /* PART 2 — Cinematic entrance */
+
+  const enterButton =
+    cover.querySelector(".enter-button");
+
+  const transition =
+    document.querySelector(".ending-transition");
+
+  if (!enterButton || !transition) return;
+
+  let entering = false;
+
+  function cinematicEnter(event) {
+
+    if (event) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+
+    if (entering) return;
+
+    entering = true;
+
+    enterButton.disabled = true;
+
+    /* Fade to the dark screen */
+
+    transition.classList.add("is-visible");
+
+    cover.classList.add("cinematic-leaving");
+
+    setTimeout(function () {
+
+      /* Switch from cover to story */
+
+      cover.hidden = true;
+      story.hidden = false;
+
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant"
+      });
+
+      /* Hold the magical transition */
+
+      setTimeout(function () {
+
+        story.classList.add("cinematic-arrival");
+
+        transition.classList.remove("is-visible");
+
+        entering = false;
+
+      }, reducedMotion ? 0 : 1000);
+
+    }, reducedMotion ? 0 : 1500);
+
+  }
+
+  /* Replace the old entrance interaction */
+
+  enterButton.removeAttribute("onclick");
+
+  enterButton.addEventListener(
+    "click",
+    cinematicEnter,
+    true
+  );
+
+});
+
+</script>
+
 </body>
+
 
 
 
