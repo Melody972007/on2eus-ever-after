@@ -18,7 +18,10 @@
 <meta property="og:image" content="https://solariaofsoleil.github.io/on2eus-ever-after/assets/background-desktop.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23650d20'/%3E%3Cpath d='M32 5 L38 26 L59 32 L38 38 L32 59 L26 38 L5 32 L26 26Z' fill='%23f6dfa0'/%3E%3C/svg%3E">
+
+<link rel="icon" type="image/png" href="assets/moon-thunder.png">
+<link rel="preload" as="image" href="assets/moon-thunder.png">
+
 
 <style>
 
@@ -1442,7 +1445,69 @@ body.effects-paused .secret-arrow {
 
 </style>
 
+
+<style>
+
+/* MOON & THUNDER TRANSITION LOGO */
+
+.transition-logo {
+  display: block;
+  width: 110px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+
+  filter: drop-shadow(
+    0 0 18px rgba(255, 210, 100, 0.65)
+  );
+}
+
+.ending-transition.is-visible .transition-logo {
+  animation: moonThunderPulse 2s ease-in-out infinite;
+}
+
+@keyframes moonThunderPulse {
+
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.75;
+
+    filter: drop-shadow(
+      0 0 10px rgba(255, 210, 100, 0.35)
+    );
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+
+    filter: drop-shadow(
+      0 0 30px rgba(255, 210, 100, 0.85)
+    );
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .transition-logo {
+    width: 85px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ending-transition.is-visible .transition-logo {
+    animation: none;
+  }
+
+}
+
+</style>
+
 </head>
+
 
 
 
@@ -2065,6 +2130,7 @@ body.effects-paused .secret-arrow {
 </main>
 
 
+
 <!-- CINEMATIC TRANSITION OVERLAY -->
 
 <div
@@ -2072,10 +2138,14 @@ body.effects-paused .secret-arrow {
   id="screenTransition"
   aria-hidden="true"
 >
-  <span class="ending-transition-star">
-    ✦
-  </span>
+  <img
+    class="transition-logo"
+    src="assets/moon-thunder.png"
+    alt=""
+    decoding="async"
+  >
 </div>
+
 
 
 <!-- ========================================
