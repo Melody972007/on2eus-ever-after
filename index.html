@@ -1387,7 +1387,63 @@ body.effects-paused .secret-arrow {
 
 </style>
 
+
+<style>
+
+.ending-title-artwork {
+  display: block;
+  width: min(75vw, 440px);
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(
+    0 0 12px rgba(246, 223, 160, 0.25)
+  );
+}
+
+.final-reunion .return-beginning {
+  display: block;
+  width: fit-content;
+
+  padding: 10px 14px;
+
+  background: rgba(65, 5, 20, 0.35);
+  border: 1px solid rgba(217, 181, 116, 0.6);
+  border-radius: 3px;
+
+  color: #f6dfa0;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+
+  backdrop-filter: blur(2px);
+  cursor: pointer;
+
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.final-reunion .return-beginning:hover {
+  background: rgba(65, 5, 20, 0.55);
+  border-color: #f6dfa0;
+}
+
+@media (max-width: 600px) {
+
+  .ending-title-artwork {
+    width: min(80vw, 360px);
+  }
+
+  .final-reunion .return-beginning {
+    font-size: 9px;
+    padding: 9px 11px;
+    letter-spacing: 1px;
+  }
+
+}
+
+</style>
+
 </head>
+
 
 
 
@@ -2003,7 +2059,7 @@ body.effects-paused .secret-arrow {
     id="returnButton"
     hidden
   >
-    RETURN TO THE BEGINNING
+    ← RETURN TO THE BEGINNING
   </button>
 
 </main>
@@ -3182,6 +3238,81 @@ storyBackButton.addEventListener("click", async () => {
 
 </script>
 
+
+<script>
+
+const endingTitle = document.querySelector(".reunion-title");
+const endingTitleImage = new Image();
+
+endingTitleImage.onload = function () {
+
+  const canvas = document.createElement("canvas");
+
+  canvas.width = endingTitleImage.naturalWidth;
+  canvas.height = endingTitleImage.naturalHeight;
+
+  const ctx = canvas.getContext("2d");
+
+  ctx.drawImage(endingTitleImage, 0, 0);
+
+  const pixels = ctx.getImageData(
+    0, 0, canvas.width, canvas.height
+  ).data;
+
+  let left = canvas.width;
+  let right = -1;
+  let top = canvas.height;
+  let bottom = -1;
+
+  for (let y = 0; y < canvas.height; y++) {
+    for (let x = 0; x < canvas.width; x++) {
+
+      const alpha =
+        pixels[(y * canvas.width + x) * 4 + 3];
+
+      if (alpha > 0) {
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+        top = Math.min(top, y);
+        bottom = Math.max(bottom, y);
+      }
+
+    }
+  }
+
+  if (right < left || bottom < top) return;
+
+  const cropped = document.createElement("canvas");
+
+  cropped.width = right - left + 1;
+  cropped.height = bottom - top + 1;
+
+  cropped.getContext("2d").drawImage(
+    canvas,
+    left, top,
+    cropped.width, cropped.height,
+    0, 0,
+    cropped.width, cropped.height
+  );
+
+  const img = document.createElement("img");
+
+  img.src = cropped.toDataURL("image/png");
+  img.alt = "Ever After";
+  img.className = "ending-title-artwork";
+
+  endingTitle.replaceChildren(img);
+
+};
+
+if (endingTitle) {
+  endingTitleImage.src =
+    "assets/Title_EVER_AFTER_MOBILE.png";
+}
+
+</script>
+
 </body>
+
 
 </html>
