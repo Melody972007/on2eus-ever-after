@@ -2,313 +2,804 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EVER AFTER | ON2EUS</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVER AFTER | ON2EUS</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
 
-    [hidden] {
-      display: none !important;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      background: #650d20;
-      color: #f6dfa0;
-      font-family: Georgia, "Times New Roman", serif;
-    }
+[hidden] {
+  display: none !important;
+}
 
-    /* COVER PAGE */
+body {
+  margin: 0;
+  background: #650d20;
+  color: #f6dfa0;
+  font-family: Georgia, "Times New Roman", serif;
+}
 
-    .cover {
-      min-height: 100svh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      transition: opacity 1.2s ease;
-    }
+/* =========================
+   COVER PAGE
+========================= */
 
-    .cover.fade-out {
-      opacity: 0;
-      pointer-events: none;
-    }
+.cover {
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: opacity 1.2s ease;
+}
 
-    .artwork {
-      position: relative;
-      width: min(100vw, 56.25svh);
-      aspect-ratio: 9 / 16;
-      overflow: hidden;
-    }
+.cover.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
 
-    .layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-    }
+.artwork {
+  position: relative;
+  width: min(100vw, 56.25svh);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+}
 
-    .background {
-      animation: fadeIn 1.5s ease both;
-    }
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
 
-    .oner {
-      animation: fadeIn 1.8s ease 0.8s both;
-    }
+.background {
+  animation: fadeIn 1.5s ease both;
+}
 
-    .zeus {
-      animation: fadeIn 1.8s ease 1.6s both;
-    }
+.oner {
+  animation: fadeIn 1.8s ease 0.8s both;
+}
 
-    .title {
-      animation: revealTitle 2s ease 2.4s both;
-    }
+.zeus {
+  animation: fadeIn 1.8s ease 1.6s both;
+}
 
-    .enter-button {
-      position: absolute;
-      bottom: 17%;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 12px 20px;
-      border: 1px solid #f6dfa0;
-      background: rgba(80, 0, 15, 0.35);
-      color: #f6dfa0;
-      font-family: Georgia, serif;
-      font-size: 11px;
-      letter-spacing: 3px;
-      white-space: nowrap;
-      cursor: pointer;
-      animation: fadeIn 1.5s ease 4s both;
-      transition: background 0.4s;
-    }
+.title {
+  animation: revealTitle 2s ease 2.4s both;
+}
 
-    .enter-button:hover {
-      background: rgba(246, 223, 160, 0.2);
-    }
+.enter-button {
+  position: absolute;
+  bottom: 17%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  border: 1px solid #f6dfa0;
+  background: rgba(80, 0, 15, 0.35);
+  color: #f6dfa0;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: fadeIn 1.5s ease 4s both;
+  transition: background 0.4s;
+}
 
-    /* STORY PAGE */
+.enter-button:hover {
+  background: rgba(246, 223, 160, 0.2);
+}
 
-    .story {
-      min-height: 100svh;
-      background: #650d20;
-      padding: 35px 18px;
-      animation: storyReveal 1.8s ease both;
-    }
+/* =========================
+   READING PROGRESS
+========================= */
 
-    .story-header {
-      text-align: center;
-      color: #f6dfa0;
-      padding: 20px 0 35px;
-      letter-spacing: 4px;
-      font-size: 11px;
-    }
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 100;
+  background: rgba(255,255,255,0.08);
+}
 
-    .story-paper {
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 35px 24px;
-      background: #f3e9d4;
-      color: #48272b;
-      border: 1px solid #c9a66b;
-      outline: 1px solid #c9a66b;
-      outline-offset: -7px;
-      box-shadow: 0 10px 40px #30000f55;
-      font-size: 17px;
-      line-height: 1.9;
-    }
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: #e8c77f;
+  transition: width 0.15s linear;
+}
 
-    .story-paper p {
-      margin: 0 0 22px;
-    }
+/* =========================
+   STORY PAGE
+========================= */
 
-    .ornament {
-      text-align: center;
-      color: #a47b40;
-      font-size: 23px;
-      margin: 20px 0 30px;
-    }
+.story {
+  min-height: 100svh;
+  background: #650d20;
+  padding: 35px 18px;
+  animation: storyReveal 1.8s ease both;
+}
 
-    .story-footer {
-      text-align: center;
-      padding: 35px 0;
-      color: #f6dfa0;
-      font-style: italic;
-      font-size: 13px;
-    }
+.story-header {
+  text-align: center;
+  color: #f6dfa0;
+  padding: 20px 0 35px;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
 
-    /* ANIMATIONS */
+.story-paper {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 35px 24px;
+  background: #f3e9d4;
+  color: #48272b;
+  border: 1px solid #c9a66b;
+  outline: 1px solid #c9a66b;
+  outline-offset: -7px;
+  box-shadow: 0 10px 40px #30000f55;
+  font-size: 17px;
+  line-height: 1.9;
+}
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
+.story-paper p {
+  margin: 0 0 22px;
+}
 
-    @keyframes revealTitle {
-      from {
-        opacity: 0;
-        filter: brightness(1.8);
-      }
-      to {
-        opacity: 1;
-        filter: brightness(1);
-      }
-    }
+.ornament {
+  text-align: center;
+  color: #a47b40;
+  font-size: 23px;
+  margin: 20px 0 30px;
+}
 
-    @keyframes storyReveal {
-      from {
-        opacity: 0;
-        transform: translateY(15px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+.dialogue {
+  text-align: center;
+  font-style: italic;
+  padding: 15px 0;
+}
 
-    /* MOBILE */
+.story-footer {
+  text-align: center;
+  padding: 35px 0;
+  color: #f6dfa0;
+  font-style: italic;
+  font-size: 13px;
+}
 
-    @media (max-width: 600px) {
-      .cover {
-        width: 100%;
-        height: 100svh;
-        overflow: hidden;
-      }
+.reveal {
+  opacity: 1;
+}
 
-      .artwork {
-        width: 100%;
-        height: 100svh;
-        aspect-ratio: auto;
-      }
+.reveal.waiting {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s ease,
+              transform 0.9s ease;
+}
 
-      .layer {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-      }
-    }
+.reveal.waiting.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-    @media (prefers-reduced-motion: reduce) {
-      .layer,
-      .enter-button,
-      .story {
-        animation: none;
-      }
+/* =========================
+   TAROT CARDS
+========================= */
 
-      .cover {
-        transition: none;
-      }
-    }
+.tarot-section {
+  max-width: 700px;
+  margin: 50px auto;
+  text-align: center;
+}
 
-  </style>
+.section-label {
+  color: #f6dfa0;
+  font-size: 11px;
+  letter-spacing: 3px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.tarot-grid {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.tarot-card {
+  display: block;
+  position: relative;
+  width: 42%;
+  max-width: 230px;
+  aspect-ratio: 2 / 3.4;
+  perspective: 1200px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.tarot-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(.2,.7,.3,1);
+}
+
+.tarot-card.flipped .tarot-inner {
+  transform: rotateY(180deg);
+}
+
+.tarot-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tarot-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 12px #20000880);
+}
+
+.tarot-front {
+  transform: rotateY(180deg);
+}
+
+.tarot-hint {
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+  color: #f6dfa0;
+}
+
+/* =========================
+   MEMORY FILM STRIPS
+========================= */
+
+.memory-section {
+  max-width: 700px;
+  margin: 50px auto;
+  text-align: center;
+}
+
+.film-window {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  background: #210810;
+  padding: 0 10px;
+  border-top: 1px solid #b99450;
+  border-bottom: 1px solid #b99450;
+}
+
+.film-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.film-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  animation: filmMove 18s linear infinite;
+  animation-play-state: paused;
+}
+
+.memory-section.visible .film-column {
+  animation-play-state: running;
+}
+
+.film-column:nth-child(even) {
+  animation-direction: reverse;
+  animation-duration: 22s;
+}
+
+.film-column img {
+  width: 100%;
+  height: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.film-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    #210810 0%,
+    transparent 22%,
+    transparent 78%,
+    #210810 100%
+  );
+}
+
+@keyframes filmMove {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-33.333333%);
+  }
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes revealTitle {
+  from {
+    opacity: 0;
+    filter: brightness(1.8);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+@keyframes storyReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  .cover {
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .artwork {
+    width: 100%;
+    height: 100svh;
+    aspect-ratio: auto;
+  }
+
+  .layer {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .film-window {
+    height: 65vw;
+    max-height: 340px;
+  }
+
+  .film-grid {
+    gap: 5px;
+  }
+
+  .tarot-grid {
+    gap: 12px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .layer,
+  .enter-button,
+  .story,
+  .film-column {
+    animation: none;
+  }
+
+  .cover,
+  .tarot-inner,
+  .reveal.waiting {
+    transition: none;
+  }
+
+  .reveal.waiting {
+    opacity: 1;
+    transform: none;
+  }
+
+}
+
+</style>
 </head>
 
 <body>
 
-  <!-- COVER PAGE -->
+<!-- COVER -->
 
-  <main class="cover" id="cover">
+<main class="cover" id="cover">
 
-    <div class="artwork">
+  <div class="artwork">
 
-      <img class="layer background"
-        src="assets/background.jpg"
-        alt="">
+    <img class="layer background"
+      src="assets/background.jpg" alt="">
 
-      <img class="layer oner"
-        src="assets/Oner_EVER_AFTER_MOBILE.png"
-        alt="Moon Oner Hyeonjun">
+    <img class="layer oner"
+      src="assets/Oner_EVER_AFTER_MOBILE.png"
+      alt="Moon Oner Hyeonjun">
 
-      <img class="layer zeus"
-        src="assets/Zeus_EVER_AFTER_MOBILE.png"
-        alt="Choi Zeus Wooje">
+    <img class="layer zeus"
+      src="assets/Zeus_EVER_AFTER_MOBILE.png"
+      alt="Choi Zeus Wooje">
 
-      <img class="layer title"
-        src="assets/Title_EVER_AFTER_MOBILE.png"
-        alt="Ever After">
+    <img class="layer title"
+      src="assets/Title_EVER_AFTER_MOBILE.png"
+      alt="Ever After">
 
-      <button class="enter-button"
-        onclick="enterStory()">
-        ENTER THE STORY
+    <button class="enter-button"
+      onclick="enterStory()">
+      ENTER THE STORY
+    </button>
+
+  </div>
+
+</main>
+
+<!-- READING PROGRESS -->
+
+<div class="progress-track" id="progressTrack" hidden>
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- STORY -->
+
+<section class="story" id="story" hidden>
+
+  <header class="story-header">
+    ✦ ON2EUS PRESENTS ✦
+  </header>
+
+  <article class="story-paper">
+
+    <div class="ornament">
+      ✧ ─── ♔ ─── ✧
+    </div>
+
+    <p class="reveal">
+      Căn phòng nhỏ chỉ rộng vẻn vẹn hơn 30 mét vuông.
+      Đồ trang trí hết sức hạn chế, sắp xếp tùy tiện,
+      trông qua không hề có chút dụng tâm nào.
+      Đèn trong phòng được tắt quá nửa, thậm chí
+      còn chẳng sáng bằng ánh trăng bên ngoài cửa sổ.
+    </p>
+
+    <p class="reveal">
+      Choi Wooje hạ tầm mắt từ tấm rèm nhung đen
+      xuống tấm khăn trải bàn được thêu xen kẽ
+      những họa tiết kỳ quái. Dường như đó là hai
+      thứ cầu kỳ nhất trong căn phòng này.
+    </p>
+
+    <div class="ornament">✦</div>
+
+  </article>
+
+  <!-- TEMPORARY TAROT DEMO -->
+
+  <section class="tarot-section reveal">
+
+    <div class="section-label">
+      ✧ MEMORIES OF A PAST LIFE ✧
+    </div>
+
+    <div class="tarot-grid">
+
+      <button class="tarot-card"
+        aria-label="Reveal The Prince"
+        aria-pressed="false"
+        onclick="flipCard(this)">
+
+        <span class="tarot-inner">
+
+          <span class="tarot-face tarot-back">
+            <img src="tarot-back.png"
+              alt="" loading="lazy">
+          </span>
+
+          <span class="tarot-face tarot-front">
+            <img src="tarot-prince.png"
+              alt="The Prince" loading="lazy">
+          </span>
+
+        </span>
+
+      </button>
+
+      <button class="tarot-card"
+        aria-label="Reveal The Knight"
+        aria-pressed="false"
+        onclick="flipCard(this)">
+
+        <span class="tarot-inner">
+
+          <span class="tarot-face tarot-back">
+            <img src="tarot-back.png"
+              alt="" loading="lazy">
+          </span>
+
+          <span class="tarot-face tarot-front">
+            <img src="tarot-knight.png"
+              alt="The Knight" loading="lazy">
+          </span>
+
+        </span>
+
       </button>
 
     </div>
 
-  </main>
-
-  <!-- STORY PAGE -->
-
-  <section class="story" id="story" hidden>
-
-    <header class="story-header">
-      ✦ ON2EUS PRESENTS ✦
-    </header>
-
-    <article class="story-paper">
-
-      <div class="ornament">
-        ✧ ─── ♔ ─── ✧
-      </div>
-
-      <p>
-        Căn phòng nhỏ chỉ rộng vẻn vẹn hơn 30 mét vuông.
-        Đồ trang trí hết sức hạn chế, sắp xếp tùy tiện,
-        trông qua không hề có chút dụng tâm nào.
-        Đèn trong phòng được tắt quá nửa, thậm chí
-        còn chẳng sáng bằng ánh trăng bên ngoài cửa sổ.
-      </p>
-
-      <p>
-        Choi Wooje hạ tầm mắt từ tấm rèm nhung đen
-        xuống tấm khăn trải bàn được thêu xen kẽ
-        những họa tiết kỳ quái. Dường như đó là hai
-        thứ cầu kỳ nhất trong căn phòng này.
-      </p>
-
-      <div class="ornament">
-        ✦
-      </div>
-
-    </article>
-
-    <footer class="story-footer">
-      Ever After — ON2EUS
-    </footer>
+    <div class="tarot-hint">
+      TAP TO REVEAL
+    </div>
 
   </section>
 
-  <!-- JAVASCRIPT -->
+  <article class="story-paper reveal">
 
-  <script>
-    function enterStory() {
-      const cover = document.getElementById("cover");
-      const story = document.getElementById("story");
+    <p class="dialogue">
+      “Không, nó hơn cả một tình yêu.”
+    </p>
 
-      if (cover.classList.contains("fade-out")) return;
+    <p>
+      Thước phim chuyển cảnh liên tục,
+      đưa cậu ra khỏi căn phòng, lại đưa cậu tới
+      những sân thi đấu, những phòng kính feedback,
+      rồi hành lang ký túc xá, căng tin ngào ngạt
+      mùi đồ ăn.
+    </p>
 
-      cover.classList.add("fade-out");
+  </article>
 
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
+  <!-- MEMORY FILM -->
 
-      setTimeout(() => {
-        cover.hidden = true;
-        story.hidden = false;
-        window.scrollTo(0, 0);
-      }, reducedMotion ? 0 : 1200);
-    }
-  </script>
+  <section class="memory-section reveal">
+
+    <div class="section-label">
+      ✧ FRAGMENTS OF MEMORY ✧
+    </div>
+
+    <div class="film-window">
+
+      <div class="film-grid">
+
+        <div class="film-column">
+          <img src="film-1.jpg" alt="Memory 1">
+          <img src="film-1.jpg" alt="">
+          <img src="film-1.jpg" alt="">
+        </div>
+
+        <div class="film-column">
+          <img src="film-2.jpg" alt="Memory 2">
+          <img src="film-2.jpg" alt="">
+          <img src="film-2.jpg" alt="">
+        </div>
+
+        <div class="film-column">
+          <img src="film-3.jpg" alt="Memory 3">
+          <img src="film-3.jpg" alt="">
+          <img src="film-3.jpg" alt="">
+        </div>
+
+        <div class="film-column">
+          <img src="film-4.jpg" alt="Memory 4">
+          <img src="film-4.jpg" alt="">
+          <img src="film-4.jpg" alt="">
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <article class="story-paper reveal">
+
+    <p class="dialogue">
+      “Nó là nhân duyên không thể chia cắt.”
+    </p>
+
+  </article>
+
+  <!-- EVER AFTER CARD DEMO -->
+
+  <section class="tarot-section reveal">
+
+    <div class="section-label">
+      ✧ EVER AFTER ✧
+    </div>
+
+    <div class="tarot-grid">
+
+      <button class="tarot-card"
+        aria-label="Reveal Ever After"
+        aria-pressed="false"
+        onclick="flipCard(this)">
+
+        <span class="tarot-inner">
+
+          <span class="tarot-face tarot-back">
+            <img src="tarot-back.png"
+              alt="" loading="lazy">
+          </span>
+
+          <span class="tarot-face tarot-front">
+            <img src="tarot-ever-after.png"
+              alt="Ever After" loading="lazy">
+          </span>
+
+        </span>
+
+      </button>
+
+    </div>
+
+    <div class="tarot-hint">
+      TAP TO REVEAL
+    </div>
+
+  </section>
+
+  <footer class="story-footer">
+    Ever After — ON2EUS
+  </footer>
+
+</section>
+
+<script>
+
+/* ENTER STORY */
+
+function enterStory() {
+
+  const cover = document.getElementById("cover");
+  const story = document.getElementById("story");
+
+  if (cover.classList.contains("fade-out")) return;
+
+  cover.classList.add("fade-out");
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  setTimeout(() => {
+
+    cover.hidden = true;
+    story.hidden = false;
+
+    document.getElementById(
+      "progressTrack"
+    ).hidden = false;
+
+    window.scrollTo(0, 0);
+
+    initializeReveal();
+    updateProgress();
+
+  }, reducedMotion ? 0 : 1200);
+
+}
+
+/* TAROT FLIP */
+
+function flipCard(card) {
+
+  const flipped = card.classList.toggle("flipped");
+
+  card.setAttribute("aria-pressed", flipped);
+
+}
+
+/* SCROLL REVEAL */
+
+function initializeReveal() {
+
+  const elements = document.querySelectorAll(".reveal");
+
+  if (!("IntersectionObserver" in window)) {
+
+    elements.forEach(element => {
+      element.classList.add("visible");
+    });
+
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+
+        if (!entry.target.classList.contains("memory-section")) {
+          observer.unobserve(entry.target);
+        }
+
+      } else if (
+        entry.target.classList.contains("memory-section")
+      ) {
+
+        entry.target.classList.remove("visible");
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.08
+  });
+
+  elements.forEach(element => {
+
+    element.classList.add("waiting");
+    observer.observe(element);
+
+  });
+
+}
+
+/* READING PROGRESS */
+
+function updateProgress() {
+
+  const story = document.getElementById("story");
+
+  if (story.hidden) return;
+
+  const totalHeight =
+    document.documentElement.scrollHeight -
+    window.innerHeight;
+
+  const progress = totalHeight > 0
+    ? Math.min(100, Math.max(0,
+        window.scrollY / totalHeight * 100))
+    : 100;
+
+  document.getElementById("progressBar")
+    .style.width = progress + "%";
+
+}
+
+window.addEventListener("scroll", updateProgress, {
+  passive: true
+});
+
+window.addEventListener("resize", updateProgress);
+window.addEventListener("load", updateProgress);
+
+</script>
 
 </body>
 </html>
