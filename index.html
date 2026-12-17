@@ -465,7 +465,144 @@ button:focus-visible {
 }
 
 </style>
+
+<!-- RESPONSIVE DESKTOP COVER -->
+
+<style>
+
+@media (min-width: 601px) and (orientation: landscape) {
+
+  .cover {
+    width: 100%;
+    height: 100svh;
+    min-height: 100svh;
+    position: relative;
+    isolation: isolate;
+    background: #650d20;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: -30px;
+    background:
+      url("assets/background-desktop.jpg")
+      center / cover no-repeat;
+    filter: blur(20px) brightness(0.65);
+    z-index: -1;
+  }
+
+  .artwork {
+    position: relative;
+    width: min(100vw, 160svh);
+    height: auto;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .enter-button {
+    bottom: 12%;
+    left: 50%;
+    padding: 14px 28px;
+    font-size: 12px;
+    letter-spacing: 4px;
+    background: rgba(80, 0, 15, 0.45);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+
+  .enter-button:hover {
+    background: rgba(246, 223, 160, 0.2);
+    box-shadow: 0 0 25px rgba(246, 223, 160, 0.25);
+  }
+
+}
+
+</style>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const desktopMode = window.matchMedia(
+    "(min-width: 601px) and (orientation: landscape)"
+  );
+
+  const artworks = [
+    {
+      selector: ".layer.background",
+      mobile: "assets/background.jpg",
+      desktop: "assets/background-desktop.jpg"
+    },
+    {
+      selector: ".layer.oner",
+      mobile: "assets/Oner_EVER_AFTER_MOBILE.png",
+      desktop: "assets/oner-desktop.png"
+    },
+    {
+      selector: ".layer.zeus",
+      mobile: "assets/Zeus_EVER_AFTER_MOBILE.png",
+      desktop: "assets/zeus-desktop.png"
+    },
+    {
+      selector: ".layer.title",
+      mobile: "assets/Title_EVER_AFTER_MOBILE.png",
+      desktop: "assets/title-desktop.png"
+    }
+  ];
+
+  function updateCoverArtwork() {
+
+    artworks.forEach(function (artwork) {
+
+      const image = document.querySelector(
+        artwork.selector
+      );
+
+      if (!image) return;
+
+      const newSource = desktopMode.matches
+        ? artwork.desktop
+        : artwork.mobile;
+
+      if (image.getAttribute("src") !== newSource) {
+        image.setAttribute("src", newSource);
+      }
+
+    });
+
+  }
+
+  updateCoverArtwork();
+
+  if (desktopMode.addEventListener) {
+
+    desktopMode.addEventListener(
+      "change",
+      updateCoverArtwork
+    );
+
+  } else {
+
+    desktopMode.addListener(updateCoverArtwork);
+
+  }
+
+});
+
+</script>
+
 </head>
+
 
 <body>
 
