@@ -8,11 +8,33 @@
 
 <title>EVER AFTER | ON2EUS</title>
 
+<meta name="description" content="EVER AFTER — An Interactive Fairytale.">
+<meta name="theme-color" content="#650d20">
+
+<meta property="og:title" content="EVER AFTER | ON2EUS">
+<meta property="og:description" content="An Interactive Fairytale">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melody972007.github.io/on2eus-ever-after/">
+<meta property="og:image" content="https://melody972007.github.io/on2eus-ever-after/assets/background-desktop.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23650d20'/%3E%3Cpath d='M32 5 L38 26 L59 32 L38 38 L32 59 L26 38 L5 32 L26 26Z' fill='%23f6dfa0'/%3E%3C/svg%3E">
+
 <style>
 
-/* =========================
+/* ========================================
+   EVER AFTER — VERSION 19
    GENERAL SETTINGS
-========================= */
+======================================== */
+
+:root {
+  --red: #650d20;
+  --dark-red: #21040d;
+  --gold: #f6dfa0;
+  --muted-gold: #d9b574;
+  --paper: #f3e9d4;
+  --ink: #48272b;
+}
 
 * {
   box-sizing: border-box;
@@ -22,38 +44,62 @@
   display: none !important;
 }
 
+html {
+  background: var(--dark-red);
+}
+
 body {
   margin: 0;
-  background: #650d20;
-  color: #f6dfa0;
+  background: var(--red);
+  color: var(--gold);
   font-family: Georgia, "Times New Roman", serif;
+  overflow-x: hidden;
 }
 
 button {
+  font-family: inherit;
   -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
 }
 
-button:focus-visible {
-  outline: 2px solid #f6dfa0;
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
   outline-offset: 5px;
 }
 
-/* =========================
+.gold-button {
+  position: relative;
+  padding: 14px 24px;
+  border: 1px solid var(--muted-gold);
+  background: rgba(65, 0, 15, .4);
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  transition:
+    background .4s ease,
+    box-shadow .4s ease;
+}
+
+.gold-button:hover {
+  background: rgba(246, 223, 160, .15);
+  box-shadow: 0 0 25px rgba(246, 223, 160, .2);
+}
+
+
+/* ========================================
    COVER PAGE
-========================= */
+======================================== */
 
 .cover {
+  position: relative;
+  width: 100%;
   min-height: 100svh;
   display: flex;
   justify-content: center;
   align-items: center;
   overflow: hidden;
-  transition: opacity 1.2s ease;
-}
-
-.cover.fade-out {
-  opacity: 0;
-  pointer-events: none;
+  isolation: isolate;
 }
 
 .artwork {
@@ -72,19 +118,19 @@ button:focus-visible {
   pointer-events: none;
 }
 
-.background {
+.layer.background {
   animation: fadeIn 1.5s ease both;
 }
 
-.oner {
-  animation: fadeIn 1.8s ease 0.8s both;
+.layer.oner {
+  animation: fadeIn 1.8s ease .8s both;
 }
 
-.zeus {
+.layer.zeus {
   animation: fadeIn 1.8s ease 1.6s both;
 }
 
-.title {
+.layer.title {
   animation: revealTitle 2s ease 2.4s both;
 }
 
@@ -94,25 +140,99 @@ button:focus-visible {
   left: 50%;
   transform: translateX(-50%);
   padding: 12px 20px;
-  border: 1px solid #f6dfa0;
-  background: rgba(80, 0, 15, 0.35);
-  color: #f6dfa0;
-  font-family: Georgia, serif;
+  border: 1px solid var(--gold);
+  background: rgba(80, 0, 15, .35);
+  color: var(--gold);
   font-size: 11px;
   letter-spacing: 3px;
   white-space: nowrap;
-  cursor: pointer;
   animation: fadeIn 1.5s ease 4s both;
-  transition: background 0.4s;
+  transition: background .4s ease;
 }
 
 .enter-button:hover {
-  background: rgba(246, 223, 160, 0.2);
+  background: rgba(246, 223, 160, .2);
+  box-shadow: 0 0 25px rgba(246, 223, 160, .25);
 }
 
-/* =========================
+.resume-button {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  animation: fadeIn 1.5s ease 4.5s both;
+}
+
+.resume-button:hover {
+  text-shadow: 0 0 15px var(--gold);
+}
+
+
+/* ========================================
+   DESKTOP COVER
+======================================== */
+
+@media (min-width: 601px) and (orientation: landscape) {
+
+  .cover {
+    height: 100svh;
+  }
+
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      url("assets/background-desktop.jpg")
+      center / cover no-repeat;
+    z-index: -1;
+    animation: fadeIn 1.5s ease both;
+  }
+
+  .artwork {
+    width: min(100vw, 160svh);
+    height: auto;
+    aspect-ratio: 16 / 10;
+    overflow: visible;
+  }
+
+  .layer.background {
+    visibility: hidden;
+  }
+
+  .layer.oner,
+  .layer.zeus,
+  .layer.title {
+    object-fit: contain;
+  }
+
+  .enter-button {
+    bottom: 12%;
+    padding: 14px 28px;
+    font-size: 12px;
+    letter-spacing: 4px;
+    background: rgba(80, 0, 15, .45);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+
+  .resume-button {
+    bottom: 4%;
+  }
+
+}
+
+
+/* ========================================
    READING PROGRESS
-========================= */
+======================================== */
 
 .progress-track {
   position: fixed;
@@ -121,30 +241,83 @@ button:focus-visible {
   width: 100%;
   height: 3px;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, .08);
 }
 
 .progress-bar {
-  width: 0%;
+  width: 100%;
   height: 100%;
   background: #e8c77f;
-  transition: width 0.15s linear;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .15s linear;
 }
 
-/* =========================
+
+/* ========================================
+   STORY BACKGROUND & STARLIGHT
+======================================== */
+
+.story-starlight {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--red);
+}
+
+.story-star {
+  position: absolute;
+  display: block;
+  color: #ffe6a8;
+  line-height: 1;
+  opacity: .3;
+  text-shadow:
+    0 0 5px rgba(255, 230, 168, .9),
+    0 0 12px rgba(246, 223, 160, .55);
+  animation:
+    starTwinkle var(--duration)
+    ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.story-star.is-dust {
+  border-radius: 50%;
+  background: #ffe6a8;
+  box-shadow: 0 0 7px var(--gold);
+}
+
+@keyframes starTwinkle {
+
+  0%, 100% {
+    opacity: .25;
+    transform: scale(.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+
+}
+
+
+/* ========================================
    STORY PAGE
-========================= */
+======================================== */
 
 .story {
+  position: relative;
+  z-index: 1;
   min-height: 100svh;
-  background: #650d20;
+  background: transparent;
   padding: 35px 18px;
-  animation: storyReveal 1.8s ease both;
 }
 
 .story-header {
   text-align: center;
-  color: #f6dfa0;
+  color: var(--gold);
   padding: 20px 0 35px;
   letter-spacing: 4px;
   font-size: 11px;
@@ -154,8 +327,8 @@ button:focus-visible {
   max-width: 700px;
   margin: 0 auto;
   padding: 35px 24px;
-  background: #f3e9d4;
-  color: #48272b;
+  background: var(--paper);
+  color: var(--ink);
   border: 1px solid #c9a66b;
   outline: 1px solid #c9a66b;
   outline-offset: -7px;
@@ -188,14 +361,15 @@ button:focus-visible {
 .story-footer {
   text-align: center;
   padding: 35px 0;
-  color: #f6dfa0;
+  color: var(--gold);
   font-style: italic;
   font-size: 13px;
 }
 
-/* =========================
+
+/* ========================================
    SCROLL REVEAL
-========================= */
+======================================== */
 
 .reveal {
   opacity: 1;
@@ -204,8 +378,9 @@ button:focus-visible {
 .reveal.waiting {
   opacity: 0;
   transform: translateY(22px);
-  transition: opacity 0.9s ease,
-              transform 0.9s ease;
+  transition:
+    opacity .9s ease,
+    transform .9s ease;
 }
 
 .reveal.waiting.visible {
@@ -213,9 +388,10 @@ button:focus-visible {
   transform: translateY(0);
 }
 
-/* =========================
+
+/* ========================================
    TAROT CARDS
-========================= */
+======================================== */
 
 .tarot-section {
   max-width: 700px;
@@ -225,7 +401,7 @@ button:focus-visible {
 
 .tarot-section .ornament,
 .memory-section .ornament {
-  color: #f6dfa0;
+  color: var(--gold);
 }
 
 .tarot-grid {
@@ -244,7 +420,6 @@ button:focus-visible {
   border: none;
   background: transparent;
   padding: 0;
-  cursor: pointer;
 }
 
 .tarot-inner {
@@ -252,7 +427,8 @@ button:focus-visible {
   inset: 0;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
-  transition: transform 1s cubic-bezier(.2,.7,.3,1);
+  transition:
+    transform 1s cubic-bezier(.2, .7, .3, 1);
 }
 
 .tarot-card.flipped .tarot-inner {
@@ -282,12 +458,13 @@ button:focus-visible {
   font-size: 10px;
   letter-spacing: 3px;
   margin-top: 25px;
-  color: #f6dfa0;
+  color: var(--gold);
 }
 
-/* =========================
+
+/* ========================================
    MEMORY FILM STRIPS
-========================= */
+======================================== */
 
 .memory-section {
   max-width: 700px;
@@ -319,7 +496,7 @@ button:focus-visible {
   animation-play-state: paused;
 }
 
-.memory-section.visible .film-column {
+.memory-section.film-active .film-column {
   animation-play-state: running;
 }
 
@@ -350,6 +527,7 @@ button:focus-visible {
 }
 
 @keyframes filmMove {
+
   from {
     transform: translateY(0);
   }
@@ -357,1618 +535,15 @@ button:focus-visible {
   to {
     transform: translateY(-33.333333%);
   }
-}
-
-/* =========================
-   ANIMATIONS
-========================= */
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes revealTitle {
-  from {
-    opacity: 0;
-    filter: brightness(1.8);
-  }
-
-  to {
-    opacity: 1;
-    filter: brightness(1);
-  }
-}
-
-@keyframes storyReveal {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 600px) {
-
-  .cover {
-    width: 100%;
-    height: 100svh;
-    overflow: hidden;
-  }
-
-  .artwork {
-    width: 100%;
-    height: 100svh;
-    aspect-ratio: auto;
-  }
-
-  .layer {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-
-  .film-window {
-    height: 65vw;
-    max-height: 340px;
-  }
-
-  .film-grid {
-    gap: 5px;
-  }
-
-  .tarot-grid {
-    gap: 12px;
-  }
 
 }
 
-/* =========================
-   REDUCED MOTION
-========================= */
 
-@media (prefers-reduced-motion: reduce) {
-
-  .layer,
-  .enter-button,
-  .story,
-  .film-column {
-    animation: none;
-  }
-
-  .cover,
-  .tarot-inner,
-  .reveal.waiting,
-  .progress-bar {
-    transition: none;
-  }
-
-  .reveal.waiting {
-    opacity: 1;
-    transform: none;
-  }
-
-}
-
-</style>
-
-<!-- RESPONSIVE DESKTOP COVER -->
-
-<style>
-
-@media (min-width: 601px) and (orientation: landscape) {
-
-  .cover {
-    width: 100%;
-    height: 100svh;
-    min-height: 100svh;
-    position: relative;
-    isolation: isolate;
-    background: #650d20;
-    overflow: hidden;
-  }
-
-  .cover::before {
-    content: "";
-    position: absolute;
-    inset: -30px;
-    background:
-      url("assets/background-desktop.jpg")
-      center / cover no-repeat;
-    filter: blur(20px) brightness(0.65);
-    z-index: -1;
-  }
-
-  .artwork {
-    position: relative;
-    width: min(100vw, 160svh);
-    height: auto;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-  }
-
-  .layer {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .enter-button {
-    bottom: 12%;
-    left: 50%;
-    padding: 14px 28px;
-    font-size: 12px;
-    letter-spacing: 4px;
-    background: rgba(80, 0, 15, 0.45);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-  }
-
-  .enter-button:hover {
-    background: rgba(246, 223, 160, 0.2);
-    box-shadow: 0 0 25px rgba(246, 223, 160, 0.25);
-  }
-
-}
-
-</style>
-
-<script>
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const desktopMode = window.matchMedia(
-    "(min-width: 601px) and (orientation: landscape)"
-  );
-
-  const artworks = [
-    {
-      selector: ".layer.background",
-      mobile: "assets/background.jpg",
-      desktop: "assets/background-desktop.jpg"
-    },
-    {
-      selector: ".layer.oner",
-      mobile: "assets/Oner_EVER_AFTER_MOBILE.png",
-      desktop: "assets/oner-desktop.png"
-    },
-    {
-      selector: ".layer.zeus",
-      mobile: "assets/Zeus_EVER_AFTER_MOBILE.png",
-      desktop: "assets/zeus-desktop.png"
-    },
-    {
-      selector: ".layer.title",
-      mobile: "assets/Title_EVER_AFTER_MOBILE.png",
-      desktop: "assets/title-desktop.png"
-    }
-  ];
-
-  function updateCoverArtwork() {
-
-    artworks.forEach(function (artwork) {
-
-      const image = document.querySelector(
-        artwork.selector
-      );
-
-      if (!image) return;
-
-      const newSource = desktopMode.matches
-        ? artwork.desktop
-        : artwork.mobile;
-
-      if (image.getAttribute("src") !== newSource) {
-        image.setAttribute("src", newSource);
-      }
-
-    });
-
-  }
-
-  updateCoverArtwork();
-
-  if (desktopMode.addEventListener) {
-
-    desktopMode.addEventListener(
-      "change",
-      updateCoverArtwork
-    );
-
-  } else {
-
-    desktopMode.addListener(updateCoverArtwork);
-
-  }
-
-});
-
-</script>
-
-
-<!-- DESKTOP COVER REFINEMENT -->
-
-<style>
-
-@media (min-width: 601px) and (orientation: landscape) {
-
-  .cover {
-    width: 100%;
-    height: 100svh;
-    min-height: 100svh;
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    background: #650d20;
-  }
-
-  /* Full-screen background */
-
-  .cover::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("assets/background-desktop.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    filter: none;
-    z-index: -1;
-    animation: fadeIn 1.5s ease both;
-  }
-
-  /* Preserve original artwork proportions */
-
-  .artwork {
-    position: relative;
-    width: min(100vw, 160svh);
-    height: auto;
-    aspect-ratio: 16 / 10;
-    overflow: visible;
-  }
-
-  /* Use the full-screen background instead */
-
-  .layer.background {
-    visibility: hidden;
-  }
-
-  /* Preserve character names and title */
-
-  .layer.oner,
-  .layer.zeus,
-  .layer.title {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  /* Enter button */
-
-  .enter-button {
-    bottom: 12%;
-    left: 50%;
-    padding: 14px 28px;
-    font-size: 12px;
-    letter-spacing: 4px;
-    background: rgba(80, 0, 15, 0.45);
-    border: 1px solid #f6dfa0;
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    transition:
-      background 0.4s ease,
-      box-shadow 0.4s ease;
-  }
-
-  .enter-button:hover {
-    background: rgba(246, 223, 160, 0.2);
-    box-shadow: 0 0 25px rgba(246, 223, 160, 0.3);
-  }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .cover::before {
-    animation: none;
-  }
-
-}
-
-</style>
-
-</head>
-
-
-
-<body>
-
-<!-- =========================
-     COVER PAGE
-========================== -->
-
-<main class="cover" id="cover">
-
-  <div class="artwork">
-
-    <img
-      class="layer background"
-      src="assets/background.jpg"
-      alt=""
-    >
-
-    <img
-      class="layer oner"
-      src="assets/Oner_EVER_AFTER_MOBILE.png"
-      alt="Moon Oner Hyeonjun"
-    >
-
-    <img
-      class="layer zeus"
-      src="assets/Zeus_EVER_AFTER_MOBILE.png"
-      alt="Choi Zeus Wooje"
-    >
-
-    <img
-      class="layer title"
-      src="assets/Title_EVER_AFTER_MOBILE.png"
-      alt="Ever After"
-    >
-
-    <button
-      class="enter-button"
-      onclick="enterStory()"
-    >
-      ENTER THE STORY
-    </button>
-
-  </div>
-
-</main>
-
-
-<!-- =========================
-     READING PROGRESS
-========================== -->
-
-<div class="progress-track" id="progressTrack" hidden>
-  <div class="progress-bar" id="progressBar"></div>
-</div>
-
-
-<!-- =========================
-     ORIGINAL SHORTFIC
-========================== -->
-
-<section class="story" id="story" hidden>
-
-  <header class="story-header">
-    ✦ ON2EUS PRESENTS ✦
-  </header>
-
-  <article class="story-paper">
-
-    <div class="ornament">
-      ✧ ─── ♔ ─── ✧
-    </div>
-
-    <p class="reveal">Căn phòng nhỏ chỉ rộng vẻn vẹn hơn 30 mét vuông. Đồ trang trí hết sức hạn chế, sắp xếp tùy tiện, trông qua không hề có chút dụng tâm nào. Đèn trong phòng được tắt quá nửa, thậm chí còn chẳng sáng bằng ánh trăng bên ngoài cửa sổ.</p>
-
-    <p class="reveal">Choi Wooje hạ tầm mắt từ tấm rèm nhung đen xuống tấm khăn trải bàn được thêu xen kẽ những họa tiết kỳ quái. Dường như đó là hai thứ cầu kỳ nhất trong căn phòng này. À, cầu kỳ nhất thì phải là chàng trai có mái đầu bạch kim đang ngồi chống tay lên mặt bàn, nhìn chằm chằm vào cậu suốt hơn 5 phút ở ngay giữa phòng kia. Gương mặt anh ẩn hiện giữa khoảng sáng tối, đã xuất hiện rất nhiều lần trong những cơn mơ vụn vặt của Choi Wooje,</p>
-
-    <p class="reveal">Đêm lập đông rét ngọt, gió mềm lay nhẹ rèm, ánh trăng rót vào phòng những sợi vàng óng ánh, rơi lên vai áo chàng trai ấy, khiến Choi Wooje không khỏi ngẩn ngơ.</p>
-
-    <p class="reveal">“Cuối cùng cậu vẫn đến đây nhỉ?”</p>
-
-    <p class="reveal">Chàng trai kia cuối cùng cũng lên tiếng, phá ngang bức màn tĩnh lặng đang phủ lên hai người. Wooje hơi giật mình trong một thoáng, đột nhiên cảm thấy như mình đã từng nghe giọng nói ở đâu đó rồi.</p>
-
-    <p class="reveal">“Anh là người bảo tôi đến mà?”</p>
-
-    <p class="reveal">“Lúc đó trông cậu chẳng có vẻ gì là tin tôi.” Chàng trai ngừng lại một chút, nghiêng nghẹ đầu lật lá bài trên bàn “Giờ trông cậu cũng rất nghi ngờ.”</p>
-
-    <p class="reveal">Wooje tiến tới gần chiếc bàn hơn, ánh mắt vừa vặn nhìn kỹ hình vẽ trên lá bài vừa được lật lên. Chàng kỵ sĩ cưỡi trên lưng ngựa, tay cầm một chiếc cốc vàng, dáng vẻ thẳng lưng vừa cao ngạo vừa kiên định.</p>
-
-    <p class="reveal">“Thì anh làm cho tôi tin đi. Chẳng phải đó là điều một Tarot Reader hay làm à?”</p>
-
-    <p class="reveal">Moon Hyeonjun. Wooje vô thức nhắc lại tên chàng trai kia trong đầu. Lần đầu tiên gặp nhau, anh vô tình đụng phải vai cậu, khiến ly choco ngon lành cậu vừa mua lập tức đổ ập lên vạt áo sơ mi trắng mới mua. Moon Hyeonjun trong lần đầu tiên gặp gỡ đó, vẫn là dáng vẻ của Moon Hyeonjun bây giờ, với mái tóc bạch kim rực rỡ, và đuôi mắt nheo lại hững hờ. Rõ ràng là lần đầu tiên, rõ ràng là hai đường thẳng song song, nhưng khoảnh khắc cậu nhìn thấy Moon Hyeonjun, có điều gì đó đột nhiên chạy dọc trong miền ký ức xa thẳm, dội về trong tâm trí cậu những âm thanh vừa quen vừa lạ. Tiếng những lưỡi kiếm chạm nhau sắc lạnh. Tiếng ngựa hí rộn rã giữa thảo nguyên lộng gió. Rồi tiếng gõ bàn phím liên tục chẳng ngừng. Tiếng hò reo cổ vũ vang vọng nơi khán đài. Choi Wooje đứng chết trân tại đó, vào lần đầu tiên gặp Moon Hyeonjun, nửa tỉnh nửa mơ nắm lấy cổ tay một chàng trai mà cậu tin rằng mình chưa từng gặp mặt.</p>
-
-    <p class="reveal dialogue">“Cậu có tin vào tiền kiếp không?”</p>
-
-    <p class="reveal">Đó là câu Moon Hyeonjun đã nói với Choi Wooje lần đầu gặp gỡ, và giờ vang lên lần nữa giữa căn phòng nhỏ. Anh nhìn thẳng vào mắt cậu không hề kiêng dè, như đang thăm dò mà cũng như đang khẳng định cảm xúc của cả hai hoàn toàn giống nhau.</p>
-
-    <p class="reveal">“Không”</p>
-
-    <p class="reveal">Wooje vẫn cố chấp. Câu từ chối ấy cũng chẳng làm Hyeonjun phiền lòng. Anh chỉ mỉm cười lật tiếp những lá bài tiếp theo. Động tác của anh không nhanh không chậm, nhưng có gì đó khiến Wooje cứ bị cuốn theo, như thể đang đợi chờ anh lật mở những trang truyện phủ bụi về cuộc đời nào đó cậu đã bỏ lỡ. Khi lá bài cuối cùng được lật lên, Hyeonjun gõ nhẹ xuống bàn ra hiệu cho Wooje ngồi xuống. Anh kẹp một lá bài giữa hai ngón tay, đưa lại gần tầm mắt cậu. The Lover. Cho dẫu tarot vốn chưa bao giờ là chủ đề mà Wooje để tâm tìm hiểu, cậu vẫn biết lá bài này mang ý nghĩa gì.</p>
-
-    <p class="reveal dialogue">“Là tình yêu”</p>
-
-    <p class="reveal">Wooje nhìn theo chuyển động môi của người đối diện, trong đầu bỗng lại tua chậm những thước phim kì lạ. Ở nơi đó, vẫn là người này, trên người mang một bộ giáp sắt ánh bạc, mái đầu bạch kim lấp lánh dưới ánh nắng mặt trời, đôi mắt lặng lẽ như mặt hồ mùa thu, chăm chú dõi theo bóng lưng cậu. Ở nơi đó, cơn đau đớn như ngàn mũi kim châm nơi ngực trái khiến cậu không ngăn được từng dòng nước mắt, khi người kia ngồi trên yên ngựa, ngoảnh đầu lại mỉm cười với cậu trong ráng chiều hồng cam. Ở nơi đó, chờ đợi nghìn trùng cuối cùng lại đổi lấy khoảnh khắc kẻ hầu cận trao về tay cậu thanh gươm sáng chói thay lời biệt ly ngàn thu. Thước phim khép lại ở nơi đó, khi cậu ngã gục giữa thảo nguyên xanh, nơi vùi chôn thân hình cậu yêu thương nhất cùng lời hứa kiếp sau vẫn nguyện bảo vệ cậu tới hơi thở cuối cùng.</p>
-
-    <div class="ornament">✦</div>
-
-  </article>
-
-
-  <!-- =========================
-       THE KNIGHT & THE PRINCE
-  ========================== -->
-
-  <section class="tarot-section reveal">
-
-    <div class="ornament">✧</div>
-
-    <div class="tarot-grid">
-
-      <!-- THE KNIGHT -->
-
-      <button
-        class="tarot-card"
-        aria-label="Reveal The Knight"
-        aria-pressed="false"
-        onclick="flipCard(this)"
-      >
-
-        <span class="tarot-inner">
-
-          <span class="tarot-face tarot-back">
-            <img
-              src="tarot-back.png"
-              alt=""
-              loading="lazy"
-            >
-          </span>
-
-          <span class="tarot-face tarot-front">
-            <img
-              src="tarot-knight.png"
-              alt="The Knight"
-              loading="lazy"
-            >
-          </span>
-
-        </span>
-
-      </button>
-
-
-      <!-- THE PRINCE -->
-
-      <button
-        class="tarot-card"
-        aria-label="Reveal The Prince"
-        aria-pressed="false"
-        onclick="flipCard(this)"
-      >
-
-        <span class="tarot-inner">
-
-          <span class="tarot-face tarot-back">
-            <img
-              src="tarot-back.png"
-              alt=""
-              loading="lazy"
-            >
-          </span>
-
-          <span class="tarot-face tarot-front">
-            <img
-              src="tarot-prince.png"
-              alt="The Prince"
-              loading="lazy"
-            >
-          </span>
-
-        </span>
-
-      </button>
-
-    </div>
-
-    <div class="tarot-hint">
-      TAP TO REVEAL
-    </div>
-
-  </section>
-
-
-  <!-- =========================
-       STORY CONTINUES
-  ========================== -->
-
-  <article class="story-paper">
-
-    <div class="ornament">
-      ✧ ─── ✧
-    </div>
-
-    <p class="reveal dialogue">“Không, nó hơn cả một tình yêu.”</p>
-
-    <p class="reveal">Hyeonjun đẩy lá bài kế tiếp tới bàn tay hẵng còn đang run rẩy của Wooje. Đầu ngón tay anh vô thức chạm nhẹ lên đầu ngón tay cậu, lạnh lẽo. Wooje giật mình rụt tay lại, cơn đau đầu tiếp tục ập tới cùng những thước phim kì lạ mới. Giữa một căn phòng xa lạ, cậu ngồi trước màn hình máy tính, không ngừng thao tác bàn phím. Giữa một căn phòng xa lạ, thời gian như ngưng đọng, chỉ còn những con tướng cùng đồ họa liên tục di chuyển và lóe sáng trên màn hình. Giữa một căn phòng xa lạ, luôn có một mái đầu bạch kim ở bên cậu, thi thoảng cậu nghe tiếng anh thở dài, thi thoảng cậu nghe giọng anh cáu gắt, thi thoảng anh gọi tên cậu với đủ các sắc thái cảm xúc khác nhau. Thước phim chuyển cảnh liên tục, đưa cậu ra khỏi căn phòng, lại đưa cậu tới những sân thi đấu, những phòng kính feedback, rồi hành lang ký túc xá, căng tin ngào ngạt mùi đồ ăn. Điểm duy nhất không thay đổi trong những khung hình ấy, là một mái đầu bạch kim, giọng anh nói, tiếng anh cười, là sự hiện diện của anh trong cuộc sống thường nhật của cậu. Thước phim khép lại khi cậu kéo chiếc vali trên con đường đầy tuyết trắng, bỏ lại đằng sau hình bóng anh đơn độc.</p>
-
-    <div class="ornament">✦</div>
-
-  </article>
-
-
-  <!-- =========================
-       MEMORY FILM STRIPS
-  ========================== -->
-
-  <section class="memory-section reveal">
-
-    <div class="ornament">✧</div>
-
-    <div class="film-window">
-
-      <div class="film-grid">
-
-        <div class="film-column">
-
-          <img src="film-1.jpg" alt="ON2EUS memory 1">
-          <img src="film-1.jpg" alt="">
-          <img src="film-1.jpg" alt="">
-
-        </div>
-
-        <div class="film-column">
-
-          <img src="film-2.jpg" alt="ON2EUS memory 2">
-          <img src="film-2.jpg" alt="">
-          <img src="film-2.jpg" alt="">
-
-        </div>
-
-        <div class="film-column">
-
-          <img src="film-3.jpg" alt="ON2EUS memory 3">
-          <img src="film-3.jpg" alt="">
-          <img src="film-3.jpg" alt="">
-
-        </div>
-
-        <div class="film-column">
-
-          <img src="film-4.jpg" alt="ON2EUS memory 4">
-          <img src="film-4.jpg" alt="">
-          <img src="film-4.jpg" alt="">
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- =========================
-       STORY CONTINUES
-  ========================== -->
-
-  <article class="story-paper">
-
-    <div class="ornament">
-      ✧ ─── ✧
-    </div>
-
-    <p class="reveal dialogue">“Nó là nhân duyên không thể chia cắt”</p>
-
-    <p class="reveal">“Anh nói cái gì vậy, tôi không hiểu gì hết.”</p>
-
-    <p class="reveal">“Giữa tôi với cậu, có một mối nhân duyên đã qua ba kiếp, không thể chia cắt.”</p>
-
-    <p class="reveal">Trái với vẻ hoảng hốt của Wooje, Hyeonjun rất bình tĩnh, chỉ tay vào từng lá bài, chậm rãi cất lời, như thể đang kể một câu chuyện không phải của mình.</p>
-
-    <p class="reveal">“Kiếp đầu tiên tôi là kỵ sĩ, cậu là hoàng tử. Tôi đơn phương cậu suốt nhiều năm tháng, cuối cùng bỏ mạng nơi sa trường rồi mới biết, trái tim cậu cũng hướng về tôi.”</p>
-
-    <p class="reveal">“Kiếp thứ hai tôi và cậu cùng là tuyển thủ thể thao điện tử, thi đấu với nhau, cùng đội rồi lại khác đội, nhưng mối quan hệ khắn khít chưa từng tách rời.”</p>
-
-    <p class="reveal dialogue">“Kiếp thứ ba là kiếp này, chúng ta lại gặp nhau.”</p>
-
-    <div class="ornament">✦</div>
-
-  </article>
-
-
-  <!-- =========================
-       EVER AFTER TAROT CARD
-  ========================== -->
-
-  <section class="tarot-section reveal">
-
-    <div class="ornament">✧</div>
-
-    <div class="tarot-grid">
-
-      <button
-        class="tarot-card"
-        aria-label="Reveal Ever After"
-        aria-pressed="false"
-        onclick="flipCard(this)"
-      >
-
-        <span class="tarot-inner">
-
-          <span class="tarot-face tarot-back">
-            <img
-              src="tarot-back.png"
-              alt=""
-              loading="lazy"
-            >
-          </span>
-
-          <span class="tarot-face tarot-front">
-            <img
-              src="tarot-ever-after.png"
-              alt="Ever After"
-              loading="lazy"
-            >
-          </span>
-
-        </span>
-
-      </button>
-
-    </div>
-
-    <div class="tarot-hint">
-      TAP TO REVEAL
-    </div>
-
-  </section>
-
-
-  <!-- =========================
-       STORY CONTINUES
-  ========================== -->
-
-  <article class="story-paper">
-
-    <div class="ornament">
-      ✧ ─── ✧
-    </div>
-
-    <p class="reveal">Choi Wooje khó tin nhìn Moon Hyeonjun. Mái tóc bạch kim vẫn lấp lánh phủ đầy ánh trăng. Rõ ràng trong những cơn mơ đứt quãng, kết cục của cả hai luôn là chia lìa, tan vỡ khiến cậu nhói lòng không thôi. Vậy mà anh lại tự tin nói rằng, nhân duyên của hai người là nhân duyên không thể chia cắt.</p>
-
-    <p class="reveal">“Anh đang nói cái gì vậy chứ? Mấy chuyện này còn khó tin hơn việc tôi sẽ giàu có ngay trong ngày mai. Tarot reader kiểu gì không hiểu.”</p>
-
-    <p class="reveal">Wooje gạt bay mấy lá bài xuống khỏi mặt bàn, tức giận đứng dậy khỏi chỗ, quay lưng định bỏ đi. Rõ ràng cậu không nên tới nơi này. Rõ ràng cậu không nên nghe theo lời anh. Rõ ràng cậu không nên ngồi đây nghe anh bịa ra mấy cái hoang đường như vậy. Hay là anh đã thôi miên cậu, khiến cậu không thể ngừng nghĩ tới anh, mơ về anh. Nhưng mà để làm cái gì cơ chứ? Cả hai thậm chí chẳng có chút liên quan nào tới nhau.</p>
-
-    <p class="reveal dialogue">“Cái gì đã gọi là định mệnh, dù cậu có phủ nhận thế nào cũng vẫn sẽ xảy ra. Hẹn gặp lại, Choi Wooje.”</p>
-
-    <div class="ornament">✦</div>
-
-  </article>
-
-
-  <!-- =========================
-       FOOTER
-  ========================== -->
-
-  <footer class="story-footer">
-    Ever After — ON2EUS
-  </footer>
-
-</section>
-
-
-<!-- =========================
-     JAVASCRIPT
-========================== -->
-
-<script>
-
-/* ENTER STORY */
-
-function enterStory() {
-
-  const cover = document.getElementById("cover");
-  const story = document.getElementById("story");
-
-  if (cover.classList.contains("fade-out")) {
-    return;
-  }
-
-  cover.classList.add("fade-out");
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  setTimeout(() => {
-
-    cover.hidden = true;
-
-    story.hidden = false;
-
-    document.getElementById(
-      "progressTrack"
-    ).hidden = false;
-
-    window.scrollTo(0, 0);
-
-    initializeReveal();
-
-    updateProgress();
-
-  }, reducedMotion ? 0 : 1200);
-
-}
-
-
-/* TAROT CARD FLIP */
-
-function flipCard(card) {
-
-  const flipped = card.classList.toggle("flipped");
-
-  card.setAttribute("aria-pressed", flipped);
-
-}
-
-
-/* SCROLL REVEAL */
-
-function initializeReveal() {
-
-  const elements = document.querySelectorAll(".reveal");
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  if (
-    !("IntersectionObserver" in window) ||
-    reducedMotion
-  ) {
-
-    elements.forEach(element => {
-      element.classList.add("visible");
-    });
-
-    return;
-
-  }
-
-  const observer = new IntersectionObserver(entries => {
-
-    entries.forEach(entry => {
-
-      if (entry.isIntersecting) {
-
-        entry.target.classList.add("visible");
-
-        if (
-          !entry.target.classList.contains("memory-section")
-        ) {
-
-          observer.unobserve(entry.target);
-
-        }
-
-      } else if (
-        entry.target.classList.contains("memory-section")
-      ) {
-
-        entry.target.classList.remove("visible");
-
-      }
-
-    });
-
-  }, {
-    threshold: 0.05
-  });
-
-  elements.forEach(element => {
-
-    element.classList.add("waiting");
-
-    observer.observe(element);
-
-  });
-
-}
-
-
-/* READING PROGRESS */
-
-function updateProgress() {
-
-  const story = document.getElementById("story");
-
-  if (story.hidden) {
-    return;
-  }
-
-  const totalHeight =
-    document.documentElement.scrollHeight -
-    window.innerHeight;
-
-  const progress = totalHeight > 0
-    ? Math.min(
-        100,
-        Math.max(
-          0,
-          window.scrollY / totalHeight * 100
-        )
-      )
-    : 100;
-
-  document.getElementById(
-    "progressBar"
-  ).style.width = progress + "%";
-
-}
-
-window.addEventListener(
-  "scroll",
-  updateProgress,
-  { passive: true }
-);
-
-window.addEventListener(
-  "resize",
-  updateProgress
-);
-
-window.addEventListener(
-  "load",
-  updateProgress
-);
-
-</script>
-
-
-<!-- EVER AFTER — FINAL REUNION -->
-
-<style>
-
-.final-reunion {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  min-height: 90svh;
-  padding: 65px 15px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  text-align: center;
-  color: #f6dfa0;
-  background: radial-gradient(
-    ellipse at center,
-    #8d1930 0%,
-    #650d20 55%,
-    #390611 100%
-  );
-}
-
-.reunion-stage {
-  position: relative;
-  width: min(78%, 580px);
-  margin: 0 auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  overflow: visible;
-  appearance: none;
-  -webkit-appearance: none;
-}
-
-.reunion-heart {
-  position: relative;
-  width: 100%;
-  animation: heartFloating 4s ease-in-out infinite;
-}
-
-.reunion-half {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition:
-    transform 2s cubic-bezier(.22,.61,.36,1),
-    filter 2s ease,
-    opacity 2s ease;
-  pointer-events: none;
-}
-
-.reunion-left {
-  position: relative;
-  transform: translate(-12%, -2%) rotate(-5deg);
-  opacity: 0.9;
-}
-
-.reunion-right {
-  position: absolute;
-  inset: 0;
-  transform: translate(12%, 2%) rotate(5deg);
-  opacity: 0.9;
-}
-
-/* Golden light */
-
-.reunion-glow {
-  position: absolute;
-  inset: -15%;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 218, 143, .45),
-    rgba(255, 200, 100, .12) 45%,
-    transparent 70%
-  );
-  opacity: 0;
-  transform: scale(.7);
-  transition:
-    opacity 2s ease,
-    transform 2.5s ease;
-  pointer-events: none;
-}
-
-/* Floating stars */
-
-.reunion-stars {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.reunion-star {
-  position: absolute;
-  color: #f6dfa0;
-  text-shadow: 0 0 12px #f6dfa0;
-  opacity: .25;
-  animation: reunionTwinkle 3s ease-in-out infinite;
-  transition: opacity 1.5s ease;
-}
-
-/* Ever After title */
-
-.reunion-title {
-  position: relative;
-  margin: 10px 0 25px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(40px, 7vw, 75px);
-  font-style: italic;
-  font-weight: normal;
-  line-height: 1.2;
-  color: #f6dfa0;
-  opacity: 0;
-  transform: translateY(15px);
-  transition:
-    opacity 1.8s ease,
-    transform 1.8s ease;
-  text-shadow: 0 0 25px rgba(246,223,160,.45);
-}
-
-/* Interaction button */
-
-.reunion-button {
-  position: relative;
-  padding: 14px 24px;
-  border: 1px solid #d9b574;
-  background: rgba(65, 0, 15, .4);
-  color: #f6dfa0;
-  font-family: Georgia, serif;
-  font-size: 11px;
-  letter-spacing: 3px;
-  cursor: pointer;
-  transition:
-    background .4s ease,
-    box-shadow .4s ease;
-}
-
-.reunion-button:hover {
-  background: rgba(246,223,160,.15);
-  box-shadow: 0 0 25px rgba(246,223,160,.2);
-}
-
-.reunion-button:focus-visible,
-.reunion-stage:focus-visible {
-  outline: 2px solid #f6dfa0;
-  outline-offset: 6px;
-}
-
-/* Joined heart */
-
-.final-reunion.is-joined .reunion-half {
-  transform: translate(0, 0) rotate(0deg);
-  opacity: 1;
-  filter: drop-shadow(
-    0 0 12px rgba(255,220,150,.25)
-  );
-}
-
-.final-reunion.is-joined .reunion-glow {
-  opacity: 1;
-  transform: scale(1.2);
-  transition-delay: .8s;
-}
-
-.final-reunion.is-joined .reunion-title {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 1.5s;
-}
-
-.final-reunion.is-joined .reunion-star {
-  opacity: 1;
-}
-
-/* Animations */
-
-@keyframes heartFloating {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
-}
-
-@keyframes reunionTwinkle {
-  0%, 100% {
-    transform: scale(.7);
-  }
-  50% {
-    transform: scale(1.25);
-  }
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-
-  .final-reunion {
-    min-height: 85svh;
-    padding: 45px 12px;
-  }
-
-  .reunion-stage {
-    width: 82%;
-  }
-
-  .reunion-title {
-    font-size: 44px;
-  }
-
-  .reunion-button {
-    padding: 12px 18px;
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
-
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .final-reunion *,
-  .final-reunion *::before,
-  .final-reunion *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-}
-
-</style>
-
-<template id="reunion-template">
-
-  <section class="final-reunion" id="final-reunion">
-
-    <div class="reunion-stars" aria-hidden="true"></div>
-
-    <button
-      type="button"
-      class="reunion-stage"
-      aria-label="Bring the two hearts together"
-      aria-pressed="false"
-    >
-
-      <div class="reunion-glow"></div>
-
-      <div class="reunion-heart">
-
-        <img
-          class="reunion-half reunion-left"
-          src="assets/chibi-left.png"
-          alt="The Prince"
-          loading="lazy"
-        >
-
-        <img
-          class="reunion-half reunion-right"
-          src="assets/chibi-right.png"
-          alt="The Knight"
-          loading="lazy"
-        >
-
-      </div>
-
-    </button>
-
-    <h2 class="reunion-title">
-      Ever After
-    </h2>
-
-    <button
-      type="button"
-      class="reunion-button"
-      aria-pressed="false"
-    >
-      BRING THEM TOGETHER
-    </button>
-
-  </section>
-
-</template>
-
-<script>
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const story = document.getElementById("story");
-  const template = document.getElementById("reunion-template");
-
-  if (!story || !template) return;
-  if (document.getElementById("final-reunion")) return;
-
-  story.appendChild(
-    template.content.cloneNode(true)
-  );
-
-  const reunion = document.getElementById("final-reunion");
-
-  const stage = reunion.querySelector(".reunion-stage");
-  const button = reunion.querySelector(".reunion-button");
-  const stars = reunion.querySelector(".reunion-stars");
-
-  /* Create decorative stars */
-
-  for (let i = 0; i < 32; i++) {
-
-    const star = document.createElement("span");
-
-    star.className = "reunion-star";
-    star.textContent = i % 3 === 0 ? "✧" : "✦";
-
-    star.style.left = Math.random() * 100 + "%";
-    star.style.top = Math.random() * 100 + "%";
-
-    star.style.fontSize =
-      (7 + Math.random() * 13) + "px";
-
-    star.style.animationDelay =
-      (Math.random() * 4) + "s";
-
-    star.style.animationDuration =
-      (2 + Math.random() * 3) + "s";
-
-    stars.appendChild(star);
-
-  }
-
-  /* Join or replay */
-
-  function toggleReunion() {
-
-    const joined = reunion.classList.toggle("is-joined");
-
-    button.textContent = joined
-      ? "REPLAY"
-      : "BRING THEM TOGETHER";
-
-    button.setAttribute("aria-pressed", String(joined));
-    stage.setAttribute("aria-pressed", String(joined));
-
-  }
-
-  stage.addEventListener("click", toggleReunion);
-  button.addEventListener("click", toggleReunion);
-
-});
-
-</script>
-
-
-<!-- EVER AFTER — INDEPENDENT ENDING SCREEN -->
-
-<style>
-
-html {
-  background: #21040d;
-}
-
-/* The End navigation */
+/* ========================================
+   BEYOND THE ENDING
+======================================== */
 
 .ending-gateway {
-  width: 100%;
-  padding: 65px 20px 80px;
-  text-align: center;
-  color: #f6dfa0;
-}
-
-.ending-ornament {
-  font-size: 16px;
-  letter-spacing: 12px;
-  opacity: .7;
-  margin-bottom: 22px;
-}
-
-.the-end-button {
-  display: inline-block;
-  padding: 12px 35px;
-  border: none;
-  background: transparent;
-  color: #f6dfa0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(36px, 6vw, 56px);
-  font-style: italic;
-  cursor: pointer;
-  transition:
-    text-shadow .6s ease,
-    transform .6s ease;
-  animation: endingPulse 3s ease-in-out infinite;
-}
-
-.the-end-button:hover {
-  transform: scale(1.05);
-  text-shadow: 0 0 25px #f6dfa0;
-}
-
-.ending-hint {
-  margin-top: 15px;
-  font-family: Georgia, serif;
-  font-size: 9px;
-  letter-spacing: 4px;
-  opacity: .6;
-}
-
-/* Story fade-out */
-
-#story.ending-fade-out {
-  opacity: 0 !important;
-  animation: none !important;
-  transition: opacity 1.5s ease;
-  pointer-events: none;
-}
-
-/* Independent ending screen */
-
-#final-reunion {
-  width: 100%;
-  min-height: 100svh;
-  margin: 0;
-  padding: 45px 15px;
-  box-sizing: border-box;
-  background: radial-gradient(
-    ellipse at center,
-    #8d1930 0%,
-    #650d20 50%,
-    #21040d 100%
-  );
-}
-
-#final-reunion[hidden] {
-  display: none !important;
-}
-
-#final-reunion.ending-arrival {
-  animation: endingArrival 2s ease both;
-}
-
-#final-reunion .reunion-stage {
-  width: min(78vw, 550px, 65svh);
-}
-
-/* Return to beginning */
-
-.return-beginning {
-  position: relative;
-  display: inline-block;
-  margin-top: 30px;
-  padding: 10px 15px;
-  border: none;
-  background: transparent;
-  color: #f6dfa0;
-  font-family: Georgia, serif;
-  font-size: 10px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 1.5s ease,
-    visibility 1.5s ease;
-}
-
-#final-reunion.is-joined .return-beginning {
-  opacity: .75;
-  visibility: visible;
-  transition-delay: 2.5s;
-}
-
-.return-beginning:hover {
-  opacity: 1 !important;
-  text-shadow: 0 0 15px #f6dfa0;
-}
-
-.the-end-button:focus-visible,
-.return-beginning:focus-visible {
-  outline: 1px solid #f6dfa0;
-  outline-offset: 6px;
-}
-
-/* Dark transition screen */
-
-.ending-transition {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #21040d;
-  color: #f6dfa0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 1.5s ease;
-}
-
-.ending-transition.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.ending-transition-star {
-  font-size: 30px;
-  animation: endingPulse 2s ease-in-out infinite;
-}
-
-/* Animations */
-
-@keyframes endingPulse {
-  0%, 100% {
-    text-shadow: 0 0 5px rgba(246,223,160,.2);
-  }
-  50% {
-    text-shadow: 0 0 25px rgba(246,223,160,.8);
-  }
-}
-
-@keyframes endingArrival {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-
-  .ending-gateway {
-    padding: 45px 15px 65px;
-  }
-
-  #final-reunion {
-    padding: 35px 12px;
-  }
-
-  #final-reunion .reunion-stage {
-    width: 82vw;
-  }
-
-  .return-beginning {
-    font-size: 9px;
-  }
-
-}
-
-/* Reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .the-end-button,
-  .ending-transition-star,
-  #final-reunion.ending-arrival {
-    animation: none !important;
-  }
-
-  #story.ending-fade-out,
-  .ending-transition,
-  .return-beginning {
-    transition: none !important;
-  }
-
-}
-
-</style>
-
-<script>
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const story = document.getElementById("story");
-  const reunion = document.getElementById("final-reunion");
-
-  if (!story || !reunion) return;
-
-  if (document.getElementById("ending-gateway")) return;
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  let transitioning = false;
-
-  /* Move the chibi section outside the story */
-
-  reunion.hidden = true;
-
-  document.body.appendChild(reunion);
-
-  /* Create The End button */
-
-  const gateway = document.createElement("div");
-
-  gateway.id = "ending-gateway";
-  gateway.className = "ending-gateway";
-
-  gateway.innerHTML = `
-    <div class="ending-ornament" aria-hidden="true">
-      ✧ ─── ✦ ─── ✧
-    </div>
-
-    <button
-      type="button"
-      class="the-end-button"
-      id="the-end-button"
-    >
-      The End
-    </button>
-
-    <div class="ending-hint">
-      TAP TO CONTINUE
-    </div>
-  `;
-
-  story.appendChild(gateway);
-
-  /* Create transition screen */
-
-  const transition = document.createElement("div");
-
-  transition.className = "ending-transition";
-
-  transition.setAttribute("aria-hidden", "true");
-
-  transition.innerHTML = `
-    <span class="ending-transition-star">✦</span>
-  `;
-
-  document.body.appendChild(transition);
-
-  /* Return to beginning button */
-
-  const returnButton = document.createElement("button");
-
-  returnButton.type = "button";
-
-  returnButton.className = "return-beginning";
-
-  returnButton.textContent = "RETURN TO THE BEGINNING";
-
-  reunion.appendChild(returnButton);
-
-  /* Enter independent ending screen */
-
-  function enterEnding() {
-
-    if (transitioning) return;
-
-    transitioning = true;
-
-    transition.classList.add("is-visible");
-
-    story.classList.add("ending-fade-out");
-
-    setTimeout(function () {
-
-      story.hidden = true;
-
-      reunion.hidden = false;
-
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: "instant"
-      });
-
-      setTimeout(function () {
-
-        reunion.classList.add("ending-arrival");
-
-        transition.classList.remove("is-visible");
-
-        transitioning = false;
-
-        const heart = reunion.querySelector(".reunion-stage");
-
-        if (heart) {
-          heart.focus({ preventScroll: true });
-        }
-
-      }, reducedMotion ? 0 : 1000);
-
-    }, reducedMotion ? 0 : 1500);
-
-  }
-
-  /* Return to cover */
-
-  function returnToBeginning() {
-
-    if (transitioning) return;
-
-    transitioning = true;
-
-    transition.classList.add("is-visible");
-
-    setTimeout(function () {
-
-      window.location.reload();
-
-    }, reducedMotion ? 0 : 1500);
-
-  }
-
-  document
-    .getElementById("the-end-button")
-    .addEventListener("click", enterEnding);
-
-  returnButton.addEventListener(
-    "click",
-    returnToBeginning
-  );
-
-});
-
-</script>
-
-
-<!-- EVER AFTER — SECRET ENDING GATEWAY -->
-
-<style>
-
-#ending-gateway {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -2010,11 +585,13 @@ document.addEventListener("DOMContentLoaded", function () {
   stroke: #e38a96;
   stroke-width: 1.6;
   stroke-dasharray: 600;
-  animation: threadReveal 4s ease both;
+  stroke-dashoffset: 600;
   filter: drop-shadow(0 0 5px #e38a96);
 }
 
-/* Magical seal */
+.secret-portal.visible .secret-thread path {
+  animation: threadReveal 4s ease both;
+}
 
 .secret-seal {
   position: absolute;
@@ -2027,15 +604,14 @@ document.addEventListener("DOMContentLoaded", function () {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    #a62b40,
-    #650d20
+    #a32b40,
+    #650d20 70%
   );
-  color: #f6dfa0;
-  cursor: pointer;
+  color: var(--gold);
+  font-size: 40px;
   box-shadow:
-    0 0 30px rgba(246,223,160,.2),
-    inset 0 0 25px rgba(246,223,160,.12);
-  animation: sealBreathing 3s ease-in-out infinite;
+    0 0 25px rgba(246, 223, 160, .2),
+    inset 0 0 20px rgba(246, 223, 160, .1);
   transition:
     transform 1.2s ease,
     opacity 1.2s ease;
@@ -2044,32 +620,24 @@ document.addEventListener("DOMContentLoaded", function () {
 .secret-seal::before {
   content: "";
   position: absolute;
-  inset: 7px;
-  border: 1px solid #d9b574;
+  inset: -10px;
+  border: 1px dashed var(--muted-gold);
   border-radius: 50%;
+  animation: sealRotate 25s linear infinite;
 }
 
 .secret-seal::after {
   content: "";
   position: absolute;
-  inset: -13px;
-  border: 1px dashed rgba(246,223,160,.65);
+  inset: 8px;
+  border: 1px solid rgba(246, 223, 160, .5);
   border-radius: 50%;
-  animation: sealRotate 25s linear infinite;
-}
-
-.secret-seal-symbol {
-  display: block;
-  font-size: 65px;
-  line-height: 1;
-  text-shadow: 0 0 20px #f6dfa0;
 }
 
 .secret-seal:hover {
-  box-shadow: 0 0 55px rgba(246,223,160,.6);
+  box-shadow:
+    0 0 35px rgba(246, 223, 160, .6);
 }
-
-/* Decorative particles */
 
 .secret-particles {
   position: absolute;
@@ -2079,560 +647,94 @@ document.addEventListener("DOMContentLoaded", function () {
 
 .secret-particle {
   position: absolute;
-  color: #f6dfa0;
-  text-shadow: 0 0 8px #f6dfa0;
+  color: var(--gold);
+  font-size: var(--size);
   animation: secretTwinkle 3s ease-in-out infinite;
+  animation-delay: var(--delay);
+  text-shadow: 0 0 10px var(--gold);
 }
-
-/* Heading */
 
 .secret-heading {
   position: relative;
   margin: 15px 0 30px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(32px, 5vw, 54px);
+  color: var(--gold);
   font-weight: normal;
   font-style: italic;
-  line-height: 1.3;
-  color: #f6dfa0;
-  text-shadow: 0 0 20px rgba(246,223,160,.2);
+  font-size: clamp(30px, 6vw, 48px);
+  text-shadow: 0 0 25px rgba(246, 223, 160, .25);
 }
-
-/* Main navigation button */
 
 .secret-button {
   position: relative;
   overflow: hidden;
-  padding: 17px 28px;
-  border: 1px solid #d9b574;
-  background: rgba(65,0,15,.4);
-  color: #f6dfa0;
-  font-family: Georgia, serif;
-  font-size: 11px;
+  padding: 16px 25px;
+  border: 1px solid var(--muted-gold);
+  background: rgba(65, 0, 15, .4);
+  color: var(--gold);
+  font-size: 10px;
   letter-spacing: 3px;
-  cursor: pointer;
   transition:
     background .4s ease,
-    box-shadow .4s ease,
-    transform .4s ease;
+    opacity .8s ease;
+}
+
+.secret-button:hover {
+  background: rgba(246, 223, 160, .15);
 }
 
 .secret-button::before {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -100%;
-  width: 65%;
+  inset: 0;
   background: linear-gradient(
     110deg,
-    transparent,
-    rgba(246,223,160,.25),
-    transparent
+    transparent 20%,
+    rgba(246, 223, 160, .15) 50%,
+    transparent 80%
   );
-  transform: skewX(-20deg);
-  animation: secretShimmer 4s ease-in-out infinite;
+  transform: translateX(-120%);
+  animation: buttonShimmer 5s ease infinite;
   pointer-events: none;
-}
-
-.secret-button:hover {
-  background: rgba(246,223,160,.13);
-  box-shadow: 0 0 30px rgba(246,223,160,.25);
-  transform: translateY(-3px);
-}
-
-.secret-button:focus-visible,
-.secret-seal:focus-visible {
-  outline: 2px solid #f6dfa0;
-  outline-offset: 6px;
 }
 
 .secret-arrow {
   display: inline-block;
   margin-left: 8px;
-  animation: secretArrow 1.8s ease-in-out infinite;
+  animation: arrowMove 1.8s ease-in-out infinite;
 }
-
-.secret-bottom {
-  margin-top: 30px;
-  color: #d9b574;
-  font-size: 16px;
-  opacity: .7;
-}
-
-/* Opening the seal */
 
 .secret-portal.is-opening .secret-seal {
-  animation: none;
-  transform: translate(-50%, -50%) scale(1.8);
+  transform:
+    translate(-50%, -50%)
+    scale(1.8);
   opacity: 0;
 }
 
 .secret-portal.is-opening .secret-particle {
-  animation: secretBurst 1.2s ease-out forwards;
+  animation: particleBurst 1.2s ease-out both;
 }
 
 .secret-portal.is-opening .secret-button {
-  opacity: .5;
-  pointer-events: none;
-}
-
-.secret-portal.is-opening .secret-thread {
-  filter: brightness(1.7);
-  transition: filter 1s ease;
-}
-
-/* Animations */
-
-@keyframes sealBreathing {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(246,223,160,.2);
-  }
-  50% {
-    box-shadow: 0 0 45px rgba(246,223,160,.5);
-  }
-}
-
-@keyframes sealRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes secretTwinkle {
-  0%, 100% {
-    opacity: .25;
-    transform: scale(.7);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-  }
-}
-
-@keyframes secretShimmer {
-  0%, 35% { left: -100%; }
-  75%, 100% { left: 150%; }
-}
-
-@keyframes secretArrow {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(5px); }
+  opacity: .35;
 }
 
 @keyframes threadReveal {
-  from { stroke-dashoffset: 600; }
-  to { stroke-dashoffset: 0; }
-}
 
-@keyframes secretBurst {
-  from {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
-  }
   to {
-    opacity: 0;
-    transform:
-      translate(var(--burst-x), var(--burst-y))
-      scale(1.8);
-  }
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-
-  #ending-gateway {
-    padding: 55px 15px 75px;
-  }
-
-  .secret-art {
-    height: 170px;
-  }
-
-  .secret-seal {
-    width: 95px;
-    height: 95px;
-  }
-
-  .secret-seal-symbol {
-    font-size: 55px;
-  }
-
-  .secret-heading {
-    font-size: 35px;
-  }
-
-  .secret-button {
-    padding: 15px 18px;
-    font-size: 10px;
-    letter-spacing: 2px;
+    stroke-dashoffset: 0;
   }
 
 }
 
-@media (prefers-reduced-motion: reduce) {
+@keyframes sealRotate {
 
-  #ending-gateway *,
-  #ending-gateway *::before,
-  #ending-gateway *::after {
-    animation: none !important;
-    transition: none !important;
+  to {
+    transform: rotate(360deg);
   }
 
 }
 
-</style>
-
-<script>
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const gateway = document.getElementById("ending-gateway");
-
-  const originalButton =
-    document.getElementById("the-end-button");
-
-  if (!gateway || !originalButton) return;
-
-  if (gateway.querySelector(".secret-portal")) return;
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  let opening = false;
-
-  /* Preserve existing ending navigation */
-
-  originalButton.hidden = true;
-  originalButton.style.display = "none";
-
-  const oldOrnament =
-    gateway.querySelector(".ending-ornament");
-
-  const oldHint =
-    gateway.querySelector(".ending-hint");
-
-  if (oldOrnament) oldOrnament.remove();
-  if (oldHint) oldHint.remove();
-
-  /* Create secret gateway */
-
-  const portal = document.createElement("div");
-
-  portal.className = "secret-portal";
-
-  portal.innerHTML = `
-
-    <div class="secret-art">
-
-      <svg
-        class="secret-thread"
-        viewBox="0 0 400 190"
-        aria-hidden="true"
-      >
-
-        <path d="
-          M -20 135
-          C 45 135, 30 20, 95 65
-          S 150 145, 200 95
-          S 265 10, 310 65
-          S 355 140, 420 45
-        " />
-
-      </svg>
-
-      <div
-        class="secret-particles"
-        aria-hidden="true"
-      ></div>
-
-      <button
-        type="button"
-        class="secret-seal"
-        aria-label="Open the secret ending"
-      >
-        <span class="secret-seal-symbol">
-          ✦
-        </span>
-      </button>
-
-    </div>
-
-    <h2 class="secret-heading">
-      Beyond the Ending
-    </h2>
-
-    <button
-      type="button"
-      class="secret-button"
-    >
-      FOLLOW THE RED THREAD
-      <span class="secret-arrow">→</span>
-    </button>
-
-    <div
-      class="secret-bottom"
-      aria-hidden="true"
-    >
-      ✧
-    </div>
-
-  `;
-
-  gateway.appendChild(portal);
-
-  /* Create golden particles */
-
-  const particles =
-    portal.querySelector(".secret-particles");
-
-  for (let i = 0; i < 24; i++) {
-
-    const particle = document.createElement("span");
-
-    const angle = i * 2.39996;
-    const radius = 28 + Math.random() * 22;
-
-    const x = Math.cos(angle) * radius;
-    const y = Math.sin(angle) * radius;
-
-    particle.className = "secret-particle";
-
-    particle.textContent =
-      i % 3 === 0 ? "✧" : "✦";
-
-    particle.style.left = (50 + x) + "%";
-    particle.style.top = (50 + y) + "%";
-
-    particle.style.fontSize =
-      (6 + Math.random() * 9) + "px";
-
-    particle.style.animationDelay =
-      (Math.random() * 3) + "s";
-
-    particle.style.setProperty(
-      "--burst-x",
-      Math.cos(angle) * 150 + "px"
-    );
-
-    particle.style.setProperty(
-      "--burst-y",
-      Math.sin(angle) * 150 + "px"
-    );
-
-    particles.appendChild(particle);
-
-  }
-
-  /* Unlock the ending */
-
-  function openSecretEnding() {
-
-    if (opening) return;
-
-    opening = true;
-
-    portal.classList.add("is-opening");
-
-    portal.querySelector(".secret-seal").disabled = true;
-    portal.querySelector(".secret-button").disabled = true;
-
-    setTimeout(function () {
-
-      originalButton.click();
-
-    }, reducedMotion ? 0 : 1200);
-
-  }
-
-  portal
-    .querySelector(".secret-seal")
-    .addEventListener("click", openSecretEnding);
-
-  portal
-    .querySelector(".secret-button")
-    .addEventListener("click", openSecretEnding);
-
-});
-
-</script>
-
-
-<!-- EVER AFTER — MAGICAL STORY BACKGROUND -->
-
-<style>
-
-#story {
-  position: relative;
-  isolation: isolate;
-}
-
-/* Background star layer */
-
-.story-starlight {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* Individual golden stars */
-
-.story-star {
-  position: absolute;
-  display: block;
-  color: #f6dfa0;
-  line-height: 1;
-  opacity: .3;
-  text-shadow:
-    0 0 5px rgba(246,223,160,.7),
-    0 0 15px rgba(246,223,160,.3);
-  animation: storyStarTwinkle
-    var(--duration) ease-in-out infinite;
-  animation-delay: var(--delay);
-  will-change: opacity, transform;
-}
-
-/* Gentle twinkling */
-
-@keyframes storyStarTwinkle {
-
-  0%, 100% {
-    opacity: .15;
-    transform: scale(.75);
-  }
-
-  50% {
-    opacity: .85;
-    transform: scale(1.2);
-  }
-
-}
-
-/* Small golden particles */
-
-.story-star.is-dust {
-  border-radius: 50%;
-  background: #f6dfa0;
-  box-shadow: 0 0 6px #f6dfa0;
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-
-  .story-star {
-    text-shadow: 0 0 6px rgba(246,223,160,.6);
-  }
-
-}
-
-/* Reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .story-star {
-    animation: none !important;
-    opacity: .4;
-  }
-
-}
-
-</style>
-
-<script>
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const story = document.getElementById("story");
-
-  if (!story) return;
-
-  if (story.querySelector(".story-starlight")) return;
-
-  const starlight = document.createElement("div");
-
-  starlight.className = "story-starlight";
-  starlight.setAttribute("aria-hidden", "true");
-
-  story.prepend(starlight);
-
-  const isMobile = window.matchMedia(
-    "(max-width: 600px)"
-  ).matches;
-
-  const starCount = isMobile ? 45 : 85;
-
-  for (let i = 0; i < starCount; i++) {
-
-    const star = document.createElement("span");
-
-    star.className = "story-star";
-
-    const isDust = i % 3 === 0;
-
-    if (isDust) {
-
-      star.classList.add("is-dust");
-
-      const size = 1 + Math.random() * 2;
-
-      star.style.width = size + "px";
-      star.style.height = size + "px";
-
-    } else {
-
-      star.textContent = i % 4 === 0 ? "✧" : "✦";
-
-      star.style.fontSize =
-        (5 + Math.random() * 11) + "px";
-
-    }
-
-    star.style.left = Math.random() * 100 + "%";
-    star.style.top = Math.random() * 100 + "%";
-
-    star.style.setProperty(
-      "--duration",
-      (2.5 + Math.random() * 4) + "s"
-    );
-
-    star.style.setProperty(
-      "--delay",
-      (-Math.random() * 6) + "s"
-    );
-
-    starlight.appendChild(star);
-
-  }
-
-});
-
-</script>
-
-
-<!-- EVER AFTER — ENHANCED STARLIGHT & CINEMATIC TRANSITIONS -->
-
-<style>
-
-/* Brighter and denser starlight */
-
-#story .story-star {
-  color: #ffe6a8;
-  text-shadow:
-    0 0 5px rgba(255,230,168,.9),
-    0 0 12px rgba(246,223,160,.55);
-  animation-name: enhancedStarTwinkle;
-}
-
-#story .story-star.is-dust {
-  background: #ffe6a8;
-  box-shadow: 0 0 7px #f6dfa0;
-}
-
-@keyframes enhancedStarTwinkle {
+@keyframes secretTwinkle {
 
   0%, 100% {
     opacity: .25;
@@ -2641,30 +743,389 @@ document.addEventListener("DOMContentLoaded", function () {
 
   50% {
     opacity: 1;
+    transform: scale(1.2);
+  }
+
+}
+
+@keyframes buttonShimmer {
+
+  0%, 65% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(120%);
+  }
+
+}
+
+@keyframes arrowMove {
+
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(5px);
+  }
+
+}
+
+@keyframes particleBurst {
+
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform:
+      translate(var(--burst-x), var(--burst-y))
+      scale(2);
+  }
+
+}
+
+
+/* ========================================
+   CINEMATIC SCREEN TRANSITIONS
+======================================== */
+
+.ending-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--dark-red);
+  color: var(--gold);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 1.5s ease,
+    visibility 1.5s ease;
+}
+
+.ending-transition.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ending-transition-star {
+  font-size: 30px;
+  animation: endingPulse 2s ease-in-out infinite;
+  text-shadow:
+    0 0 15px rgba(246, 223, 160, .7),
+    0 0 35px rgba(246, 223, 160, .4);
+}
+
+.screen-arrival {
+  animation: screenArrival 2s ease both;
+}
+
+.screen-leaving {
+  opacity: 0 !important;
+  transition: opacity 1.5s ease !important;
+  pointer-events: none;
+  animation: none !important;
+}
+
+@keyframes screenArrival {
+
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+@keyframes endingPulse {
+
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(246, 223, 160, .2);
+  }
+
+  50% {
+    text-shadow: 0 0 25px rgba(246, 223, 160, .8);
+  }
+
+}
+
+
+/* ========================================
+   FINAL CHIBI REUNION
+======================================== */
+
+.final-reunion {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100svh;
+  padding: 45px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  text-align: center;
+  color: var(--gold);
+  background: radial-gradient(
+    ellipse at center,
+    #8d1930 0%,
+    #650d20 50%,
+    #21040d 100%
+  );
+}
+
+.reunion-stage {
+  position: relative;
+  width: min(78vw, 550px, 65svh);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.reunion-heart {
+  position: relative;
+  width: 100%;
+  animation: heartFloating 4s ease-in-out infinite;
+}
+
+.reunion-half {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition:
+    transform 2s cubic-bezier(.22, .61, .36, 1),
+    filter 2s ease,
+    opacity 2s ease;
+  pointer-events: none;
+}
+
+.reunion-left {
+  position: relative;
+  transform: translate(-12%, -2%) rotate(-5deg);
+  opacity: .9;
+}
+
+.reunion-right {
+  position: absolute;
+  inset: 0;
+  transform: translate(12%, 2%) rotate(5deg);
+  opacity: .9;
+}
+
+.reunion-glow {
+  position: absolute;
+  inset: -15%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 218, 143, .45),
+    rgba(255, 200, 100, .12) 45%,
+    transparent 70%
+  );
+  opacity: 0;
+  transform: scale(.7);
+  transition:
+    opacity 2s ease,
+    transform 2.5s ease;
+  pointer-events: none;
+}
+
+.reunion-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.reunion-star {
+  position: absolute;
+  color: var(--gold);
+  text-shadow: 0 0 12px var(--gold);
+  opacity: .25;
+  animation: reunionTwinkle 3s ease-in-out infinite;
+  transition: opacity 1.5s ease;
+}
+
+.reunion-title {
+  position: relative;
+  margin: 10px 0 25px;
+  font-size: clamp(40px, 7vw, 75px);
+  font-style: italic;
+  font-weight: normal;
+  line-height: 1.2;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateY(15px);
+  transition:
+    opacity 1.8s ease,
+    transform 1.8s ease;
+  text-shadow: 0 0 25px rgba(246, 223, 160, .45);
+}
+
+.final-reunion.is-joined .reunion-half {
+  transform: translate(0, 0) rotate(0deg);
+  opacity: 1;
+  filter: drop-shadow(
+    0 0 12px rgba(255, 220, 150, .25)
+  );
+}
+
+.final-reunion.is-joined .reunion-glow {
+  opacity: 1;
+  transform: scale(1.2);
+  transition-delay: .8s;
+}
+
+.final-reunion.is-joined .reunion-title {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 1.5s;
+}
+
+.final-reunion.is-joined .reunion-star {
+  opacity: 1;
+}
+
+.return-beginning {
+  position: relative;
+  margin-top: 30px;
+  padding: 10px 15px;
+  border: none;
+  background: transparent;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: .75;
+}
+
+.return-beginning:hover {
+  opacity: 1;
+  text-shadow: 0 0 15px var(--gold);
+}
+
+@keyframes heartFloating {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+
+}
+
+@keyframes reunionTwinkle {
+
+  0%, 100% {
+    transform: scale(.7);
+  }
+
+  50% {
     transform: scale(1.25);
   }
 
 }
 
-/* Cinematic cover transition */
 
-#cover.cinematic-leaving {
-  opacity: 0 !important;
-  pointer-events: none;
-  transition: opacity 1.5s ease !important;
+/* ========================================
+   ENDING SOUNDTRACK
+======================================== */
+
+.ending-soundtrack {
+  position: relative;
+  width: min(90%, 440px);
+  margin: 35px auto 10px;
+  padding: 28px 15px;
+  text-align: center;
+  color: var(--gold);
+  border-top: 1px solid rgba(217, 181, 116, .45);
+  border-bottom: 1px solid rgba(217, 181, 116, .45);
+  animation: soundtrackReveal 1.8s ease both;
 }
 
-/* Story entrance */
-
-#story.cinematic-arrival {
-  animation: cinematicStoryArrival 2s ease both;
+.soundtrack-ornament {
+  font-size: 15px;
+  letter-spacing: 8px;
+  color: var(--muted-gold);
+  margin-bottom: 20px;
 }
 
-@keyframes cinematicStoryArrival {
+.soundtrack-label {
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--muted-gold);
+  margin-bottom: 15px;
+}
+
+.soundtrack-title {
+  font-size: clamp(23px, 5vw, 32px);
+  font-weight: normal;
+  font-style: italic;
+  margin: 0 0 8px;
+}
+
+.soundtrack-artist {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--muted-gold);
+  margin-bottom: 25px;
+}
+
+.soundtrack-button {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.soundtrack-player {
+  width: 100%;
+  margin-top: 22px;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  background: var(--dark-red);
+  border: 1px solid #b99450;
+}
+
+.soundtrack-player iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  border: 0;
+}
+
+.soundtrack-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--muted-gold);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.soundtrack-link:hover {
+  text-decoration: underline;
+}
+
+@keyframes soundtrackReveal {
 
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(15px);
   }
 
   to {
@@ -2674,191 +1135,1956 @@ document.addEventListener("DOMContentLoaded", function () {
 
 }
 
-/* Consistent transition star */
 
-.ending-transition-star {
-  color: #f6dfa0;
-  font-size: 30px;
-  text-shadow:
-    0 0 15px rgba(246,223,160,.7),
-    0 0 35px rgba(246,223,160,.4);
+/* ========================================
+   PROJECT CREDITS
+======================================== */
+
+.project-credits {
+  position: relative;
+  text-align: center;
+  margin: 25px auto 5px;
+  color: var(--muted-gold);
+  font-size: 10px;
+  line-height: 2;
+  letter-spacing: 1px;
+  animation: fadeIn 1.8s ease both;
 }
 
-/* Accessibility */
+.credits-name {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+
+/* ========================================
+   GENERAL ANIMATIONS
+======================================== */
+
+@keyframes fadeIn {
+
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+@keyframes revealTitle {
+
+  from {
+    opacity: 0;
+    filter: brightness(1.8);
+  }
+
+  to {
+    opacity: 1;
+    filter: brightness(1);
+  }
+
+}
+
+
+/* ========================================
+   PERFORMANCE
+======================================== */
+
+body.effects-paused .story-star,
+body.effects-paused .reunion-star,
+body.effects-paused .reunion-heart,
+body.effects-paused .film-column,
+body.effects-paused .secret-particle,
+body.effects-paused .secret-seal::before,
+body.effects-paused .secret-button::before,
+body.effects-paused .secret-arrow {
+  animation-play-state: paused !important;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+
+  .cover {
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .artwork {
+    width: 100%;
+    height: 100svh;
+    aspect-ratio: auto;
+  }
+
+  .layer {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .story {
+    padding: 35px 18px;
+  }
+
+  .story-paper {
+    padding: 35px 24px;
+    font-size: 17px;
+  }
+
+  .film-window {
+    height: 65vw;
+    max-height: 340px;
+  }
+
+  .film-grid {
+    gap: 5px;
+  }
+
+  .tarot-grid {
+    gap: 12px;
+  }
+
+  .ending-gateway {
+    padding: 55px 10px 75px;
+  }
+
+  .secret-button {
+    padding: 14px 18px;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .final-reunion {
+    padding: 35px 12px;
+  }
+
+  .reunion-stage {
+    width: 82vw;
+  }
+
+  .reunion-title {
+    font-size: 44px;
+  }
+
+  .reunion-button {
+    padding: 12px 18px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .return-beginning {
+    font-size: 9px;
+  }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-  #story .story-star {
-    animation: none !important;
-    opacity: .5;
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
   }
 
-  #cover.cinematic-leaving {
-    transition: none !important;
+  .reveal.waiting {
+    opacity: 1;
+    transform: none;
   }
 
-  #story.cinematic-arrival {
+  .story-star {
+    opacity: .6;
+  }
+
+  .film-column {
     animation: none !important;
+  }
+
+  .secret-thread path {
+    stroke-dashoffset: 0;
   }
 
 }
 
 </style>
 
+</head>
+
+<body>
+
+
+<!-- ========================================
+     SCREEN 1 — COVER
+========================================= -->
+
+<main class="cover" id="cover">
+
+  <div class="artwork">
+
+    <picture>
+      <source
+        media="(min-width: 601px) and (orientation: landscape)"
+        srcset="assets/background-desktop.jpg"
+      >
+      <img
+        class="layer background"
+        src="assets/background.jpg"
+        alt=""
+        fetchpriority="high"
+      >
+    </picture>
+
+    <picture>
+      <source
+        media="(min-width: 601px) and (orientation: landscape)"
+        srcset="assets/oner-desktop.png"
+      >
+      <img
+        class="layer oner"
+        src="assets/Oner_EVER_AFTER_MOBILE.png"
+        alt="Moon Oner Hyeonjun"
+      >
+    </picture>
+
+    <picture>
+      <source
+        media="(min-width: 601px) and (orientation: landscape)"
+        srcset="assets/zeus-desktop.png"
+      >
+      <img
+        class="layer zeus"
+        src="assets/Zeus_EVER_AFTER_MOBILE.png"
+        alt="Choi Zeus Wooje"
+      >
+    </picture>
+
+    <picture>
+      <source
+        media="(min-width: 601px) and (orientation: landscape)"
+        srcset="assets/title-desktop.png"
+      >
+      <img
+        class="layer title"
+        src="assets/Title_EVER_AFTER_MOBILE.png"
+        alt="Ever After"
+      >
+    </picture>
+
+    <button
+      type="button"
+      class="enter-button"
+      id="enterButton"
+    >
+      ENTER THE STORY
+    </button>
+
+    <button
+      type="button"
+      class="resume-button"
+      id="resumeButton"
+      hidden
+    >
+      CONTINUE READING
+    </button>
+
+  </div>
+
+</main>
+
+
+<!-- ========================================
+     READING PROGRESS & STARLIGHT
+========================================= -->
+
+<div
+  class="progress-track"
+  id="progressTrack"
+  aria-hidden="true"
+  hidden
+>
+  <div
+    class="progress-bar"
+    id="progressBar"
+  ></div>
+</div>
+
+<div
+  class="story-starlight"
+  id="storyStarlight"
+  aria-hidden="true"
+  hidden
+></div>
+
+
+<!-- ========================================
+     SCREEN 2 — ORIGINAL SHORTFIC
+========================================= -->
+
+<main class="story" id="story" hidden>
+
+  <header class="story-header">
+    ✦ ON2EUS PRESENTS ✦
+  </header>
+
+  <article class="story-paper">
+
+    <div class="ornament" aria-hidden="true">
+      ✧ ─── ♔ ─── ✧
+    </div>
+
+    <p class="reveal">Căn phòng nhỏ chỉ rộng vẻn vẹn hơn 30 mét vuông. Đồ trang trí hết sức hạn chế, sắp xếp tùy tiện, trông qua không hề có chút dụng tâm nào. Đèn trong phòng được tắt quá nửa, thậm chí còn chẳng sáng bằng ánh trăng bên ngoài cửa sổ.</p>
+
+    <p class="reveal">Choi Wooje hạ tầm mắt từ tấm rèm nhung đen xuống tấm khăn trải bàn được thêu xen kẽ những họa tiết kỳ quái. Dường như đó là hai thứ cầu kỳ nhất trong căn phòng này. À, cầu kỳ nhất thì phải là chàng trai có mái đầu bạch kim đang ngồi chống tay lên mặt bàn, nhìn chằm chằm vào cậu suốt hơn 5 phút ở ngay giữa phòng kia. Gương mặt anh ẩn hiện giữa khoảng sáng tối, đã xuất hiện rất nhiều lần trong những cơn mơ vụn vặt của Choi Wooje,</p>
+
+    <p class="reveal">Đêm lập đông rét ngọt, gió mềm lay nhẹ rèm, ánh trăng rót vào phòng những sợi vàng óng ánh, rơi lên vai áo chàng trai ấy, khiến Choi Wooje không khỏi ngẩn ngơ.</p>
+
+    <p class="reveal">“Cuối cùng cậu vẫn đến đây nhỉ?”</p>
+
+    <p class="reveal">Chàng trai kia cuối cùng cũng lên tiếng, phá ngang bức màn tĩnh lặng đang phủ lên hai người. Wooje hơi giật mình trong một thoáng, đột nhiên cảm thấy như mình đã từng nghe giọng nói ở đâu đó rồi.</p>
+
+    <p class="reveal">“Anh là người bảo tôi đến mà?”</p>
+
+    <p class="reveal">“Lúc đó trông cậu chẳng có vẻ gì là tin tôi.” Chàng trai ngừng lại một chút, nghiêng nghẹ đầu lật lá bài trên bàn “Giờ trông cậu cũng rất nghi ngờ.”</p>
+
+    <p class="reveal">Wooje tiến tới gần chiếc bàn hơn, ánh mắt vừa vặn nhìn kỹ hình vẽ trên lá bài vừa được lật lên. Chàng kỵ sĩ cưỡi trên lưng ngựa, tay cầm một chiếc cốc vàng, dáng vẻ thẳng lưng vừa cao ngạo vừa kiên định.</p>
+
+    <p class="reveal">“Thì anh làm cho tôi tin đi. Chẳng phải đó là điều một Tarot Reader hay làm à?”</p>
+
+    <p class="reveal">Moon Hyeonjun. Wooje vô thức nhắc lại tên chàng trai kia trong đầu. Lần đầu tiên gặp nhau, anh vô tình đụng phải vai cậu, khiến ly choco ngon lành cậu vừa mua lập tức đổ ập lên vạt áo sơ mi trắng mới mua. Moon Hyeonjun trong lần đầu tiên gặp gỡ đó, vẫn là dáng vẻ của Moon Hyeonjun bây giờ, với mái tóc bạch kim rực rỡ, và đuôi mắt nheo lại hững hờ. Rõ ràng là lần đầu tiên, rõ ràng là hai đường thẳng song song, nhưng khoảnh khắc cậu nhìn thấy Moon Hyeonjun, có điều gì đó đột nhiên chạy dọc trong miền ký ức xa thẳm, dội về trong tâm trí cậu những âm thanh vừa quen vừa lạ. Tiếng những lưỡi kiếm chạm nhau sắc lạnh. Tiếng ngựa hí rộn rã giữa thảo nguyên lộng gió. Rồi tiếng gõ bàn phím liên tục chẳng ngừng. Tiếng hò reo cổ vũ vang vọng nơi khán đài. Choi Wooje đứng chết trân tại đó, vào lần đầu tiên gặp Moon Hyeonjun, nửa tỉnh nửa mơ nắm lấy cổ tay một chàng trai mà cậu tin rằng mình chưa từng gặp mặt.</p>
+
+    <p class="reveal dialogue">“Cậu có tin vào tiền kiếp không?”</p>
+
+    <p class="reveal">Đó là câu Moon Hyeonjun đã nói với Choi Wooje lần đầu gặp gỡ, và giờ vang lên lần nữa giữa căn phòng nhỏ. Anh nhìn thẳng vào mắt cậu không hề kiêng dè, như đang thăm dò mà cũng như đang khẳng định cảm xúc của cả hai hoàn toàn giống nhau.</p>
+
+    <p class="reveal">“Không”</p>
+
+    <p class="reveal">Wooje vẫn cố chấp. Câu từ chối ấy cũng chẳng làm Hyeonjun phiền lòng. Anh chỉ mỉm cười lật tiếp những lá bài tiếp theo. Động tác của anh không nhanh không chậm, nhưng có gì đó khiến Wooje cứ bị cuốn theo, như thể đang đợi chờ anh lật mở những trang truyện phủ bụi về cuộc đời nào đó cậu đã bỏ lỡ. Khi lá bài cuối cùng được lật lên, Hyeonjun gõ nhẹ xuống bàn ra hiệu cho Wooje ngồi xuống. Anh kẹp một lá bài giữa hai ngón tay, đưa lại gần tầm mắt cậu. The Lover. Cho dẫu tarot vốn chưa bao giờ là chủ đề mà Wooje để tâm tìm hiểu, cậu vẫn biết lá bài này mang ý nghĩa gì.</p>
+
+    <p class="reveal dialogue">“Là tình yêu”</p>
+
+    <p class="reveal">Wooje nhìn theo chuyển động môi của người đối diện, trong đầu bỗng lại tua chậm những thước phim kì lạ. Ở nơi đó, vẫn là người này, trên người mang một bộ giáp sắt ánh bạc, mái đầu bạch kim lấp lánh dưới ánh nắng mặt trời, đôi mắt lặng lẽ như mặt hồ mùa thu, chăm chú dõi theo bóng lưng cậu. Ở nơi đó, cơn đau đớn như ngàn mũi kim châm nơi ngực trái khiến cậu không ngăn được từng dòng nước mắt, khi người kia ngồi trên yên ngựa, ngoảnh đầu lại mỉm cười với cậu trong ráng chiều hồng cam. Ở nơi đó, chờ đợi nghìn trùng cuối cùng lại đổi lấy khoảnh khắc kẻ hầu cận trao về tay cậu thanh gươm sáng chói thay lời biệt ly ngàn thu. Thước phim khép lại ở nơi đó, khi cậu ngã gục giữa thảo nguyên xanh, nơi vùi chôn thân hình cậu yêu thương nhất cùng lời hứa kiếp sau vẫn nguyện bảo vệ cậu tới hơi thở cuối cùng.</p>
+
+    <div class="ornament" aria-hidden="true">✦</div>
+
+  </article>
+
+
+  <!-- THE KNIGHT & THE PRINCE -->
+
+  <section class="tarot-section reveal">
+
+    <div class="ornament" aria-hidden="true">✧</div>
+
+    <div class="tarot-grid">
+
+      <button
+        type="button"
+        class="tarot-card"
+        aria-label="Reveal The Knight"
+        aria-pressed="false"
+      >
+
+        <span class="tarot-inner">
+
+          <span class="tarot-face tarot-back">
+            <img
+              src="tarot-back.png"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            >
+          </span>
+
+          <span class="tarot-face tarot-front">
+            <img
+              src="tarot-knight.png"
+              alt="The Knight"
+              loading="lazy"
+              decoding="async"
+            >
+          </span>
+
+        </span>
+
+      </button>
+
+      <button
+        type="button"
+        class="tarot-card"
+        aria-label="Reveal The Prince"
+        aria-pressed="false"
+      >
+
+        <span class="tarot-inner">
+
+          <span class="tarot-face tarot-back">
+            <img
+              src="tarot-back.png"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            >
+          </span>
+
+          <span class="tarot-face tarot-front">
+            <img
+              src="tarot-prince.png"
+              alt="The Prince"
+              loading="lazy"
+              decoding="async"
+            >
+          </span>
+
+        </span>
+
+      </button>
+
+    </div>
+
+    <div class="tarot-hint">
+      TAP TO REVEAL
+    </div>
+
+  </section>
+
+
+  <!-- STORY CONTINUES -->
+
+  <article class="story-paper">
+
+    <div class="ornament" aria-hidden="true">
+      ✧ ─── ✧
+    </div>
+
+    <p class="reveal dialogue">“Không, nó hơn cả một tình yêu.”</p>
+
+    <p class="reveal">Hyeonjun đẩy lá bài kế tiếp tới bàn tay hẵng còn đang run rẩy của Wooje. Đầu ngón tay anh vô thức chạm nhẹ lên đầu ngón tay cậu, lạnh lẽo. Wooje giật mình rụt tay lại, cơn đau đầu tiếp tục ập tới cùng những thước phim kì lạ mới. Giữa một căn phòng xa lạ, cậu ngồi trước màn hình máy tính, không ngừng thao tác bàn phím. Giữa một căn phòng xa lạ, thời gian như ngưng đọng, chỉ còn những con tướng cùng đồ họa liên tục di chuyển và lóe sáng trên màn hình. Giữa một căn phòng xa lạ, luôn có một mái đầu bạch kim ở bên cậu, thi thoảng cậu nghe tiếng anh thở dài, thi thoảng cậu nghe giọng anh cáu gắt, thi thoảng anh gọi tên cậu với đủ các sắc thái cảm xúc khác nhau. Thước phim chuyển cảnh liên tục, đưa cậu ra khỏi căn phòng, lại đưa cậu tới những sân thi đấu, những phòng kính feedback, rồi hành lang ký túc xá, căng tin ngào ngạt mùi đồ ăn. Điểm duy nhất không thay đổi trong những khung hình ấy, là một mái đầu bạch kim, giọng anh nói, tiếng anh cười, là sự hiện diện của anh trong cuộc sống thường nhật của cậu. Thước phim khép lại khi cậu kéo chiếc vali trên con đường đầy tuyết trắng, bỏ lại đằng sau hình bóng anh đơn độc.</p>
+
+    <div class="ornament" aria-hidden="true">✦</div>
+
+  </article>
+
+
+  <!-- MEMORY FILM STRIPS -->
+
+  <section class="memory-section reveal">
+
+    <div class="ornament" aria-hidden="true">✧</div>
+
+    <div class="film-window">
+
+      <div class="film-grid">
+
+        <div class="film-column">
+
+          <img src="film-1.jpg" alt="ON2EUS memory 1" loading="lazy" decoding="async">
+          <img src="film-1.jpg" alt="" loading="lazy" decoding="async">
+          <img src="film-1.jpg" alt="" loading="lazy" decoding="async">
+
+        </div>
+
+        <div class="film-column">
+
+          <img src="film-2.jpg" alt="ON2EUS memory 2" loading="lazy" decoding="async">
+          <img src="film-2.jpg" alt="" loading="lazy" decoding="async">
+          <img src="film-2.jpg" alt="" loading="lazy" decoding="async">
+
+        </div>
+
+        <div class="film-column">
+
+          <img src="film-3.jpg" alt="ON2EUS memory 3" loading="lazy" decoding="async">
+          <img src="film-3.jpg" alt="" loading="lazy" decoding="async">
+          <img src="film-3.jpg" alt="" loading="lazy" decoding="async">
+
+        </div>
+
+        <div class="film-column">
+
+          <img src="film-4.jpg" alt="ON2EUS memory 4" loading="lazy" decoding="async">
+          <img src="film-4.jpg" alt="" loading="lazy" decoding="async">
+          <img src="film-4.jpg" alt="" loading="lazy" decoding="async">
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- STORY CONTINUES -->
+
+  <article class="story-paper">
+
+    <div class="ornament" aria-hidden="true">
+      ✧ ─── ✧
+    </div>
+
+    <p class="reveal dialogue">“Nó là nhân duyên không thể chia cắt”</p>
+
+    <p class="reveal">“Anh nói cái gì vậy, tôi không hiểu gì hết.”</p>
+
+    <p class="reveal">“Giữa tôi với cậu, có một mối nhân duyên đã qua ba kiếp, không thể chia cắt.”</p>
+
+    <p class="reveal">Trái với vẻ hoảng hốt của Wooje, Hyeonjun rất bình tĩnh, chỉ tay vào từng lá bài, chậm rãi cất lời, như thể đang kể một câu chuyện không phải của mình.</p>
+
+    <p class="reveal">“Kiếp đầu tiên tôi là kỵ sĩ, cậu là hoàng tử. Tôi đơn phương cậu suốt nhiều năm tháng, cuối cùng bỏ mạng nơi sa trường rồi mới biết, trái tim cậu cũng hướng về tôi.”</p>
+
+    <p class="reveal">“Kiếp thứ hai tôi và cậu cùng là tuyển thủ thể thao điện tử, thi đấu với nhau, cùng đội rồi lại khác đội, nhưng mối quan hệ khắn khít chưa từng tách rời.”</p>
+
+    <p class="reveal dialogue">“Kiếp thứ ba là kiếp này, chúng ta lại gặp nhau.”</p>
+
+    <div class="ornament" aria-hidden="true">✦</div>
+
+  </article>
+
+
+  <!-- EVER AFTER TAROT CARD -->
+
+  <section class="tarot-section reveal">
+
+    <div class="ornament" aria-hidden="true">✧</div>
+
+    <div class="tarot-grid">
+
+      <button
+        type="button"
+        class="tarot-card"
+        aria-label="Reveal Ever After"
+        aria-pressed="false"
+      >
+
+        <span class="tarot-inner">
+
+          <span class="tarot-face tarot-back">
+            <img
+              src="tarot-back.png"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            >
+          </span>
+
+          <span class="tarot-face tarot-front">
+            <img
+              src="tarot-ever-after.png"
+              alt="Ever After"
+              loading="lazy"
+              decoding="async"
+            >
+          </span>
+
+        </span>
+
+      </button>
+
+    </div>
+
+    <div class="tarot-hint">
+      TAP TO REVEAL
+    </div>
+
+  </section>
+
+
+  <!-- FINAL PART OF THE CURRENT SHORTFIC -->
+
+  <article class="story-paper">
+
+    <div class="ornament" aria-hidden="true">
+      ✧ ─── ✧
+    </div>
+
+    <p class="reveal">Choi Wooje khó tin nhìn Moon Hyeonjun. Mái tóc bạch kim vẫn lấp lánh phủ đầy ánh trăng. Rõ ràng trong những cơn mơ đứt quãng, kết cục của cả hai luôn là chia lìa, tan vỡ khiến cậu nhói lòng không thôi. Vậy mà anh lại tự tin nói rằng, nhân duyên của hai người là nhân duyên không thể chia cắt.</p>
+
+    <p class="reveal">“Anh đang nói cái gì vậy chứ? Mấy chuyện này còn khó tin hơn việc tôi sẽ giàu có ngay trong ngày mai. Tarot reader kiểu gì không hiểu.”</p>
+
+    <p class="reveal">Wooje gạt bay mấy lá bài xuống khỏi mặt bàn, tức giận đứng dậy khỏi chỗ, quay lưng định bỏ đi. Rõ ràng cậu không nên tới nơi này. Rõ ràng cậu không nên nghe theo lời anh. Rõ ràng cậu không nên ngồi đây nghe anh bịa ra mấy cái hoang đường như vậy. Hay là anh đã thôi miên cậu, khiến cậu không thể ngừng nghĩ tới anh, mơ về anh. Nhưng mà để làm cái gì cơ chứ? Cả hai thậm chí chẳng có chút liên quan nào tới nhau.</p>
+
+    <p class="reveal dialogue">“Cái gì đã gọi là định mệnh, dù cậu có phủ nhận thế nào cũng vẫn sẽ xảy ra. Hẹn gặp lại, Choi Wooje.”</p>
+
+    <div class="ornament" aria-hidden="true">✦</div>
+
+  </article>
+
+
+  <footer class="story-footer">
+    Ever After — ON2EUS
+  </footer>
+
+
+  <!-- BEYOND THE ENDING -->
+
+  <section class="ending-gateway" id="endingGateway">
+
+    <div class="secret-portal reveal" id="secretPortal">
+
+      <div class="secret-art">
+
+        <svg
+          class="secret-thread"
+          viewBox="0 0 420 190"
+          aria-hidden="true"
+        >
+          <path d="M-10 130 C45 25 100 170 155 95 S240 10 285 100 S365 175 430 55"/>
+        </svg>
+
+        <div
+          class="secret-particles"
+          id="secretParticles"
+          aria-hidden="true"
+        ></div>
+
+        <button
+          type="button"
+          class="secret-seal"
+          id="secretSeal"
+          aria-label="Open the secret ending"
+        >
+          ✦
+        </button>
+
+      </div>
+
+      <h2 class="secret-heading">
+        Beyond the Ending
+      </h2>
+
+      <button
+        type="button"
+        class="secret-button"
+        id="secretButton"
+      >
+        FOLLOW THE RED THREAD
+        <span class="secret-arrow">→</span>
+      </button>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- ========================================
+     SCREEN 3 — CHIBI REUNION
+========================================= -->
+
+<main
+  class="final-reunion"
+  id="final-reunion"
+  hidden
+>
+
+  <div
+    class="reunion-stars"
+    id="reunionStars"
+    aria-hidden="true"
+  ></div>
+
+  <button
+    type="button"
+    class="reunion-stage"
+    id="reunionStage"
+    aria-label="Bring the two hearts together"
+    aria-pressed="false"
+  >
+
+    <div class="reunion-glow"></div>
+
+    <div class="reunion-heart">
+
+      <img
+        class="reunion-half reunion-left"
+        src="assets/chibi-left.png"
+        alt="The Prince"
+        loading="lazy"
+        decoding="async"
+      >
+
+      <img
+        class="reunion-half reunion-right"
+        src="assets/chibi-right.png"
+        alt="The Knight"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+  </button>
+
+  <h2 class="reunion-title">
+    Ever After
+  </h2>
+
+  <button
+    type="button"
+    class="gold-button reunion-button"
+    id="reunionButton"
+    aria-pressed="false"
+  >
+    BRING THEM TOGETHER
+  </button>
+
+
+  <!-- ENDING THEME -->
+
+  <section
+    class="ending-soundtrack"
+    id="endingSoundtrack"
+    hidden
+  >
+
+    <div
+      class="soundtrack-ornament"
+      aria-hidden="true"
+    >
+      ✧ ─── ✦ ─── ✧
+    </div>
+
+    <div class="soundtrack-label">
+      OUR ENDING THEME
+    </div>
+
+    <h2 class="soundtrack-title">
+      Kỵ Sĩ Và Ánh Sao
+    </h2>
+
+    <div class="soundtrack-artist">
+      ĐÔNG NHI
+    </div>
+
+    <button
+      type="button"
+      class="gold-button soundtrack-button"
+      id="musicButton"
+      aria-expanded="false"
+      aria-controls="musicPlayer"
+    >
+      ▶ &nbsp; PLAY OUR SOUNDTRACK
+    </button>
+
+    <div
+      class="soundtrack-player"
+      id="musicPlayer"
+      hidden
+    ></div>
+
+    <a
+      class="soundtrack-link"
+      href="https://www.youtube.com/watch?v=rCKzH0VPVMM"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Listen on YouTube ↗
+    </a>
+
+  </section>
+
+
+  <!-- PROJECT CREDITS -->
+
+  <footer
+    class="project-credits"
+    id="projectCredits"
+    hidden
+  >
+
+    <div class="credits-name">
+      EVER AFTER — ON2EUS
+    </div>
+
+    <div>
+      An Interactive Fairytale
+    </div>
+
+    <div>
+      An unofficial fan project.
+    </div>
+
+    <div>
+      Soundtrack: Kỵ Sĩ Và Ánh Sao — Đông Nhi
+    </div>
+
+    <div aria-hidden="true">
+      ✧
+    </div>
+
+  </footer>
+
+
+  <button
+    type="button"
+    class="return-beginning"
+    id="returnButton"
+    hidden
+  >
+    RETURN TO THE BEGINNING
+  </button>
+
+</main>
+
+
+<!-- CINEMATIC TRANSITION OVERLAY -->
+
+<div
+  class="ending-transition"
+  id="screenTransition"
+  aria-hidden="true"
+>
+  <span class="ending-transition-star">
+    ✦
+  </span>
+</div>
+
+
+<!-- ========================================
+     JAVASCRIPT
+========================================= -->
+
 <script>
 
-document.addEventListener("DOMContentLoaded", function () {
+"use strict";
 
-  const cover = document.getElementById("cover");
-  const story = document.getElementById("story");
 
-  if (!cover || !story) return;
+/* ========================================
+   ELEMENTS & STATE
+======================================== */
 
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
+const cover =
+  document.getElementById("cover");
+
+const story =
+  document.getElementById("story");
+
+const reunion =
+  document.getElementById("final-reunion");
+
+const transition =
+  document.getElementById("screenTransition");
+
+const starlight =
+  document.getElementById("storyStarlight");
+
+const progressTrack =
+  document.getElementById("progressTrack");
+
+const progressBar =
+  document.getElementById("progressBar");
+
+const enterButton =
+  document.getElementById("enterButton");
+
+const resumeButton =
+  document.getElementById("resumeButton");
+
+const secretPortal =
+  document.getElementById("secretPortal");
+
+const secretSeal =
+  document.getElementById("secretSeal");
+
+const secretButton =
+  document.getElementById("secretButton");
+
+const reunionStage =
+  document.getElementById("reunionStage");
+
+const reunionButton =
+  document.getElementById("reunionButton");
+
+const endingSoundtrack =
+  document.getElementById("endingSoundtrack");
+
+const musicButton =
+  document.getElementById("musicButton");
+
+const musicPlayer =
+  document.getElementById("musicPlayer");
+
+const projectCredits =
+  document.getElementById("projectCredits");
+
+const returnButton =
+  document.getElementById("returnButton");
+
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+const storageKey =
+  "ever-after-reading-position";
+
+const storyParagraphs =
+  Array.from(story.querySelectorAll("article p"));
+
+let currentScreen = "cover";
+let transitioning = false;
+let revealInitialized = false;
+let starsInitialized = false;
+let reunionStarsInitialized = false;
+let secretOpening = false;
+let musicPlaying = false;
+let restoringPosition = false;
+
+let soundtrackTimer;
+let saveTimer;
+let progressFrame = 0;
+let revealObserver;
+let filmObserver;
+
+
+/* ========================================
+   HELPERS
+======================================== */
+
+function wait(milliseconds) {
+
+  return new Promise(function (resolve) {
+
+    setTimeout(
+      resolve,
+      reducedMotion ? 0 : milliseconds
+    );
+
+  });
+
+}
+
+function scrollToTop() {
+
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "instant"
+  });
+
+}
+
+function safeFocus(element) {
+
+  if (!element) return;
+
+  try {
+
+    element.focus({
+      preventScroll: true
+    });
+
+  } catch (error) {
+
+    element.focus();
+
+  }
+
+}
+
+
+/* ========================================
+   READING STARLIGHT
+======================================== */
+
+function initializeStoryStars() {
+
+  if (starsInitialized) return;
+
+  starsInitialized = true;
+
+  const isMobile = window.matchMedia(
+    "(max-width: 600px)"
   ).matches;
 
-  /* PART 1 — Increase the number of stars */
+  const starCount = isMobile ? 140 : 240;
 
-  const starlight = story.querySelector(".story-starlight");
+  const fragment =
+    document.createDocumentFragment();
 
-  if (starlight) {
+  for (let i = 0; i < starCount; i++) {
 
-    starlight.replaceChildren();
+    const star =
+      document.createElement("span");
 
-    const isMobile = window.matchMedia(
-      "(max-width: 600px)"
-    ).matches;
+    star.className = "story-star";
 
-    const starCount = isMobile ? 140 : 240;
+    if (i % 3 === 0) {
 
-    for (let i = 0; i < starCount; i++) {
+      star.classList.add("is-dust");
 
-      const star = document.createElement("span");
+      const size =
+        1 + Math.random() * 2.5;
 
-      star.className = "story-star";
+      star.style.width = size + "px";
+      star.style.height = size + "px";
 
-      const isDust = i % 3 === 0;
+    } else {
 
-      if (isDust) {
+      star.textContent =
+        i % 4 === 0 ? "✧" : "✦";
 
-        star.classList.add("is-dust");
+      const size = i % 8 === 0
+        ? 15 + Math.random() * 8
+        : 5 + Math.random() * 10;
 
-        const size = 1 + Math.random() * 2.5;
+      star.style.fontSize = size + "px";
 
-        star.style.width = size + "px";
-        star.style.height = size + "px";
+    }
 
-      } else {
+    star.style.left =
+      Math.random() * 100 + "%";
 
-        star.textContent =
-          i % 4 === 0 ? "✧" : "✦";
+    star.style.top =
+      Math.random() * 100 + "%";
 
-        const size = i % 8 === 0
-          ? 15 + Math.random() * 8
-          : 5 + Math.random() * 10;
+    star.style.setProperty(
+      "--duration",
+      2.5 + Math.random() * 4 + "s"
+    );
 
-        star.style.fontSize = size + "px";
+    star.style.setProperty(
+      "--delay",
+      -Math.random() * 7 + "s"
+    );
+
+    fragment.appendChild(star);
+
+  }
+
+  starlight.appendChild(fragment);
+
+}
+
+
+/* ========================================
+   SECRET ENDING PARTICLES
+======================================== */
+
+function initializeSecretParticles() {
+
+  const container =
+    document.getElementById("secretParticles");
+
+  const fragment =
+    document.createDocumentFragment();
+
+  for (let i = 0; i < 24; i++) {
+
+    const particle =
+      document.createElement("span");
+
+    particle.className = "secret-particle";
+
+    particle.textContent =
+      i % 3 === 0 ? "✧" : "✦";
+
+    particle.style.left =
+      Math.random() * 100 + "%";
+
+    particle.style.top =
+      Math.random() * 100 + "%";
+
+    particle.style.setProperty(
+      "--size",
+      5 + Math.random() * 10 + "px"
+    );
+
+    particle.style.setProperty(
+      "--delay",
+      -Math.random() * 4 + "s"
+    );
+
+    particle.style.setProperty(
+      "--burst-x",
+      (Math.random() - .5) * 250 + "px"
+    );
+
+    particle.style.setProperty(
+      "--burst-y",
+      (Math.random() - .5) * 200 + "px"
+    );
+
+    fragment.appendChild(particle);
+
+  }
+
+  container.appendChild(fragment);
+
+}
+
+
+/* ========================================
+   REUNION STARS
+======================================== */
+
+function initializeReunionStars() {
+
+  if (reunionStarsInitialized) return;
+
+  reunionStarsInitialized = true;
+
+  const container =
+    document.getElementById("reunionStars");
+
+  const fragment =
+    document.createDocumentFragment();
+
+  for (let i = 0; i < 32; i++) {
+
+    const star =
+      document.createElement("span");
+
+    star.className = "reunion-star";
+
+    star.textContent =
+      i % 3 === 0 ? "✧" : "✦";
+
+    star.style.left =
+      Math.random() * 100 + "%";
+
+    star.style.top =
+      Math.random() * 100 + "%";
+
+    star.style.fontSize =
+      7 + Math.random() * 13 + "px";
+
+    star.style.animationDelay =
+      -Math.random() * 4 + "s";
+
+    star.style.animationDuration =
+      2 + Math.random() * 3 + "s";
+
+    fragment.appendChild(star);
+
+  }
+
+  container.appendChild(fragment);
+
+}
+
+
+/* ========================================
+   SCROLL REVEAL
+======================================== */
+
+function initializeReveal() {
+
+  if (revealInitialized) return;
+
+  revealInitialized = true;
+
+  const elements =
+    story.querySelectorAll(".reveal");
+
+  if (
+    reducedMotion ||
+    !("IntersectionObserver" in window)
+  ) {
+
+    elements.forEach(function (element) {
+
+      element.classList.add("visible");
+
+    });
+
+    return;
+
+  }
+
+  revealObserver = new IntersectionObserver(
+    function (entries) {
+
+      entries.forEach(function (entry) {
+
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add("visible");
+
+        revealObserver.unobserve(entry.target);
+
+      });
+
+    },
+    {
+      threshold: 0.01
+    }
+  );
+
+  elements.forEach(function (element) {
+
+    element.classList.add("waiting");
+
+    revealObserver.observe(element);
+
+  });
+
+}
+
+
+/* ========================================
+   FILM STRIP OBSERVER
+======================================== */
+
+function initializeFilmObserver() {
+
+  const memories =
+    story.querySelectorAll(".memory-section");
+
+  if (reducedMotion) return;
+
+  if (!("IntersectionObserver" in window)) {
+
+    memories.forEach(function (memory) {
+
+      memory.classList.add("film-active");
+
+    });
+
+    return;
+
+  }
+
+  filmObserver = new IntersectionObserver(
+    function (entries) {
+
+      entries.forEach(function (entry) {
+
+        entry.target.classList.toggle(
+          "film-active",
+          entry.isIntersecting &&
+          currentScreen === "story"
+        );
+
+      });
+
+    },
+    {
+      threshold: 0.01
+    }
+  );
+
+  memories.forEach(function (memory) {
+
+    filmObserver.observe(memory);
+
+  });
+
+}
+
+
+/* ========================================
+   TAROT CARD INTERACTION
+======================================== */
+
+document.querySelectorAll(".tarot-card")
+  .forEach(function (card) {
+
+    card.addEventListener("click", function () {
+
+      const flipped =
+        card.classList.toggle("flipped");
+
+      card.setAttribute(
+        "aria-pressed",
+        String(flipped)
+      );
+
+    });
+
+  });
+
+
+/* ========================================
+   READING PROGRESS
+======================================== */
+
+function updateProgress() {
+
+  if (currentScreen !== "story") return;
+
+  const totalHeight =
+    document.documentElement.scrollHeight -
+    window.innerHeight;
+
+  const progress = totalHeight > 0
+    ? Math.min(
+        1,
+        Math.max(
+          0,
+          window.scrollY / totalHeight
+        )
+      )
+    : 1;
+
+  progressBar.style.transform =
+    "scaleX(" + progress + ")";
+
+}
+
+function requestProgress() {
+
+  if (progressFrame) return;
+
+  progressFrame = requestAnimationFrame(
+    function () {
+
+      progressFrame = 0;
+
+      updateProgress();
+
+    }
+  );
+
+}
+
+
+/* ========================================
+   SAVE READING POSITION
+======================================== */
+
+function getSavedPosition() {
+
+  try {
+
+    const saved = JSON.parse(
+      localStorage.getItem(storageKey) || "null"
+    );
+
+    if (
+      saved &&
+      Number.isInteger(saved.index) &&
+      saved.index >= 0 &&
+      saved.index < storyParagraphs.length
+    ) {
+
+      return saved;
+
+    }
+
+  } catch (error) {}
+
+  return null;
+
+}
+
+function clearSavedPosition() {
+
+  clearTimeout(saveTimer);
+
+  try {
+
+    localStorage.removeItem(storageKey);
+
+  } catch (error) {}
+
+}
+
+function saveReadingPosition() {
+
+  if (
+    currentScreen !== "story" ||
+    transitioning ||
+    restoringPosition
+  ) return;
+
+  if (window.scrollY < 100) return;
+
+  let nearestIndex = 0;
+
+  let nearestDistance = Infinity;
+
+  const readingLine =
+    window.innerHeight * .25;
+
+  storyParagraphs.forEach(
+    function (paragraph, index) {
+
+      const rectangle =
+        paragraph.getBoundingClientRect();
+
+      const distance =
+        rectangle.top <= readingLine &&
+        rectangle.bottom >= readingLine
+          ? 0
+          : Math.min(
+              Math.abs(rectangle.top - readingLine),
+              Math.abs(rectangle.bottom - readingLine)
+            );
+
+      if (distance < nearestDistance) {
+
+        nearestDistance = distance;
+
+        nearestIndex = index;
 
       }
 
-      star.style.left = Math.random() * 100 + "%";
-      star.style.top = Math.random() * 100 + "%";
+    }
+  );
 
-      star.style.setProperty(
-        "--duration",
-        (2.5 + Math.random() * 4) + "s"
-      );
+  const paragraph =
+    storyParagraphs[nearestIndex];
 
-      star.style.setProperty(
-        "--delay",
-        (-Math.random() * 7) + "s"
-      );
+  const rectangle =
+    paragraph.getBoundingClientRect();
 
-      starlight.appendChild(star);
+  const offset = Math.max(
+    0,
+    Math.min(
+      1,
+      (readingLine - rectangle.top) /
+      Math.max(1, rectangle.height)
+    )
+  );
+
+  try {
+
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify({
+        index: nearestIndex,
+        offset: offset
+      })
+    );
+
+  } catch (error) {}
+
+}
+
+function scheduleSave() {
+
+  if (
+    currentScreen !== "story" ||
+    transitioning ||
+    restoringPosition
+  ) return;
+
+  clearTimeout(saveTimer);
+
+  saveTimer = setTimeout(
+    saveReadingPosition,
+    350
+  );
+
+}
+
+function restoreReadingPosition(saved) {
+
+  if (!saved) return;
+
+  const paragraph =
+    storyParagraphs[saved.index];
+
+  if (!paragraph) return;
+
+  story.querySelectorAll(".reveal")
+    .forEach(function (element) {
+
+      element.classList.add("visible");
+
+    });
+
+  const rectangle =
+    paragraph.getBoundingClientRect();
+
+  const offset = Math.max(
+    0,
+    Math.min(
+      1,
+      Number(saved.offset) || 0
+    )
+  );
+
+  const destination =
+    window.scrollY +
+    rectangle.top +
+    rectangle.height * offset -
+    window.innerHeight * .25;
+
+  window.scrollTo({
+    top: Math.max(0, destination),
+    left: 0,
+    behavior: "instant"
+  });
+
+  updateProgress();
+
+}
+
+
+/* ========================================
+   CINEMATIC TRANSITION
+======================================== */
+
+async function changeScreen(
+  from,
+  to,
+  nextScreen,
+  prepareScreen
+) {
+
+  if (transitioning) return;
+
+  transitioning = true;
+
+  transition.classList.add("is-visible");
+
+  from.classList.add("screen-leaving");
+
+  await wait(1500);
+
+  from.hidden = true;
+
+  from.classList.remove(
+    "screen-leaving",
+    "screen-arrival"
+  );
+
+  to.hidden = false;
+
+  currentScreen = nextScreen;
+
+  starlight.hidden =
+    nextScreen !== "story";
+
+  progressTrack.hidden =
+    nextScreen !== "story";
+
+  scrollToTop();
+
+  if (prepareScreen) {
+
+    prepareScreen();
+
+  }
+
+  await wait(1000);
+
+  to.classList.add("screen-arrival");
+
+  transition.classList.remove("is-visible");
+
+  await wait(1500);
+
+  to.classList.remove("screen-arrival");
+
+  transitioning = false;
+
+}
+
+
+/* ========================================
+   ENTER STORY
+======================================== */
+
+async function enterStory(resume) {
+
+  if (
+    transitioning ||
+    currentScreen !== "cover"
+  ) return;
+
+  const saved = resume
+    ? getSavedPosition()
+    : null;
+
+  if (!resume) {
+
+    clearSavedPosition();
+
+  }
+
+  restoringPosition = Boolean(saved);
+
+  await changeScreen(
+    cover,
+    story,
+    "story",
+    function () {
+
+      initializeStoryStars();
+
+      initializeReveal();
+
+      updateProgress();
+
+      if (saved) {
+
+        restoreReadingPosition(saved);
+
+      }
+
+    }
+  );
+
+  if (saved) {
+
+    restoreReadingPosition(saved);
+
+  }
+
+  restoringPosition = false;
+
+  updateProgress();
+
+}
+
+enterButton.addEventListener(
+  "click",
+  function () {
+
+    enterStory(false);
+
+  }
+);
+
+resumeButton.addEventListener(
+  "click",
+  function () {
+
+    enterStory(true);
+
+  }
+);
+
+if (getSavedPosition()) {
+
+  resumeButton.hidden = false;
+
+}
+
+
+/* ========================================
+   OPEN SECRET ENDING
+======================================== */
+
+async function openSecretEnding() {
+
+  if (
+    secretOpening ||
+    transitioning ||
+    currentScreen !== "story"
+  ) return;
+
+  secretOpening = true;
+
+  secretPortal.classList.add("is-opening");
+
+  secretButton.disabled = true;
+  secretSeal.disabled = true;
+
+  clearSavedPosition();
+
+  await wait(1200);
+
+  await changeScreen(
+    story,
+    reunion,
+    "reunion",
+    function () {
+
+      initializeReunionStars();
+
+      story.querySelectorAll(".memory-section")
+        .forEach(function (memory) {
+
+          memory.classList.remove("film-active");
+
+        });
+
+    }
+  );
+
+  clearSavedPosition();
+
+  safeFocus(reunionStage);
+
+}
+
+secretSeal.addEventListener(
+  "click",
+  openSecretEnding
+);
+
+secretButton.addEventListener(
+  "click",
+  openSecretEnding
+);
+
+
+/* ========================================
+   SOUNDTRACK PLAYER
+======================================== */
+
+function stopSoundtrack() {
+
+  musicPlayer.replaceChildren();
+
+  musicPlayer.hidden = true;
+
+  musicPlaying = false;
+
+  musicButton.textContent =
+    "▶  PLAY OUR SOUNDTRACK";
+
+  musicButton.setAttribute(
+    "aria-expanded",
+    "false"
+  );
+
+}
+
+function playSoundtrack() {
+
+  const iframe =
+    document.createElement("iframe");
+
+  iframe.src =
+    "https://www.youtube-nocookie.com/embed/rCKzH0VPVMM?autoplay=1&playsinline=1&rel=0";
+
+  iframe.title =
+    "Kỵ Sĩ Và Ánh Sao — Đông Nhi";
+
+  iframe.allow =
+    "autoplay; encrypted-media; picture-in-picture; fullscreen";
+
+  iframe.referrerPolicy =
+    "strict-origin-when-cross-origin";
+
+  iframe.allowFullscreen = true;
+
+  musicPlayer.replaceChildren(iframe);
+
+  musicPlayer.hidden = false;
+
+  musicPlaying = true;
+
+  musicButton.textContent =
+    "■  CLOSE SOUNDTRACK";
+
+  musicButton.setAttribute(
+    "aria-expanded",
+    "true"
+  );
+
+}
+
+musicButton.addEventListener(
+  "click",
+  function () {
+
+    if (musicPlaying) {
+
+      stopSoundtrack();
+
+    } else {
+
+      playSoundtrack();
 
     }
 
   }
+);
 
-  /* PART 2 — Cinematic entrance */
 
-  const enterButton =
-    cover.querySelector(".enter-button");
+/* ========================================
+   CHIBI REUNION INTERACTION
+======================================== */
 
-  const transition =
-    document.querySelector(".ending-transition");
+function toggleReunion() {
 
-  if (!enterButton || !transition) return;
+  if (
+    transitioning ||
+    currentScreen !== "reunion"
+  ) return;
 
-  let entering = false;
+  clearTimeout(soundtrackTimer);
 
-  function cinematicEnter(event) {
+  const joined =
+    reunion.classList.toggle("is-joined");
 
-    if (event) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    }
+  reunionButton.textContent = joined
+    ? "REPLAY"
+    : "BRING THEM TOGETHER";
 
-    if (entering) return;
+  reunionButton.setAttribute(
+    "aria-pressed",
+    String(joined)
+  );
 
-    entering = true;
+  reunionStage.setAttribute(
+    "aria-pressed",
+    String(joined)
+  );
 
-    enterButton.disabled = true;
+  if (joined) {
 
-    /* Fade to the dark screen */
+    soundtrackTimer = setTimeout(
+      function () {
+
+        if (
+          !reunion.classList.contains("is-joined")
+        ) return;
+
+        endingSoundtrack.hidden = false;
+
+        projectCredits.hidden = false;
+
+        returnButton.hidden = false;
+
+      },
+      reducedMotion ? 0 : 2500
+    );
+
+  } else {
+
+    stopSoundtrack();
+
+    endingSoundtrack.hidden = true;
+
+    projectCredits.hidden = true;
+
+    returnButton.hidden = true;
+
+    scrollToTop();
+
+  }
+
+}
+
+reunionStage.addEventListener(
+  "click",
+  toggleReunion
+);
+
+reunionButton.addEventListener(
+  "click",
+  toggleReunion
+);
+
+
+/* ========================================
+   RETURN TO THE BEGINNING
+======================================== */
+
+returnButton.addEventListener(
+  "click",
+  async function () {
+
+    if (transitioning) return;
+
+    transitioning = true;
+
+    clearTimeout(soundtrackTimer);
+
+    stopSoundtrack();
+
+    clearSavedPosition();
 
     transition.classList.add("is-visible");
 
-    cover.classList.add("cinematic-leaving");
+    reunion.classList.add("screen-leaving");
 
-    setTimeout(function () {
+    await wait(1500);
 
-      /* Switch from cover to story */
+    window.location.reload();
 
-      cover.hidden = true;
-      story.hidden = false;
+  }
+);
 
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: "instant"
-      });
 
-      /* Hold the magical transition */
+/* ========================================
+   PERFORMANCE & PAGE VISIBILITY
+======================================== */
 
-      setTimeout(function () {
+function updateVisibility() {
 
-        story.classList.add("cinematic-arrival");
+  document.body.classList.toggle(
+    "effects-paused",
+    document.hidden
+  );
 
-        transition.classList.remove("is-visible");
+  if (document.hidden) {
 
-        entering = false;
-
-      }, reducedMotion ? 0 : 1000);
-
-    }, reducedMotion ? 0 : 1500);
+    saveReadingPosition();
 
   }
 
-  /* Replace the old entrance interaction */
+}
 
-  enterButton.removeAttribute("onclick");
+document.addEventListener(
+  "visibilitychange",
+  updateVisibility
+);
 
-  enterButton.addEventListener(
-    "click",
-    cinematicEnter,
-    true
-  );
+window.addEventListener(
+  "scroll",
+  function () {
 
-});
+    requestProgress();
+
+    scheduleSave();
+
+  },
+  {
+    passive: true
+  }
+);
+
+window.addEventListener(
+  "resize",
+  requestProgress
+);
+
+window.addEventListener(
+  "load",
+  requestProgress
+);
+
+window.addEventListener(
+  "pagehide",
+  saveReadingPosition
+);
+
+story.querySelectorAll("img")
+  .forEach(function (image) {
+
+    image.addEventListener(
+      "load",
+      requestProgress
+    );
+
+  });
+
+
+/* ========================================
+   INITIALIZATION
+======================================== */
+
+initializeSecretParticles();
+
+initializeFilmObserver();
+
+updateVisibility();
 
 </script>
 
 </body>
-
-
-
-
-
 </html>
