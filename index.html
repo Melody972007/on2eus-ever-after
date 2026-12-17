@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVER AFTER | ON2EUS</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #650d20;
+      color: #f6dfa0;
+      font-family: Georgia, serif;
+      text-align: center;
+    }
+
+    .cover {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 24px;
+      background:
+        radial-gradient(circle at 20% 25%, #a52b46 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, #871a32 0%, transparent 45%),
+        #650d20;
+    }
+
+    .stars {
+      font-size: 30px;
+      letter-spacing: 18px;
+      margin-bottom: 35px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(55px, 12vw, 110px);
+      font-weight: normal;
+      font-style: italic;
+      line-height: 1.05;
+      margin: 20px 0;
+    }
+
+    .description {
+      font-size: 15px;
+      font-style: italic;
+      margin: 25px 0 45px;
+      line-height: 1.8;
+    }
+
+    button {
+      background: transparent;
+      color: #f6dfa0;
+      border: 1px solid #f6dfa0;
+      padding: 16px 35px;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #f6dfa0;
+      color: #650d20;
+    }
+
+    .story {
+      display: none;
+      min-height: 100svh;
+      background: #f5eddb;
+      color: #5b2330;
+      padding: 70px 25px;
+    }
+
+    .story-content {
+      max-width: 650px;
+      margin: auto;
+      text-align: left;
+      line-height: 2;
+      font-size: 17px;
+    }
+
+    .story h2 {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="cover" id="cover">
+    <div class="stars">✦ ✧ ✦</div>
+
+    <div class="subtitle">ON2EUS PRESENTS</div>
+
+    <h1>Ever<br>After</h1>
+
+    <p class="description">
+      The Prince & The Moonlight Knight<br>
+      A story written in the cards.
+    </p>
+
+    <button onclick="openStory()">ENTER THE STORY</button>
+  </section>
+
+  <section class="story" id="story">
+    <div class="story-content">
+      <h2>✦ EVER AFTER ✦</h2>
+
+      <p>
+        Once upon a time, beneath a sky full of stars,
+        there lived a prince and a knight...
+      </p>
+
+      <p>
+        Their story was written in the cards,
+        bound by a promise,
+        and guided by fate.
+      </p>
+
+      <p>
+        [Your shortfic will appear here.]
+      </p>
+    </div>
+  </section>
+
+  <script>
+    function openStory() {
+      document.getElementById("cover").style.display = "none";
+      document.getElementById("story").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+  </script>
+
+</body>
+</html>
