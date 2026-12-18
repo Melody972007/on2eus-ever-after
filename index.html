@@ -2,7 +2,6 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -15,30 +14,21 @@
 <meta property="og:description" content="An Interactive Fairytale">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://solariaofsoleil.github.io/on2eus-ever-after/">
-
 <meta property="og:image" content="https://solariaofsoleil.github.io/on2eus-ever-after/assets/social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="EVER AFTER — ON2EUS">
 <meta name="twitter:image" content="https://solariaofsoleil.github.io/on2eus-ever-after/assets/social-preview.jpg">
-
 <meta name="twitter:card" content="summary_large_image">
-
-
 
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
-
 <link rel="preload" as="image" href="assets/moon-thunder.png">
-
 
 <style>
 
-/* ========================================
-   EVER AFTER — VERSION 19
-   GENERAL SETTINGS
-======================================== */
+/* GENERAL SETTINGS */
 
 :root {
   --red: #650d20;
@@ -49,17 +39,11 @@
   --ink: #48272b;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-[hidden] {
-  display: none !important;
-}
+[hidden] { display: none !important; }
 
-html {
-  background: var(--dark-red);
-}
+html { background: var(--dark-red); }
 
 body {
   margin: 0;
@@ -85,24 +69,19 @@ a:focus-visible {
   position: relative;
   padding: 14px 24px;
   border: 1px solid var(--muted-gold);
-  background: rgba(65, 0, 15, .4);
+  background: rgba(65,0,15,.4);
   color: var(--gold);
   font-size: 11px;
   letter-spacing: 3px;
-  transition:
-    background .4s ease,
-    box-shadow .4s ease;
+  transition: background .4s ease, box-shadow .4s ease;
 }
 
 .gold-button:hover {
-  background: rgba(246, 223, 160, .15);
-  box-shadow: 0 0 25px rgba(246, 223, 160, .2);
+  background: rgba(246,223,160,.15);
+  box-shadow: 0 0 25px rgba(246,223,160,.2);
 }
 
-
-/* ========================================
-   COVER PAGE
-======================================== */
+/* COVER PAGE */
 
 .cover {
   position: relative;
@@ -117,7 +96,7 @@ a:focus-visible {
 
 .artwork {
   position: relative;
-  width: min(100vw, 56.25svh);
+  width: min(100vw,56.25svh);
   aspect-ratio: 9 / 16;
   overflow: hidden;
 }
@@ -154,7 +133,7 @@ a:focus-visible {
   transform: translateX(-50%);
   padding: 12px 20px;
   border: 1px solid var(--gold);
-  background: rgba(80, 0, 15, .35);
+  background: rgba(80,0,15,.35);
   color: var(--gold);
   font-size: 11px;
   letter-spacing: 3px;
@@ -164,8 +143,8 @@ a:focus-visible {
 }
 
 .enter-button:hover {
-  background: rgba(246, 223, 160, .2);
-  box-shadow: 0 0 25px rgba(246, 223, 160, .25);
+  background: rgba(246,223,160,.2);
+  box-shadow: 0 0 25px rgba(246,223,160,.25);
 }
 
 .resume-button {
@@ -187,13 +166,7 @@ a:focus-visible {
   text-shadow: 0 0 15px var(--gold);
 }
 
-
-/* ========================================
-   DESKTOP COVER
-======================================== */
-
-@media (min-width: 601px) and (orientation: landscape) {
-
+@media (min-width:601px) and (orientation:landscape) {
   .cover {
     height: 100svh;
   }
@@ -202,15 +175,13 @@ a:focus-visible {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-      url("assets/background-desktop.jpg")
-      center / cover no-repeat;
+    background: url("assets/background-desktop.jpg") center / cover no-repeat;
     z-index: -1;
     animation: fadeIn 1.5s ease both;
   }
 
   .artwork {
-    width: min(100vw, 160svh);
+    width: min(100vw,160svh);
     height: auto;
     aspect-ratio: 16 / 10;
     overflow: visible;
@@ -231,7 +202,7 @@ a:focus-visible {
     padding: 14px 28px;
     font-size: 12px;
     letter-spacing: 4px;
-    background: rgba(80, 0, 15, .45);
+    background: rgba(80,0,15,.45);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
   }
@@ -239,13 +210,9 @@ a:focus-visible {
   .resume-button {
     bottom: 4%;
   }
-
 }
 
-
-/* ========================================
-   READING PROGRESS
-======================================== */
+/* READING PROGRESS */
 
 .progress-track {
   position: fixed;
@@ -254,7 +221,7 @@ a:focus-visible {
   width: 100%;
   height: 3px;
   z-index: 100;
-  background: rgba(255, 255, 255, .08);
+  background: rgba(255,255,255,.08);
 }
 
 .progress-bar {
@@ -266,10 +233,7 @@ a:focus-visible {
   transition: transform .15s linear;
 }
 
-
-/* ========================================
-   STORY BACKGROUND & STARLIGHT
-======================================== */
+/* STORY STARLIGHT */
 
 .story-starlight {
   position: fixed;
@@ -286,12 +250,9 @@ a:focus-visible {
   color: #ffe6a8;
   line-height: 1;
   opacity: .3;
-  text-shadow:
-    0 0 5px rgba(255, 230, 168, .9),
-    0 0 12px rgba(246, 223, 160, .55);
-  animation:
-    starTwinkle var(--duration)
-    ease-in-out infinite;
+  text-shadow: 0 0 5px rgba(255,230,168,.9),
+               0 0 12px rgba(246,223,160,.55);
+  animation: starTwinkle var(--duration) ease-in-out infinite;
   animation-delay: var(--delay);
 }
 
@@ -302,8 +263,7 @@ a:focus-visible {
 }
 
 @keyframes starTwinkle {
-
-  0%, 100% {
+  0%,100% {
     opacity: .25;
     transform: scale(.8);
   }
@@ -312,13 +272,9 @@ a:focus-visible {
     opacity: 1;
     transform: scale(1.25);
   }
-
 }
 
-
-/* ========================================
-   STORY PAGE
-======================================== */
+/* STORY PAGE */
 
 .story {
   position: relative;
@@ -379,11 +335,6 @@ a:focus-visible {
   font-size: 13px;
 }
 
-
-/* ========================================
-   SCROLL REVEAL
-======================================== */
-
 .reveal {
   opacity: 1;
 }
@@ -391,9 +342,7 @@ a:focus-visible {
 .reveal.waiting {
   opacity: 0;
   transform: translateY(22px);
-  transition:
-    opacity .9s ease,
-    transform .9s ease;
+  transition: opacity .9s ease, transform .9s ease;
 }
 
 .reveal.waiting.visible {
@@ -401,10 +350,7 @@ a:focus-visible {
   transform: translateY(0);
 }
 
-
-/* ========================================
-   TAROT CARDS
-======================================== */
+/* TAROT CARDS */
 
 .tarot-section {
   max-width: 700px;
@@ -440,8 +386,7 @@ a:focus-visible {
   inset: 0;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
-  transition:
-    transform 1s cubic-bezier(.2, .7, .3, 1);
+  transition: transform 1s cubic-bezier(.2,.7,.3,1);
 }
 
 .tarot-card.flipped .tarot-inner {
@@ -474,10 +419,7 @@ a:focus-visible {
   color: var(--gold);
 }
 
-
-/* ========================================
-   MEMORY FILM STRIPS
-======================================== */
+/* MEMORY FILM STRIPS */
 
 .memory-section {
   max-width: 700px;
@@ -497,7 +439,7 @@ a:focus-visible {
 
 .film-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4,1fr);
   gap: 7px;
 }
 
@@ -540,7 +482,6 @@ a:focus-visible {
 }
 
 @keyframes filmMove {
-
   from {
     transform: translateY(0);
   }
@@ -548,13 +489,9 @@ a:focus-visible {
   to {
     transform: translateY(-33.333333%);
   }
-
 }
 
-
-/* ========================================
-   BEYOND THE ENDING
-======================================== */
+/* BEYOND THE ENDING */
 
 .ending-gateway {
   position: relative;
@@ -579,7 +516,7 @@ a:focus-visible {
 
 .secret-art {
   position: relative;
-  width: min(100%, 420px);
+  width: min(100%,420px);
   height: 190px;
   margin: 0 auto 15px;
 }
@@ -612,22 +549,15 @@ a:focus-visible {
   left: 50%;
   width: 112px;
   height: 112px;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%,-50%);
   border: 1px solid #e3c17e;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #a32b40,
-    #650d20 70%
-  );
+  background: radial-gradient(circle,#a32b40,#650d20 70%);
   color: var(--gold);
   font-size: 40px;
-  box-shadow:
-    0 0 25px rgba(246, 223, 160, .2),
-    inset 0 0 20px rgba(246, 223, 160, .1);
-  transition:
-    transform 1.2s ease,
-    opacity 1.2s ease;
+  box-shadow: 0 0 25px rgba(246,223,160,.2),
+              inset 0 0 20px rgba(246,223,160,.1);
+  transition: transform 1.2s ease, opacity 1.2s ease;
 }
 
 .secret-seal::before {
@@ -643,13 +573,12 @@ a:focus-visible {
   content: "";
   position: absolute;
   inset: 8px;
-  border: 1px solid rgba(246, 223, 160, .5);
+  border: 1px solid rgba(246,223,160,.5);
   border-radius: 50%;
 }
 
 .secret-seal:hover {
-  box-shadow:
-    0 0 35px rgba(246, 223, 160, .6);
+  box-shadow: 0 0 35px rgba(246,223,160,.6);
 }
 
 .secret-particles {
@@ -673,8 +602,8 @@ a:focus-visible {
   color: var(--gold);
   font-weight: normal;
   font-style: italic;
-  font-size: clamp(30px, 6vw, 48px);
-  text-shadow: 0 0 25px rgba(246, 223, 160, .25);
+  font-size: clamp(30px,6vw,48px);
+  text-shadow: 0 0 25px rgba(246,223,160,.25);
 }
 
 .secret-button {
@@ -682,17 +611,15 @@ a:focus-visible {
   overflow: hidden;
   padding: 16px 25px;
   border: 1px solid var(--muted-gold);
-  background: rgba(65, 0, 15, .4);
+  background: rgba(65,0,15,.4);
   color: var(--gold);
   font-size: 10px;
   letter-spacing: 3px;
-  transition:
-    background .4s ease,
-    opacity .8s ease;
+  transition: background .4s ease, opacity .8s ease;
 }
 
 .secret-button:hover {
-  background: rgba(246, 223, 160, .15);
+  background: rgba(246,223,160,.15);
 }
 
 .secret-button::before {
@@ -702,7 +629,7 @@ a:focus-visible {
   background: linear-gradient(
     110deg,
     transparent 20%,
-    rgba(246, 223, 160, .15) 50%,
+    rgba(246,223,160,.15) 50%,
     transparent 80%
   );
   transform: translateX(-120%);
@@ -717,9 +644,7 @@ a:focus-visible {
 }
 
 .secret-portal.is-opening .secret-seal {
-  transform:
-    translate(-50%, -50%)
-    scale(1.8);
+  transform: translate(-50%,-50%) scale(1.8);
   opacity: 0;
 }
 
@@ -732,24 +657,19 @@ a:focus-visible {
 }
 
 @keyframes threadReveal {
-
   to {
     stroke-dashoffset: 0;
   }
-
 }
 
 @keyframes sealRotate {
-
   to {
     transform: rotate(360deg);
   }
-
 }
 
 @keyframes secretTwinkle {
-
-  0%, 100% {
+  0%,100% {
     opacity: .25;
     transform: scale(.8);
   }
@@ -758,35 +678,29 @@ a:focus-visible {
     opacity: 1;
     transform: scale(1.2);
   }
-
 }
 
 @keyframes buttonShimmer {
-
-  0%, 65% {
+  0%,65% {
     transform: translateX(-120%);
   }
 
   100% {
     transform: translateX(120%);
   }
-
 }
 
 @keyframes arrowMove {
-
-  0%, 100% {
+  0%,100% {
     transform: translateX(0);
   }
 
   50% {
     transform: translateX(5px);
   }
-
 }
 
 @keyframes particleBurst {
-
   from {
     opacity: 1;
     transform: scale(1);
@@ -794,17 +708,11 @@ a:focus-visible {
 
   to {
     opacity: 0;
-    transform:
-      translate(var(--burst-x), var(--burst-y))
-      scale(2);
+    transform: translate(var(--burst-x),var(--burst-y)) scale(2);
   }
-
 }
 
-
-/* ========================================
-   CINEMATIC SCREEN TRANSITIONS
-======================================== */
+/* CINEMATIC TRANSITION */
 
 .ending-transition {
   position: fixed;
@@ -818,9 +726,7 @@ a:focus-visible {
   pointer-events: none;
   visibility: hidden;
   opacity: 0;
-  transition:
-    opacity 1.5s ease,
-    visibility 1.5s ease;
+  transition: opacity 1.5s ease, visibility 1.5s ease;
 }
 
 .ending-transition.is-visible {
@@ -832,9 +738,8 @@ a:focus-visible {
 .ending-transition-star {
   font-size: 30px;
   animation: endingPulse 2s ease-in-out infinite;
-  text-shadow:
-    0 0 15px rgba(246, 223, 160, .7),
-    0 0 35px rgba(246, 223, 160, .4);
+  text-shadow: 0 0 15px rgba(246,223,160,.7),
+               0 0 35px rgba(246,223,160,.4);
 }
 
 .screen-arrival {
@@ -849,33 +754,21 @@ a:focus-visible {
 }
 
 @keyframes screenArrival {
-
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes endingPulse {
-
-  0%, 100% {
-    text-shadow: 0 0 5px rgba(246, 223, 160, .2);
+  0%,100% {
+    text-shadow: 0 0 5px rgba(246,223,160,.2);
   }
 
   50% {
-    text-shadow: 0 0 25px rgba(246, 223, 160, .8);
+    text-shadow: 0 0 25px rgba(246,223,160,.8);
   }
-
 }
 
-
-/* ========================================
-   FINAL CHIBI REUNION
-======================================== */
+/* FINAL CHIBI REUNION */
 
 .final-reunion {
   position: relative;
@@ -900,7 +793,7 @@ a:focus-visible {
 
 .reunion-stage {
   position: relative;
-  width: min(78vw, 550px, 65svh);
+  width: min(78vw,550px,65svh);
   margin: 0 auto;
   padding: 0;
   border: 0;
@@ -920,23 +813,22 @@ a:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  transition:
-    transform 2s cubic-bezier(.22, .61, .36, 1),
-    filter 2s ease,
-    opacity 2s ease;
+  transition: transform 2s cubic-bezier(.22,.61,.36,1),
+              filter 2s ease,
+              opacity 2s ease;
   pointer-events: none;
 }
 
 .reunion-left {
   position: relative;
-  transform: translate(-12%, -2%) rotate(-5deg);
+  transform: translate(-12%,-2%) rotate(-5deg);
   opacity: .9;
 }
 
 .reunion-right {
   position: absolute;
   inset: 0;
-  transform: translate(12%, 2%) rotate(5deg);
+  transform: translate(12%,2%) rotate(5deg);
   opacity: .9;
 }
 
@@ -946,15 +838,13 @@ a:focus-visible {
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 218, 143, .45),
-    rgba(255, 200, 100, .12) 45%,
+    rgba(255,218,143,.45),
+    rgba(255,200,100,.12) 45%,
     transparent 70%
   );
   opacity: 0;
   transform: scale(.7);
-  transition:
-    opacity 2s ease,
-    transform 2.5s ease;
+  transition: opacity 2s ease, transform 2.5s ease;
   pointer-events: none;
 }
 
@@ -977,25 +867,21 @@ a:focus-visible {
 .reunion-title {
   position: relative;
   margin: 10px 0 25px;
-  font-size: clamp(40px, 7vw, 75px);
+  font-size: clamp(40px,7vw,75px);
   font-style: italic;
   font-weight: normal;
   line-height: 1.2;
   color: var(--gold);
   opacity: 0;
   transform: translateY(15px);
-  transition:
-    opacity 1.8s ease,
-    transform 1.8s ease;
-  text-shadow: 0 0 25px rgba(246, 223, 160, .45);
+  transition: opacity 1.8s ease, transform 1.8s ease;
+  text-shadow: 0 0 25px rgba(246,223,160,.45);
 }
 
 .final-reunion.is-joined .reunion-half {
-  transform: translate(0, 0) rotate(0deg);
+  transform: translate(0,0) rotate(0deg);
   opacity: 1;
-  filter: drop-shadow(
-    0 0 12px rgba(255, 220, 150, .25)
-  );
+  filter: drop-shadow(0 0 12px rgba(255,220,150,.25));
 }
 
 .final-reunion.is-joined .reunion-glow {
@@ -1032,43 +918,36 @@ a:focus-visible {
 }
 
 @keyframes heartFloating {
-
-  0%, 100% {
+  0%,100% {
     transform: translateY(0);
   }
 
   50% {
     transform: translateY(-9px);
   }
-
 }
 
 @keyframes reunionTwinkle {
-
-  0%, 100% {
+  0%,100% {
     transform: scale(.7);
   }
 
   50% {
     transform: scale(1.25);
   }
-
 }
 
-
-/* ========================================
-   ENDING SOUNDTRACK
-======================================== */
+/* SOUNDTRACK */
 
 .ending-soundtrack {
   position: relative;
-  width: min(90%, 440px);
+  width: min(90%,440px);
   margin: 35px auto 10px;
   padding: 28px 15px;
   text-align: center;
   color: var(--gold);
-  border-top: 1px solid rgba(217, 181, 116, .45);
-  border-bottom: 1px solid rgba(217, 181, 116, .45);
+  border-top: 1px solid rgba(217,181,116,.45);
+  border-bottom: 1px solid rgba(217,181,116,.45);
   animation: soundtrackReveal 1.8s ease both;
 }
 
@@ -1087,7 +966,7 @@ a:focus-visible {
 }
 
 .soundtrack-title {
-  font-size: clamp(23px, 5vw, 32px);
+  font-size: clamp(23px,5vw,32px);
   font-weight: normal;
   font-style: italic;
   margin: 0 0 8px;
@@ -1135,7 +1014,6 @@ a:focus-visible {
 }
 
 @keyframes soundtrackReveal {
-
   from {
     opacity: 0;
     transform: translateY(15px);
@@ -1145,13 +1023,9 @@ a:focus-visible {
     opacity: 1;
     transform: translateY(0);
   }
-
 }
 
-
-/* ========================================
-   PROJECT CREDITS
-======================================== */
+/* PROJECT CREDITS */
 
 .project-credits {
   position: relative;
@@ -1170,25 +1044,14 @@ a:focus-visible {
   font-size: 11px;
 }
 
-
-/* ========================================
-   GENERAL ANIMATIONS
-======================================== */
+/* GENERAL ANIMATIONS */
 
 @keyframes fadeIn {
-
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes revealTitle {
-
   from {
     opacity: 0;
     filter: brightness(1.8);
@@ -1198,13 +1061,7 @@ a:focus-visible {
     opacity: 1;
     filter: brightness(1);
   }
-
 }
-
-
-/* ========================================
-   PERFORMANCE
-======================================== */
 
 body.effects-paused .story-star,
 body.effects-paused .reunion-star,
@@ -1217,13 +1074,9 @@ body.effects-paused .secret-arrow {
   animation-play-state: paused !important;
 }
 
+/* MOBILE RESPONSIVE */
 
-/* ========================================
-   MOBILE RESPONSIVE
-======================================== */
-
-@media (max-width: 600px) {
-
+@media (max-width:600px) {
   .cover {
     width: 100%;
     height: 100svh;
@@ -1296,19 +1149,12 @@ body.effects-paused .secret-arrow {
   .return-beginning {
     font-size: 9px;
   }
-
 }
 
+/* REDUCED MOTION */
 
-/* ========================================
-   ACCESSIBILITY
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
     animation-duration: .01ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
@@ -1332,13 +1178,9 @@ body.effects-paused .secret-arrow {
   .secret-thread path {
     stroke-dashoffset: 0;
   }
-
 }
 
-</style>
-
-
-<style>
+/* SOUNDTRACK LAYOUT */
 
 .ending-soundtrack {
   text-align: center;
@@ -1357,38 +1199,32 @@ body.effects-paused .secret-arrow {
   text-align: center;
 }
 
-</style>
-
-
-<style>
+/* RETURN BUTTON */
 
 .story-back-button {
   position: fixed;
   top: 18px;
   left: 18px;
   z-index: 90;
-
   padding: 10px 14px;
-  background: rgba(65, 5, 20, 0.35);
-  border: 1px solid rgba(217, 181, 116, 0.6);
+  background: rgba(65,5,20,0.35);
+  border: 1px solid rgba(217,181,116,0.6);
   border-radius: 3px;
-
   color: #f6dfa0;
   font-family: inherit;
   font-size: 10px;
   letter-spacing: 1.5px;
-
   backdrop-filter: blur(2px);
   cursor: pointer;
   transition: background 0.3s, border-color 0.3s;
 }
 
 .story-back-button:hover {
-  background: rgba(65, 5, 20, 0.55);
+  background: rgba(65,5,20,0.55);
   border-color: #f6dfa0;
 }
 
-@media (max-width: 600px) {
+@media (max-width:600px) {
   .story-back-button {
     top: 12px;
     left: 10px;
@@ -1398,51 +1234,40 @@ body.effects-paused .secret-arrow {
   }
 }
 
-</style>
-
-
-<style>
+/* ENDING TITLE ARTWORK */
 
 .ending-title-artwork {
   display: block;
-  width: min(75vw, 440px);
+  width: min(75vw,440px);
   height: auto;
   margin: 0 auto;
-  filter: drop-shadow(
-    0 0 12px rgba(246, 223, 160, 0.25)
-  );
+  filter: drop-shadow(0 0 12px rgba(246,223,160,0.25));
 }
 
 .final-reunion .return-beginning {
   display: block;
   width: fit-content;
-
   padding: 10px 14px;
-
-  background: rgba(65, 5, 20, 0.35);
-  border: 1px solid rgba(217, 181, 116, 0.6);
+  background: rgba(65,5,20,0.35);
+  border: 1px solid rgba(217,181,116,0.6);
   border-radius: 3px;
-
   color: #f6dfa0;
   font-family: inherit;
   font-size: 10px;
   letter-spacing: 1.5px;
-
   backdrop-filter: blur(2px);
   cursor: pointer;
-
   transition: background 0.3s, border-color 0.3s;
 }
 
 .final-reunion .return-beginning:hover {
-  background: rgba(65, 5, 20, 0.55);
+  background: rgba(65,5,20,0.55);
   border-color: #f6dfa0;
 }
 
-@media (max-width: 600px) {
-
+@media (max-width:600px) {
   .ending-title-artwork {
-    width: min(80vw, 360px);
+    width: min(80vw,360px);
   }
 
   .final-reunion .return-beginning {
@@ -1450,15 +1275,9 @@ body.effects-paused .secret-arrow {
     padding: 9px 11px;
     letter-spacing: 1px;
   }
-
 }
 
-</style>
-
-
-<style>
-
-/* MOON & THUNDER TRANSITION LOGO */
+/* TRANSITION LOGO */
 
 .transition-logo {
   display: block;
@@ -1466,10 +1285,7 @@ body.effects-paused .secret-arrow {
   height: auto;
   object-fit: contain;
   pointer-events: none;
-
-  filter: drop-shadow(
-    0 0 18px rgba(255, 210, 100, 0.65)
-  );
+  filter: drop-shadow(0 0 18px rgba(255,210,100,0.65));
 }
 
 .ending-transition.is-visible .transition-logo {
@@ -1477,58 +1293,39 @@ body.effects-paused .secret-arrow {
 }
 
 @keyframes moonThunderPulse {
-
-  0%, 100% {
+  0%,100% {
     transform: scale(0.92);
     opacity: 0.75;
-
-    filter: drop-shadow(
-      0 0 10px rgba(255, 210, 100, 0.35)
-    );
+    filter: drop-shadow(0 0 10px rgba(255,210,100,0.35));
   }
 
   50% {
     transform: scale(1.08);
     opacity: 1;
-
-    filter: drop-shadow(
-      0 0 30px rgba(255, 210, 100, 0.85)
-    );
+    filter: drop-shadow(0 0 30px rgba(255,210,100,0.85));
   }
-
 }
 
-@media (max-width: 600px) {
-
+@media (max-width:600px) {
   .transition-logo {
     width: 85px;
   }
-
 }
 
-@media (prefers-reduced-motion: reduce) {
-
+@media (prefers-reduced-motion:reduce) {
   .ending-transition.is-visible .transition-logo {
     animation: none;
   }
-
 }
 
-</style>
-
-
-<style>
-
-/* EVER AFTER — BRAND IDENTITY */
+/* BRAND LOGOS */
 
 .story-brand-logo {
   display: block;
   width: 65px;
   height: auto;
   margin: 0 auto 18px;
-  filter: drop-shadow(
-    0 0 12px rgba(246, 223, 160, 0.4)
-  );
+  filter: drop-shadow(0 0 12px rgba(246,223,160,0.4));
 }
 
 .secret-seal-logo {
@@ -1538,9 +1335,7 @@ body.effects-paused .secret-arrow {
   object-fit: contain;
   margin: auto;
   pointer-events: none;
-  filter: drop-shadow(
-    0 0 8px rgba(246, 223, 160, 0.5)
-  );
+  filter: drop-shadow(0 0 8px rgba(246,223,160,0.5));
 }
 
 .secret-seal {
@@ -1559,13 +1354,10 @@ body.effects-paused .secret-arrow {
   width: 48px;
   height: auto;
   margin: 0 auto 18px;
-  filter: drop-shadow(
-    0 0 10px rgba(246, 223, 160, 0.3)
-  );
+  filter: drop-shadow(0 0 10px rgba(246,223,160,0.3));
 }
 
-@media (max-width: 600px) {
-
+@media (max-width:600px) {
   .story-brand-logo {
     width: 48px;
   }
@@ -1573,90 +1365,44 @@ body.effects-paused .secret-arrow {
   .credits-brand-logo {
     width: 38px;
   }
-
 }
 
 </style>
-
-
-
-
-
+</head>
 
 <body>
 
-
-<!-- ========================================
-     SCREEN 1 — COVER
-========================================= -->
+<!-- SCREEN 1 — COVER -->
 
 <main class="cover" id="cover">
 
   <div class="artwork">
 
     <picture>
-      <source
-        media="(min-width: 601px) and (orientation: landscape)"
-        srcset="assets/background-desktop.jpg"
-      >
-      <img
-        class="layer background"
-        src="assets/background.jpg"
-        alt=""
-        fetchpriority="high"
-      >
+      <source media="(min-width: 601px) and (orientation: landscape)" srcset="assets/background-desktop.jpg">
+      <img class="layer background" src="assets/background.jpg" alt="" fetchpriority="high">
     </picture>
 
     <picture>
-      <source
-        media="(min-width: 601px) and (orientation: landscape)"
-        srcset="assets/oner-desktop.png"
-      >
-      <img
-        class="layer oner"
-        src="assets/Oner_EVER_AFTER_MOBILE.png"
-        alt="Moon Oner Hyeonjun"
-      >
+      <source media="(min-width: 601px) and (orientation: landscape)" srcset="assets/oner-desktop.png">
+      <img class="layer oner" src="assets/Oner_EVER_AFTER_MOBILE.png" alt="Moon Oner Hyeonjun">
     </picture>
 
     <picture>
-      <source
-        media="(min-width: 601px) and (orientation: landscape)"
-        srcset="assets/zeus-desktop.png"
-      >
-      <img
-        class="layer zeus"
-        src="assets/Zeus_EVER_AFTER_MOBILE.png"
-        alt="Choi Zeus Wooje"
-      >
+      <source media="(min-width: 601px) and (orientation: landscape)" srcset="assets/zeus-desktop.png">
+      <img class="layer zeus" src="assets/Zeus_EVER_AFTER_MOBILE.png" alt="Choi Zeus Wooje">
     </picture>
 
     <picture>
-      <source
-        media="(min-width: 601px) and (orientation: landscape)"
-        srcset="assets/title-desktop.png"
-      >
-      <img
-        class="layer title"
-        src="assets/Title_EVER_AFTER_MOBILE.png"
-        alt="Ever After"
-      >
+      <source media="(min-width: 601px) and (orientation: landscape)" srcset="assets/title-desktop.png">
+      <img class="layer title" src="assets/Title_EVER_AFTER_MOBILE.png" alt="Ever After">
     </picture>
 
-    <button
-      type="button"
-      class="enter-button"
-      id="enterButton"
-    >
+    <button type="button" class="enter-button" id="enterButton">
       ENTER THE STORY
     </button>
 
-    <button
-      type="button"
-      class="resume-button"
-      id="resumeButton"
-      hidden
-    >
+    <button type="button" class="resume-button" id="resumeButton" hidden>
       CONTINUE READING
     </button>
 
@@ -1664,50 +1410,22 @@ body.effects-paused .secret-arrow {
 
 </main>
 
+<!-- READING PROGRESS & STARLIGHT -->
 
-<!-- ========================================
-     READING PROGRESS & STARLIGHT
-========================================= -->
-
-<div
-  class="progress-track"
-  id="progressTrack"
-  aria-hidden="true"
-  hidden
->
-  <div
-    class="progress-bar"
-    id="progressBar"
-  ></div>
+<div class="progress-track" id="progressTrack" aria-hidden="true" hidden>
+  <div class="progress-bar" id="progressBar"></div>
 </div>
 
-<div
-  class="story-starlight"
-  id="storyStarlight"
-  aria-hidden="true"
-  hidden
-></div>
+<div class="story-starlight" id="storyStarlight" aria-hidden="true" hidden></div>
 
-
-<!-- ========================================
-     SCREEN 2 — ORIGINAL SHORTFIC
-========================================= -->
+<!-- SCREEN 2 — FINAL SHORTFIC -->
 
 <main class="story" id="story" hidden>
 
-  
-<header class="story-header">
-
-  <img
-    class="story-brand-logo"
-    src="assets/moon-thunder.png"
-    alt="ON2EUS"
-  >
-
-  <div>✦ ON2EUS PRESENTS ✦</div>
-
-</header>
-
+  <header class="story-header">
+    <img class="story-brand-logo" src="assets/moon-thunder.png" alt="ON2EUS">
+    <div>✦ ON2EUS PRESENTS ✦</div>
+  </header>
 
   <article class="story-paper">
 
@@ -1715,25 +1433,23 @@ body.effects-paused .secret-arrow {
       ✧ ─── ♔ ─── ✧
     </div>
 
-    <p class="reveal">Căn phòng nhỏ chỉ rộng vẻn vẹn hơn 30 mét vuông. Đồ trang trí hết sức hạn chế, sắp xếp tùy tiện, trông qua không hề có chút dụng tâm nào. Đèn trong phòng được tắt quá nửa, thậm chí còn chẳng sáng bằng ánh trăng bên ngoài cửa sổ.</p>
+    <p class="reveal">Căn phòng nhỏ chỉ rộng vỏn vẹn hơn 30 mét vuông. Đồ trang trí hết sức hạn chế, sắp xếp tùy tiện, trông qua không hề có chút dụng tâm nào. Đèn trong phòng được tắt quá nửa, thậm chí còn chẳng sáng bằng ánh trăng bên ngoài cửa sổ.</p>
 
-    <p class="reveal">Choi Wooje hạ tầm mắt từ tấm rèm nhung đen xuống tấm khăn trải bàn được thêu xen kẽ những họa tiết kỳ quái. Dường như đó là hai thứ cầu kỳ nhất trong căn phòng này. À, cầu kỳ nhất thì phải là chàng trai có mái đầu bạch kim đang ngồi chống tay lên mặt bàn, nhìn chằm chằm vào cậu suốt hơn 5 phút ở ngay giữa phòng kia. Gương mặt anh ẩn hiện giữa khoảng sáng tối, đã xuất hiện rất nhiều lần trong những cơn mơ vụn vặt của Choi Wooje,</p>
-
-    <p class="reveal">Đêm lập đông rét ngọt, gió mềm lay nhẹ rèm, ánh trăng rót vào phòng những sợi vàng óng ánh, rơi lên vai áo chàng trai ấy, khiến Choi Wooje không khỏi ngẩn ngơ.</p>
+    <p class="reveal">Choi Wooje hạ tầm mắt từ tấm rèm nhung đen xuống tấm khăn trải bàn được thêu xen kẽ những họa tiết kỳ quái. Dường như đó là hai thứ cầu kỳ nhất trong căn phòng này. À không, cầu kỳ nhất thì phải là chàng trai có mái đầu bạch kim đang ngồi chống tay lên mặt bàn, nhìn chằm chằm vào cậu suốt hơn 5 phút ở ngay giữa phòng kia. Gương mặt anh ẩn hiện giữa những khoảng sáng tối, đã xuất hiện rất nhiều lần trong những cơn mơ vụn vặt của Choi Wooje. Đêm lập đông rét ngọt, gió mềm lay nhẹ rèm, ánh trăng rót vào phòng những sợi vàng óng ánh, rơi lên vai áo chàng trai ấy, khiến Choi Wooje không khỏi ngẩn ngơ.</p>
 
     <p class="reveal">“Cuối cùng cậu vẫn đến đây nhỉ?”</p>
 
-    <p class="reveal">Chàng trai kia cuối cùng cũng lên tiếng, phá ngang bức màn tĩnh lặng đang phủ lên hai người. Wooje hơi giật mình trong một thoáng, đột nhiên cảm thấy như mình đã từng nghe giọng nói ở đâu đó rồi.</p>
+    <p class="reveal">Chàng trai kia chủ động lên tiếng trước, phá ngang bức màn tĩnh lặng đang phủ lên hai người. Wooje hơi giật mình trong một thoáng, đột nhiên cảm thấy như mình đã từng nghe giọng nói anh ở đâu đó rồi.</p>
 
     <p class="reveal">“Anh là người bảo tôi đến mà?”</p>
 
-    <p class="reveal">“Lúc đó trông cậu chẳng có vẻ gì là tin tôi.” Chàng trai ngừng lại một chút, nghiêng nghẹ đầu lật lá bài trên bàn “Giờ trông cậu cũng rất nghi ngờ.”</p>
+    <p class="reveal">“Lúc đó trông cậu chẳng có vẻ gì là tin tôi.” Chàng trai ngừng lại một chút, nghiêng nhẹ đầu lật lá bài trên bàn. “Giờ trông cậu vẫn rất nghi ngờ.”</p>
 
     <p class="reveal">Wooje tiến tới gần chiếc bàn hơn, ánh mắt vừa vặn nhìn kỹ hình vẽ trên lá bài vừa được lật lên. Chàng kỵ sĩ cưỡi trên lưng ngựa, tay cầm một chiếc cốc vàng, dáng vẻ thẳng lưng vừa cao ngạo vừa kiên định.</p>
 
-    <p class="reveal">“Thì anh làm cho tôi tin đi. Chẳng phải đó là điều một Tarot Reader hay làm à?”</p>
+    <p class="reveal">“Thì anh làm cho tôi tin đi. Chẳng phải đó là điều một tarot reader hay làm à?”</p>
 
-    <p class="reveal">Moon Hyeonjun. Wooje vô thức nhắc lại tên chàng trai kia trong đầu. Lần đầu tiên gặp nhau, anh vô tình đụng phải vai cậu, khiến ly choco ngon lành cậu vừa mua lập tức đổ ập lên vạt áo sơ mi trắng mới mua. Moon Hyeonjun trong lần đầu tiên gặp gỡ đó, vẫn là dáng vẻ của Moon Hyeonjun bây giờ, với mái tóc bạch kim rực rỡ, và đuôi mắt nheo lại hững hờ. Rõ ràng là lần đầu tiên, rõ ràng là hai đường thẳng song song, nhưng khoảnh khắc cậu nhìn thấy Moon Hyeonjun, có điều gì đó đột nhiên chạy dọc trong miền ký ức xa thẳm, dội về trong tâm trí cậu những âm thanh vừa quen vừa lạ. Tiếng những lưỡi kiếm chạm nhau sắc lạnh. Tiếng ngựa hí rộn rã giữa thảo nguyên lộng gió. Rồi tiếng gõ bàn phím liên tục chẳng ngừng. Tiếng hò reo cổ vũ vang vọng nơi khán đài. Choi Wooje đứng chết trân tại đó, vào lần đầu tiên gặp Moon Hyeonjun, nửa tỉnh nửa mơ nắm lấy cổ tay một chàng trai mà cậu tin rằng mình chưa từng gặp mặt.</p>
+    <p class="reveal">“Moon Hyeonjun”. Wooje vô thức nhắc lại tên chàng trai kia trong đầu. Lần đầu tiên gặp nhau, anh vô tình đụng phải vai cậu, khiến ly choco ngon lành cậu vừa mua lập tức đổ ập lên vạt áo sơ mi trắng. Moon Hyeonjun trong lần đầu tiên gặp gỡ đó, vẫn là dáng vẻ của Moon Hyeonjun bây giờ, với mái tóc bạch kim rực rỡ, và đuôi mắt nheo lại hững hờ. Rõ ràng là lần đầu tiên, rõ ràng là hai đường thẳng song song, nhưng khoảnh khắc cậu nhìn thấy anh, có điều gì đó tự nhiên chạy dọc trong miền ký ức xa thẳm, dội về trong tâm trí cậu những âm thanh vừa quen vừa lạ. Tiếng những lưỡi kiếm chạm nhau sắc lạnh. Tiếng ngựa hí rộn rã giữa thảo nguyên lộng gió. Rồi tiếng gõ bàn phím liên tục chẳng ngừng. Tiếng hò reo cổ vũ vang vọng nơi khán đài. Choi Wooje đứng chết trân tại đó, vào lần đầu tiên gặp Moon Hyeonjun, nửa tỉnh nửa mơ nắm lấy cổ tay một chàng trai mà cậu tin rằng mình chưa từng gặp mặt.</p>
 
     <p class="reveal dialogue">“Cậu có tin vào tiền kiếp không?”</p>
 
@@ -1741,16 +1457,15 @@ body.effects-paused .secret-arrow {
 
     <p class="reveal">“Không”</p>
 
-    <p class="reveal">Wooje vẫn cố chấp. Câu từ chối ấy cũng chẳng làm Hyeonjun phiền lòng. Anh chỉ mỉm cười lật tiếp những lá bài tiếp theo. Động tác của anh không nhanh không chậm, nhưng có gì đó khiến Wooje cứ bị cuốn theo, như thể đang đợi chờ anh lật mở những trang truyện phủ bụi về cuộc đời nào đó cậu đã bỏ lỡ. Khi lá bài cuối cùng được lật lên, Hyeonjun gõ nhẹ xuống bàn ra hiệu cho Wooje ngồi xuống. Anh kẹp một lá bài giữa hai ngón tay, đưa lại gần tầm mắt cậu. The Lover. Cho dẫu tarot vốn chưa bao giờ là chủ đề mà Wooje để tâm tìm hiểu, cậu vẫn biết lá bài này mang ý nghĩa gì.</p>
+    <p class="reveal">Wooje vẫn cố chấp. Câu từ chối ấy cũng chẳng làm Hyeonjun phiền lòng. Anh chỉ mỉm cười lật những lá bài tiếp theo. Động tác của anh không nhanh không chậm, nhưng có gì đó khiến Wooje cứ bị cuốn theo, như thể đang đợi chờ anh lật mở những trang truyện phủ bụi về cuộc đời nào đó cậu đã bỏ lỡ. Khi lá bài cuối cùng được lật đến, Hyeonjun gõ nhẹ lên mặt bàn ra hiệu cho Wooje ngồi xuống. Anh kẹp lá bài ấy giữa hai ngón tay, đưa lại gần tầm mắt cậu. “The Lover”. Cho dẫu tarot vốn chưa bao giờ là chủ đề mà Wooje để tâm tìm hiểu, cậu vẫn biết lá bài này mang ý nghĩa gì.</p>
 
     <p class="reveal dialogue">“Là tình yêu”</p>
 
-    <p class="reveal">Wooje nhìn theo chuyển động môi của người đối diện, trong đầu bỗng lại tua chậm những thước phim kì lạ. Ở nơi đó, vẫn là người này, trên người mang một bộ giáp sắt ánh bạc, mái đầu bạch kim lấp lánh dưới ánh nắng mặt trời, đôi mắt lặng lẽ như mặt hồ mùa thu, chăm chú dõi theo bóng lưng cậu. Ở nơi đó, cơn đau đớn như ngàn mũi kim châm nơi ngực trái khiến cậu không ngăn được từng dòng nước mắt, khi người kia ngồi trên yên ngựa, ngoảnh đầu lại mỉm cười với cậu trong ráng chiều hồng cam. Ở nơi đó, chờ đợi nghìn trùng cuối cùng lại đổi lấy khoảnh khắc kẻ hầu cận trao về tay cậu thanh gươm sáng chói thay lời biệt ly ngàn thu. Thước phim khép lại ở nơi đó, khi cậu ngã gục giữa thảo nguyên xanh, nơi vùi chôn thân hình cậu yêu thương nhất cùng lời hứa kiếp sau vẫn nguyện bảo vệ cậu tới hơi thở cuối cùng.</p>
+    <p class="reveal">Wooje nhìn theo chuyển động môi của người đối diện, trong đầu bỗng tua chậm những thước phim kì lạ. Ở nơi đó, vẫn là người này, trên người mang một bộ giáp sắt ánh bạc, mái đầu bạch kim lấp lánh dưới ánh nắng mặt trời, đôi mắt lặng lẽ như mặt hồ mùa thu, chăm chú dõi theo bóng lưng cậu. Ở nơi đó, cơn đau đớn như ngàn mũi kim châm nơi ngực trái khiến cậu không ngăn được từng dòng nước mắt, khi người kia ngồi trên yên ngựa, ngoảnh đầu lại mỉm cười với cậu trong ráng chiều hồng cam. Ở nơi đó, chờ đợi nghìn trùng cuối cùng lại đổi lấy khoảnh khắc kẻ hầu cận trao về tay cậu thanh gươm sáng chói thay lời biệt ly ngàn thu. Thước phim khép lại ở nơi đó, khi cậu ngã gục giữa thảo nguyên xanh, nơi vùi chôn thân hình cậu yêu thương nhất cùng lời hứa kiếp sau vẫn nguyện bảo vệ cậu tới hơi thở cuối cùng.</p>
 
     <div class="ornament" aria-hidden="true">✦</div>
 
   </article>
-
 
   <!-- THE KNIGHT & THE PRINCE -->
 
@@ -1760,62 +1475,32 @@ body.effects-paused .secret-arrow {
 
     <div class="tarot-grid">
 
-      <button
-        type="button"
-        class="tarot-card"
-        aria-label="Reveal The Knight"
-        aria-pressed="false"
-      >
+      <button type="button" class="tarot-card" aria-label="Reveal The Knight" aria-pressed="false">
 
         <span class="tarot-inner">
 
           <span class="tarot-face tarot-back">
-            <img
-              src="tarot-back.png"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            >
+            <img src="tarot-back.png" alt="" loading="lazy" decoding="async">
           </span>
 
           <span class="tarot-face tarot-front">
-            <img
-              src="tarot-knight.png"
-              alt="The Knight"
-              loading="lazy"
-              decoding="async"
-            >
+            <img src="tarot-knight.png" alt="The Knight" loading="lazy" decoding="async">
           </span>
 
         </span>
 
       </button>
 
-      <button
-        type="button"
-        class="tarot-card"
-        aria-label="Reveal The Prince"
-        aria-pressed="false"
-      >
+      <button type="button" class="tarot-card" aria-label="Reveal The Prince" aria-pressed="false">
 
         <span class="tarot-inner">
 
           <span class="tarot-face tarot-back">
-            <img
-              src="tarot-back.png"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            >
+            <img src="tarot-back.png" alt="" loading="lazy" decoding="async">
           </span>
 
           <span class="tarot-face tarot-front">
-            <img
-              src="tarot-prince.png"
-              alt="The Prince"
-              loading="lazy"
-              decoding="async"
-            >
+            <img src="tarot-prince.png" alt="The Prince" loading="lazy" decoding="async">
           </span>
 
         </span>
@@ -1830,23 +1515,19 @@ body.effects-paused .secret-arrow {
 
   </section>
 
-
   <!-- STORY CONTINUES -->
 
   <article class="story-paper">
 
-    <div class="ornament" aria-hidden="true">
-      ✧ ─── ✧
-    </div>
+    <div class="ornament" aria-hidden="true">✧ ─── ✧</div>
 
     <p class="reveal dialogue">“Không, nó hơn cả một tình yêu.”</p>
 
-    <p class="reveal">Hyeonjun đẩy lá bài kế tiếp tới bàn tay hẵng còn đang run rẩy của Wooje. Đầu ngón tay anh vô thức chạm nhẹ lên đầu ngón tay cậu, lạnh lẽo. Wooje giật mình rụt tay lại, cơn đau đầu tiếp tục ập tới cùng những thước phim kì lạ mới. Giữa một căn phòng xa lạ, cậu ngồi trước màn hình máy tính, không ngừng thao tác bàn phím. Giữa một căn phòng xa lạ, thời gian như ngưng đọng, chỉ còn những con tướng cùng đồ họa liên tục di chuyển và lóe sáng trên màn hình. Giữa một căn phòng xa lạ, luôn có một mái đầu bạch kim ở bên cậu, thi thoảng cậu nghe tiếng anh thở dài, thi thoảng cậu nghe giọng anh cáu gắt, thi thoảng anh gọi tên cậu với đủ các sắc thái cảm xúc khác nhau. Thước phim chuyển cảnh liên tục, đưa cậu ra khỏi căn phòng, lại đưa cậu tới những sân thi đấu, những phòng kính feedback, rồi hành lang ký túc xá, căng tin ngào ngạt mùi đồ ăn. Điểm duy nhất không thay đổi trong những khung hình ấy, là một mái đầu bạch kim, giọng anh nói, tiếng anh cười, là sự hiện diện của anh trong cuộc sống thường nhật của cậu. Thước phim khép lại khi cậu kéo chiếc vali trên con đường đầy tuyết trắng, bỏ lại đằng sau hình bóng anh đơn độc.</p>
+    <p class="reveal">Hyeonjun đẩy lá bài kế tiếp tới bàn tay hẵng còn đang run rẩy của Wooje. Đầu ngón tay anh vô thức chạm nhẹ lên đầu ngón tay cậu, lạnh lẽo. Wooje giật mình rụt tay lại, cơn đau đầu tiếp tục ập tới cùng những thước phim kì lạ mới. Giữa một căn phòng xa lạ, cậu ngồi trước màn hình máy tính, không ngừng thao tác bàn phím. Giữa một căn phòng xa lạ, thời gian như ngưng đọng, chỉ còn những con tướng cùng đồ họa liên tục di chuyển và lóe sáng trên màn hình. Giữa một căn phòng xa lạ, luôn có một mái đầu bạch kim ở bên cậu, thi thoảng cậu nghe tiếng anh thở dài, thi thoảng cậu nghe giọng anh cáu gắt, thi thoảng anh gọi tên cậu với đủ các sắc thái cảm xúc khác nhau. Thước phim chuyển cảnh liên tục, đưa cậu ra khỏi căn phòng, lại đưa cậu tới những sân thi đấu, những phòng kính feedback, rồi hành lang ký túc xá, căng tin ngào ngạt mùi đồ ăn. Điểm duy nhất không thay đổi trong những khung hình ấy, là một mái đầu bạch kim, giọng anh nói, tiếng anh cười, là sự hiện diện của anh trong cuộc sống thường nhật của cậu. Thước phim khép lại khi cậu kéo chiếc vali trên con đường đầy tuyết trắng, bỏ lại đằng sau hình bóng anh đơn độc với những ánh trăng nát vụn dưới chân.</p>
 
     <div class="ornament" aria-hidden="true">✦</div>
 
   </article>
-
 
   <!-- MEMORY FILM STRIPS -->
 
@@ -1859,35 +1540,27 @@ body.effects-paused .secret-arrow {
       <div class="film-grid">
 
         <div class="film-column">
-
           <img src="film-1.jpg" alt="ON2EUS memory 1" loading="lazy" decoding="async">
           <img src="film-1.jpg" alt="" loading="lazy" decoding="async">
           <img src="film-1.jpg" alt="" loading="lazy" decoding="async">
-
         </div>
 
         <div class="film-column">
-
           <img src="film-2.jpg" alt="ON2EUS memory 2" loading="lazy" decoding="async">
           <img src="film-2.jpg" alt="" loading="lazy" decoding="async">
           <img src="film-2.jpg" alt="" loading="lazy" decoding="async">
-
         </div>
 
         <div class="film-column">
-
           <img src="film-3.jpg" alt="ON2EUS memory 3" loading="lazy" decoding="async">
           <img src="film-3.jpg" alt="" loading="lazy" decoding="async">
           <img src="film-3.jpg" alt="" loading="lazy" decoding="async">
-
         </div>
 
         <div class="film-column">
-
           <img src="film-4.jpg" alt="ON2EUS memory 4" loading="lazy" decoding="async">
           <img src="film-4.jpg" alt="" loading="lazy" decoding="async">
           <img src="film-4.jpg" alt="" loading="lazy" decoding="async">
-
         </div>
 
       </div>
@@ -1896,16 +1569,13 @@ body.effects-paused .secret-arrow {
 
   </section>
 
-
   <!-- STORY CONTINUES -->
 
   <article class="story-paper">
 
-    <div class="ornament" aria-hidden="true">
-      ✧ ─── ✧
-    </div>
+    <div class="ornament" aria-hidden="true">✧ ─── ✧</div>
 
-    <p class="reveal dialogue">“Nó là nhân duyên không thể chia cắt”</p>
+    <p class="reveal dialogue">“Nó là nhân duyên không thể chia cắt.”</p>
 
     <p class="reveal">“Anh nói cái gì vậy, tôi không hiểu gì hết.”</p>
 
@@ -1913,16 +1583,15 @@ body.effects-paused .secret-arrow {
 
     <p class="reveal">Trái với vẻ hoảng hốt của Wooje, Hyeonjun rất bình tĩnh, chỉ tay vào từng lá bài, chậm rãi cất lời, như thể đang kể một câu chuyện không phải của mình.</p>
 
-    <p class="reveal">“Kiếp đầu tiên tôi là kỵ sĩ, cậu là hoàng tử. Tôi đơn phương cậu suốt nhiều năm tháng, cuối cùng bỏ mạng nơi sa trường rồi mới biết, trái tim cậu cũng hướng về tôi.”</p>
+    <p class="reveal">“Kiếp đầu tiên tôi là kỵ sĩ, cậu là hoàng tử. Tôi đơn phương cậu suốt nhiều năm tháng, cuối cùng bỏ mạng nơi sa trường rồi mới biết trái tim cậu cũng hướng về tôi.”</p>
 
-    <p class="reveal">“Kiếp thứ hai tôi và cậu cùng là tuyển thủ thể thao điện tử, thi đấu với nhau, cùng đội rồi lại khác đội, nhưng mối quan hệ khắn khít chưa từng tách rời.”</p>
+    <p class="reveal">“Kiếp thứ hai tôi và cậu cùng là tuyển thủ thể thao điện tử, thi đấu với nhau, cùng đội rồi lại khác đội, nhưng mối quan hệ khăng khít chưa từng tách rời.”</p>
 
     <p class="reveal dialogue">“Kiếp thứ ba là kiếp này, chúng ta lại gặp nhau.”</p>
 
     <div class="ornament" aria-hidden="true">✦</div>
 
   </article>
-
 
   <!-- EVER AFTER TAROT CARD -->
 
@@ -1932,31 +1601,16 @@ body.effects-paused .secret-arrow {
 
     <div class="tarot-grid">
 
-      <button
-        type="button"
-        class="tarot-card"
-        aria-label="Reveal Ever After"
-        aria-pressed="false"
-      >
+      <button type="button" class="tarot-card" aria-label="Reveal Ever After" aria-pressed="false">
 
         <span class="tarot-inner">
 
           <span class="tarot-face tarot-back">
-            <img
-              src="tarot-back.png"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            >
+            <img src="tarot-back.png" alt="" loading="lazy" decoding="async">
           </span>
 
           <span class="tarot-face tarot-front">
-            <img
-              src="tarot-ever-after.png"
-              alt="Ever After"
-              loading="lazy"
-              decoding="async"
-            >
+            <img src="tarot-ever-after.png" alt="Ever After" loading="lazy" decoding="async">
           </span>
 
         </span>
@@ -1971,14 +1625,11 @@ body.effects-paused .secret-arrow {
 
   </section>
 
-
-  <!-- FINAL PART OF THE CURRENT SHORTFIC -->
+  <!-- FINAL PART OF THE SHORTFIC -->
 
   <article class="story-paper">
 
-    <div class="ornament" aria-hidden="true">
-      ✧ ─── ✧
-    </div>
+    <div class="ornament" aria-hidden="true">✧ ─── ✧</div>
 
     <p class="reveal">Choi Wooje khó tin nhìn Moon Hyeonjun. Mái tóc bạch kim vẫn lấp lánh phủ đầy ánh trăng. Rõ ràng trong những cơn mơ đứt quãng, kết cục của cả hai luôn là chia lìa, tan vỡ khiến cậu nhói lòng không thôi. Vậy mà anh lại tự tin nói rằng, nhân duyên của hai người là nhân duyên không thể chia cắt.</p>
 
@@ -1988,15 +1639,17 @@ body.effects-paused .secret-arrow {
 
     <p class="reveal dialogue">“Cái gì đã gọi là định mệnh, dù cậu có phủ nhận thế nào cũng vẫn sẽ xảy ra. Hẹn gặp lại, Choi Wooje.”</p>
 
+    <p class="reveal">Trước khi cánh cửa gỗ khép lại, Wooje vẫn thấy ánh mắt Hyeonjun mỉm cười dõi theo mình. Giống như ánh mắt của chàng kỵ sĩ trong mơ nhìn theo bóng lưng cậu giữa hành lang dài. Giống như ánh mắt của người tuyển thủ mặc đồng phục nhìn theo bóng lưng cậu trên con đường đầy tuyết. Mái tóc bạch kim kia vẫn lấp lánh vương ánh trăng, giống như lúc chàng kỵ sĩ kia quỳ một gối trước mặt cậu đêm trước ngày ra trận, cũng giống như lúc người tuyển thủ nọ đưa cây kem ốc quế tới tay cậu đêm luyện tập về cùng nhau. Anh nói rằng hẹn gặp lại, Choi Wooje. Choi Wooje cũng phải thừa nhận rằng, đâu đó nơi tiềm thức, bản thân cũng hy vọng vẫn còn được gặp lại anh. Hy vọng rằng ở thước phim nơi kiếp thứ ba này, cả hai đừng có một cái kết chia lìa.</p>
+
+    <p class="reveal">Trong căn phòng nhỏ vẻn vẹn hơn 30 mét vuông, Moon Hyeonjun ngồi nhìn những lá bài ngổn ngang mà Wooje để lại, mỉm cười dịu dàng. Quả nhiên ở kiếp sống nào, cậu cũng khiến anh muốn bảo vệ và chở che.</p>
+
     <div class="ornament" aria-hidden="true">✦</div>
 
   </article>
 
-
   <footer class="story-footer">
     Ever After — ON2EUS
   </footer>
-
 
   <!-- BEYOND THE ENDING -->
 
@@ -2006,34 +1659,15 @@ body.effects-paused .secret-arrow {
 
       <div class="secret-art">
 
-        <svg
-          class="secret-thread"
-          viewBox="0 0 420 190"
-          aria-hidden="true"
-        >
+        <svg class="secret-thread" viewBox="0 0 420 190" aria-hidden="true">
           <path d="M-10 130 C45 25 100 170 155 95 S240 10 285 100 S365 175 430 55"/>
         </svg>
 
-        <div
-          class="secret-particles"
-          id="secretParticles"
-          aria-hidden="true"
-        ></div>
+        <div class="secret-particles" id="secretParticles" aria-hidden="true"></div>
 
-        
-<button
-  type="button"
-  class="secret-seal"
-  id="secretSeal"
-  aria-label="Open the secret ending"
->
-  <img
-    class="secret-seal-logo"
-    src="assets/moon-thunder.png"
-    alt=""
-  >
-</button>
-
+        <button type="button" class="secret-seal" id="secretSeal" aria-label="Open the secret ending">
+          <img class="secret-seal-logo" src="assets/moon-thunder.png" alt="">
+        </button>
 
       </div>
 
@@ -2041,11 +1675,7 @@ body.effects-paused .secret-arrow {
         Beyond the Ending
       </h2>
 
-      <button
-        type="button"
-        class="secret-button"
-        id="secretButton"
-      >
+      <button type="button" class="secret-button" id="secretButton">
         FOLLOW THE RED THREAD
         <span class="secret-arrow">→</span>
       </button>
@@ -2056,91 +1686,39 @@ body.effects-paused .secret-arrow {
 
 </main>
 
+<!-- SCREEN 3 — CHIBI REUNION -->
 
-<!-- ========================================
-     SCREEN 3 — CHIBI REUNION
-========================================= -->
+<main class="final-reunion" id="final-reunion" hidden>
 
-<main
-  class="final-reunion"
-  id="final-reunion"
-  hidden
->
+  <div class="reunion-stars" id="reunionStars" aria-hidden="true"></div>
 
-  <div
-    class="reunion-stars"
-    id="reunionStars"
-    aria-hidden="true"
-  ></div>
-
-  <button
-    type="button"
-    class="reunion-stage"
-    id="reunionStage"
-    aria-label="Bring the two hearts together"
-    aria-pressed="false"
-  >
+  <button type="button" class="reunion-stage" id="reunionStage" aria-label="Bring the two hearts together" aria-pressed="false">
 
     <div class="reunion-glow"></div>
 
     <div class="reunion-heart">
 
-      <img
-        class="reunion-half reunion-left"
-        src="assets/chibi-left.png"
-        alt="The Prince"
-        loading="lazy"
-        decoding="async"
-      >
+      <img class="reunion-half reunion-left" src="assets/chibi-left.png" alt="The Prince" loading="lazy" decoding="async">
 
-      <img
-        class="reunion-half reunion-right"
-        src="assets/chibi-right.png"
-        alt="The Knight"
-        loading="lazy"
-        decoding="async"
-      >
+      <img class="reunion-half reunion-right" src="assets/chibi-right.png" alt="The Knight" loading="lazy" decoding="async">
 
     </div>
 
   </button>
 
-  
-<h2 class="reunion-title">
+  <h2 class="reunion-title">
+    <img class="ending-title-artwork" src="assets/title-desktop.png" alt="Ever After">
+  </h2>
 
-  <img
-    class="ending-title-artwork"
-    src="assets/title-desktop.png"
-    alt="Ever After"
-  >
-
-</h2>
-
-
-  <button
-    type="button"
-    class="gold-button reunion-button"
-    id="reunionButton"
-    aria-pressed="false"
-  >
+  <button type="button" class="gold-button reunion-button" id="reunionButton" aria-pressed="false">
     BRING THEM TOGETHER
   </button>
 
+  <!-- ENDING SOUNDTRACK -->
 
-  <!-- ENDING THEME -->
+  <section class="ending-soundtrack" id="endingSoundtrack" hidden>
 
-  <section
-    class="ending-soundtrack"
-    id="endingSoundtrack"
-    hidden
-  >
-
-    <div
-      class="soundtrack-ornament"
-      aria-hidden="true"
-    >
-      ✧ ─── ✦ ─── ✧
-    </div>
+    <div class="soundtrack-ornament" aria-hidden="true">✧ ─── ✦ ─── ✧</div>
 
     <div class="soundtrack-label">
       OUR ENDING THEME
@@ -2154,180 +1732,89 @@ body.effects-paused .secret-arrow {
       ĐÔNG NHI
     </div>
 
-    <button
-      type="button"
-      class="gold-button soundtrack-button"
-      id="musicButton"
-      aria-expanded="false"
-      aria-controls="musicPlayer"
-    >
+    <button type="button" class="gold-button soundtrack-button" id="musicButton" aria-expanded="false" aria-controls="musicPlayer">
       ▶ &nbsp; PLAY OUR SOUNDTRACK
     </button>
 
-    <div
-      class="soundtrack-player"
-      id="musicPlayer"
-      hidden
-    ></div>
+    <div class="soundtrack-player" id="musicPlayer" hidden></div>
 
-    <a
-      class="soundtrack-link"
-      href="https://www.youtube.com/watch?v=rCKzH0VPVMM"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <a class="soundtrack-link" href="https://www.youtube.com/watch?v=rCKzH0VPVMM" target="_blank" rel="noopener noreferrer">
       Listen on YouTube ↗
     </a>
 
   </section>
 
-
   <!-- PROJECT CREDITS -->
 
-  <footer
-    class="project-credits"
-    id="projectCredits"
-    hidden
-  >
+  <footer class="project-credits" id="projectCredits" hidden>
 
-    
-<img
-  class="credits-brand-logo"
-  src="assets/moon-thunder.png"
-  alt="ON2EUS"
->
+    <img class="credits-brand-logo" src="assets/moon-thunder.png" alt="ON2EUS">
 
-
-<div class="credits-name">
-    ON2EUS | EVER AFTER
-</div>
-
-<div style="max-width: 460px; margin: 18px auto; padding: 0 15px; font-style: italic; line-height: 1.9; letter-spacing: 0.5px;">
-    Ever After — mãi mãi về sau, tựa như lời kết của những câu chuyện cổ tích.
-    <br><br>
-    Chúng ta dù quá khứ, hiện tại hay tương lai, vĩnh viễn thuộc về nhau...
-</div>
-
-<div style="margin-top: 24px; letter-spacing: 1.5px;">
-    Project by Solaria of ZOFGK
-</div>
-
-    <div aria-hidden="true">
-      ✧
+    <div class="credits-name">
+      ON2EUS | EVER AFTER
     </div>
+
+    <div style="max-width: 460px; margin: 18px auto; padding: 0 15px; font-style: italic; line-height: 1.9; letter-spacing: 0.5px;">
+      Ever After — mãi mãi về sau, tựa như lời kết của những câu chuyện cổ tích.
+      <br><br>
+      Chúng ta dù quá khứ, hiện tại hay tương lai, vĩnh viễn thuộc về nhau...
+    </div>
+
+    <div style="margin-top: 24px; letter-spacing: 1.5px;">
+      Project by Solaria of ZOFGK
+    </div>
+
+    <div aria-hidden="true">✧</div>
 
   </footer>
 
-
-  <button
-    type="button"
-    class="return-beginning"
-    id="returnButton"
-    hidden
-  >
+  <button type="button" class="return-beginning" id="returnButton" hidden>
     ← RETURN TO THE BEGINNING
   </button>
 
 </main>
 
-
-
 <!-- CINEMATIC TRANSITION OVERLAY -->
 
-<div
-  class="ending-transition"
-  id="screenTransition"
-  aria-hidden="true"
->
-  <img
-    class="transition-logo"
-    src="assets/moon-thunder.png"
-    alt=""
-    decoding="async"
-  >
+<div class="ending-transition" id="screenTransition" aria-hidden="true">
+  <img class="transition-logo" src="assets/moon-thunder.png" alt="" decoding="async">
 </div>
 
-
-
-<!-- ========================================
-     JAVASCRIPT
-========================================= -->
+<!-- JAVASCRIPT -->
 
 <script>
 
 "use strict";
 
-
-/* ========================================
-   ELEMENTS & STATE
-======================================== */
-
-const cover =
-  document.getElementById("cover");
-
-const story =
-  document.getElementById("story");
-
-const reunion =
-  document.getElementById("final-reunion");
-
-const transition =
-  document.getElementById("screenTransition");
-
-const starlight =
-  document.getElementById("storyStarlight");
-
-const progressTrack =
-  document.getElementById("progressTrack");
-
-const progressBar =
-  document.getElementById("progressBar");
-
-const enterButton =
-  document.getElementById("enterButton");
-
-const resumeButton =
-  document.getElementById("resumeButton");
-
-const secretPortal =
-  document.getElementById("secretPortal");
-
-const secretSeal =
-  document.getElementById("secretSeal");
-
-const secretButton =
-  document.getElementById("secretButton");
-
-const reunionStage =
-  document.getElementById("reunionStage");
-
-const reunionButton =
-  document.getElementById("reunionButton");
-
-const endingSoundtrack =
-  document.getElementById("endingSoundtrack");
-
-const musicButton =
-  document.getElementById("musicButton");
-
-const musicPlayer =
-  document.getElementById("musicPlayer");
-
-const projectCredits =
-  document.getElementById("projectCredits");
-
-const returnButton =
-  document.getElementById("returnButton");
+const cover = document.getElementById("cover");
+const story = document.getElementById("story");
+const reunion = document.getElementById("final-reunion");
+const transition = document.getElementById("screenTransition");
+const starlight = document.getElementById("storyStarlight");
+const progressTrack = document.getElementById("progressTrack");
+const progressBar = document.getElementById("progressBar");
+const enterButton = document.getElementById("enterButton");
+const resumeButton = document.getElementById("resumeButton");
+const secretPortal = document.getElementById("secretPortal");
+const secretSeal = document.getElementById("secretSeal");
+const secretButton = document.getElementById("secretButton");
+const reunionStage = document.getElementById("reunionStage");
+const reunionButton = document.getElementById("reunionButton");
+const endingSoundtrack = document.getElementById("endingSoundtrack");
+const musicButton = document.getElementById("musicButton");
+const musicPlayer = document.getElementById("musicPlayer");
+const projectCredits = document.getElementById("projectCredits");
+const returnButton = document.getElementById("returnButton");
 
 const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
-const storageKey =
-  "ever-after-reading-position";
+const storageKey = "ever-after-reading-position";
 
-const storyParagraphs =
-  Array.from(story.querySelectorAll("article p"));
+const storyParagraphs = Array.from(
+  story.querySelectorAll("article p")
+);
 
 let currentScreen = "cover";
 let transitioning = false;
@@ -2344,14 +1831,11 @@ let progressFrame = 0;
 let revealObserver;
 let filmObserver;
 
-
-/* ========================================
-   HELPERS
-======================================== */
+/* HELPERS */
 
 function wait(milliseconds) {
 
-  return new Promise(function (resolve) {
+  return new Promise(function(resolve) {
 
     setTimeout(
       resolve,
@@ -2390,10 +1874,7 @@ function safeFocus(element) {
 
 }
 
-
-/* ========================================
-   READING STARLIGHT
-======================================== */
+/* STORY STARLIGHT */
 
 function initializeStoryStars() {
 
@@ -2407,13 +1888,11 @@ function initializeStoryStars() {
 
   const starCount = isMobile ? 140 : 240;
 
-  const fragment =
-    document.createDocumentFragment();
+  const fragment = document.createDocumentFragment();
 
   for (let i = 0; i < starCount; i++) {
 
-    const star =
-      document.createElement("span");
+    const star = document.createElement("span");
 
     star.className = "story-star";
 
@@ -2421,16 +1900,14 @@ function initializeStoryStars() {
 
       star.classList.add("is-dust");
 
-      const size =
-        1 + Math.random() * 2.5;
+      const size = 1 + Math.random() * 2.5;
 
       star.style.width = size + "px";
       star.style.height = size + "px";
 
     } else {
 
-      star.textContent =
-        i % 4 === 0 ? "✧" : "✦";
+      star.textContent = i % 4 === 0 ? "✧" : "✦";
 
       const size = i % 8 === 0
         ? 15 + Math.random() * 8
@@ -2440,11 +1917,8 @@ function initializeStoryStars() {
 
     }
 
-    star.style.left =
-      Math.random() * 100 + "%";
-
-    star.style.top =
-      Math.random() * 100 + "%";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
 
     star.style.setProperty(
       "--duration",
@@ -2464,34 +1938,23 @@ function initializeStoryStars() {
 
 }
 
-
-/* ========================================
-   SECRET ENDING PARTICLES
-======================================== */
+/* SECRET PARTICLES */
 
 function initializeSecretParticles() {
 
-  const container =
-    document.getElementById("secretParticles");
-
-  const fragment =
-    document.createDocumentFragment();
+  const container = document.getElementById("secretParticles");
+  const fragment = document.createDocumentFragment();
 
   for (let i = 0; i < 24; i++) {
 
-    const particle =
-      document.createElement("span");
+    const particle = document.createElement("span");
 
     particle.className = "secret-particle";
 
-    particle.textContent =
-      i % 3 === 0 ? "✧" : "✦";
+    particle.textContent = i % 3 === 0 ? "✧" : "✦";
 
-    particle.style.left =
-      Math.random() * 100 + "%";
-
-    particle.style.top =
-      Math.random() * 100 + "%";
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.top = Math.random() * 100 + "%";
 
     particle.style.setProperty(
       "--size",
@@ -2521,10 +1984,7 @@ function initializeSecretParticles() {
 
 }
 
-
-/* ========================================
-   REUNION STARS
-======================================== */
+/* REUNION STARLIGHT */
 
 function initializeReunionStars() {
 
@@ -2532,36 +1992,25 @@ function initializeReunionStars() {
 
   reunionStarsInitialized = true;
 
-  const container =
-    document.getElementById("reunionStars");
-
-  const fragment =
-    document.createDocumentFragment();
+  const container = document.getElementById("reunionStars");
+  const fragment = document.createDocumentFragment();
 
   for (let i = 0; i < 32; i++) {
 
-    const star =
-      document.createElement("span");
+    const star = document.createElement("span");
 
     star.className = "reunion-star";
 
-    star.textContent =
-      i % 3 === 0 ? "✧" : "✦";
+    star.textContent = i % 3 === 0 ? "✧" : "✦";
 
-    star.style.left =
-      Math.random() * 100 + "%";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
 
-    star.style.top =
-      Math.random() * 100 + "%";
+    star.style.fontSize = 7 + Math.random() * 13 + "px";
 
-    star.style.fontSize =
-      7 + Math.random() * 13 + "px";
+    star.style.animationDelay = -Math.random() * 4 + "s";
 
-    star.style.animationDelay =
-      -Math.random() * 4 + "s";
-
-    star.style.animationDuration =
-      2 + Math.random() * 3 + "s";
+    star.style.animationDuration = 2 + Math.random() * 3 + "s";
 
     fragment.appendChild(star);
 
@@ -2571,10 +2020,7 @@ function initializeReunionStars() {
 
 }
 
-
-/* ========================================
-   SCROLL REVEAL
-======================================== */
+/* SCROLL REVEAL */
 
 function initializeReveal() {
 
@@ -2582,15 +2028,11 @@ function initializeReveal() {
 
   revealInitialized = true;
 
-  const elements =
-    story.querySelectorAll(".reveal");
+  const elements = story.querySelectorAll(".reveal");
 
-  if (
-    reducedMotion ||
-    !("IntersectionObserver" in window)
-  ) {
+  if (reducedMotion || !("IntersectionObserver" in window)) {
 
-    elements.forEach(function (element) {
+    elements.forEach(function(element) {
 
       element.classList.add("visible");
 
@@ -2601,9 +2043,10 @@ function initializeReveal() {
   }
 
   revealObserver = new IntersectionObserver(
-    function (entries) {
 
-      entries.forEach(function (entry) {
+    function(entries) {
+
+      entries.forEach(function(entry) {
 
         if (!entry.isIntersecting) return;
 
@@ -2614,12 +2057,14 @@ function initializeReveal() {
       });
 
     },
+
     {
       threshold: 0.01
     }
+
   );
 
-  elements.forEach(function (element) {
+  elements.forEach(function(element) {
 
     element.classList.add("waiting");
 
@@ -2629,21 +2074,17 @@ function initializeReveal() {
 
 }
 
-
-/* ========================================
-   FILM STRIP OBSERVER
-======================================== */
+/* FILM STRIP OBSERVER */
 
 function initializeFilmObserver() {
 
-  const memories =
-    story.querySelectorAll(".memory-section");
+  const memories = story.querySelectorAll(".memory-section");
 
   if (reducedMotion) return;
 
   if (!("IntersectionObserver" in window)) {
 
-    memories.forEach(function (memory) {
+    memories.forEach(function(memory) {
 
       memory.classList.add("film-active");
 
@@ -2654,25 +2095,27 @@ function initializeFilmObserver() {
   }
 
   filmObserver = new IntersectionObserver(
-    function (entries) {
 
-      entries.forEach(function (entry) {
+    function(entries) {
+
+      entries.forEach(function(entry) {
 
         entry.target.classList.toggle(
           "film-active",
-          entry.isIntersecting &&
-          currentScreen === "story"
+          entry.isIntersecting && currentScreen === "story"
         );
 
       });
 
     },
+
     {
       threshold: 0.01
     }
+
   );
 
-  memories.forEach(function (memory) {
+  memories.forEach(function(memory) {
 
     filmObserver.observe(memory);
 
@@ -2680,32 +2123,24 @@ function initializeFilmObserver() {
 
 }
 
+/* TAROT FLIP */
 
-/* ========================================
-   TAROT CARD INTERACTION
-======================================== */
+document.querySelectorAll(".tarot-card").forEach(function(card) {
 
-document.querySelectorAll(".tarot-card")
-  .forEach(function (card) {
+  card.addEventListener("click", function() {
 
-    card.addEventListener("click", function () {
+    const flipped = card.classList.toggle("flipped");
 
-      const flipped =
-        card.classList.toggle("flipped");
-
-      card.setAttribute(
-        "aria-pressed",
-        String(flipped)
-      );
-
-    });
+    card.setAttribute(
+      "aria-pressed",
+      String(flipped)
+    );
 
   });
 
+});
 
-/* ========================================
-   READING PROGRESS
-======================================== */
+/* READING PROGRESS */
 
 function updateProgress() {
 
@@ -2718,15 +2153,11 @@ function updateProgress() {
   const progress = totalHeight > 0
     ? Math.min(
         1,
-        Math.max(
-          0,
-          window.scrollY / totalHeight
-        )
+        Math.max(0, window.scrollY / totalHeight)
       )
     : 1;
 
-  progressBar.style.transform =
-    "scaleX(" + progress + ")";
+  progressBar.style.transform = "scaleX(" + progress + ")";
 
 }
 
@@ -2734,22 +2165,17 @@ function requestProgress() {
 
   if (progressFrame) return;
 
-  progressFrame = requestAnimationFrame(
-    function () {
+  progressFrame = requestAnimationFrame(function() {
 
-      progressFrame = 0;
+    progressFrame = 0;
 
-      updateProgress();
+    updateProgress();
 
-    }
-  );
+  });
 
 }
 
-
-/* ========================================
-   SAVE READING POSITION
-======================================== */
+/* SAVE READING POSITION */
 
 function getSavedPosition() {
 
@@ -2799,43 +2225,36 @@ function saveReadingPosition() {
   if (window.scrollY < 100) return;
 
   let nearestIndex = 0;
-
   let nearestDistance = Infinity;
 
-  const readingLine =
-    window.innerHeight * .25;
+  const readingLine = window.innerHeight * .25;
 
-  storyParagraphs.forEach(
-    function (paragraph, index) {
+  storyParagraphs.forEach(function(paragraph, index) {
 
-      const rectangle =
-        paragraph.getBoundingClientRect();
+    const rectangle = paragraph.getBoundingClientRect();
 
-      const distance =
-        rectangle.top <= readingLine &&
-        rectangle.bottom >= readingLine
-          ? 0
-          : Math.min(
-              Math.abs(rectangle.top - readingLine),
-              Math.abs(rectangle.bottom - readingLine)
-            );
+    const distance =
+      rectangle.top <= readingLine &&
+      rectangle.bottom >= readingLine
+        ? 0
+        : Math.min(
+            Math.abs(rectangle.top - readingLine),
+            Math.abs(rectangle.bottom - readingLine)
+          );
 
-      if (distance < nearestDistance) {
+    if (distance < nearestDistance) {
 
-        nearestDistance = distance;
+      nearestDistance = distance;
 
-        nearestIndex = index;
-
-      }
+      nearestIndex = index;
 
     }
-  );
 
-  const paragraph =
-    storyParagraphs[nearestIndex];
+  });
 
-  const rectangle =
-    paragraph.getBoundingClientRect();
+  const paragraph = storyParagraphs[nearestIndex];
+
+  const rectangle = paragraph.getBoundingClientRect();
 
   const offset = Math.max(
     0,
@@ -2850,10 +2269,12 @@ function saveReadingPosition() {
 
     localStorage.setItem(
       storageKey,
+
       JSON.stringify({
         index: nearestIndex,
         offset: offset
       })
+
     );
 
   } catch (error) {}
@@ -2881,27 +2302,21 @@ function restoreReadingPosition(saved) {
 
   if (!saved) return;
 
-  const paragraph =
-    storyParagraphs[saved.index];
+  const paragraph = storyParagraphs[saved.index];
 
   if (!paragraph) return;
 
-  story.querySelectorAll(".reveal")
-    .forEach(function (element) {
+  story.querySelectorAll(".reveal").forEach(function(element) {
 
-      element.classList.add("visible");
+    element.classList.add("visible");
 
-    });
+  });
 
-  const rectangle =
-    paragraph.getBoundingClientRect();
+  const rectangle = paragraph.getBoundingClientRect();
 
   const offset = Math.max(
     0,
-    Math.min(
-      1,
-      Number(saved.offset) || 0
-    )
+    Math.min(1, Number(saved.offset) || 0)
   );
 
   const destination =
@@ -2920,17 +2335,9 @@ function restoreReadingPosition(saved) {
 
 }
 
+/* SCREEN TRANSITIONS */
 
-/* ========================================
-   CINEMATIC TRANSITION
-======================================== */
-
-async function changeScreen(
-  from,
-  to,
-  nextScreen,
-  prepareScreen
-) {
+async function changeScreen(from, to, nextScreen, prepareScreen) {
 
   if (transitioning) return;
 
@@ -2953,11 +2360,9 @@ async function changeScreen(
 
   currentScreen = nextScreen;
 
-  starlight.hidden =
-    nextScreen !== "story";
+  starlight.hidden = nextScreen !== "story";
 
-  progressTrack.hidden =
-    nextScreen !== "story";
+  progressTrack.hidden = nextScreen !== "story";
 
   scrollToTop();
 
@@ -2981,10 +2386,7 @@ async function changeScreen(
 
 }
 
-
-/* ========================================
-   ENTER STORY
-======================================== */
+/* ENTER THE STORY */
 
 async function enterStory(resume) {
 
@@ -3006,10 +2408,14 @@ async function enterStory(resume) {
   restoringPosition = Boolean(saved);
 
   await changeScreen(
+
     cover,
+
     story,
+
     "story",
-    function () {
+
+    function() {
 
       initializeStoryStars();
 
@@ -3024,6 +2430,7 @@ async function enterStory(resume) {
       }
 
     }
+
   );
 
   if (saved) {
@@ -3038,23 +2445,17 @@ async function enterStory(resume) {
 
 }
 
-enterButton.addEventListener(
-  "click",
-  function () {
+enterButton.addEventListener("click", function() {
 
-    enterStory(false);
+  enterStory(false);
 
-  }
-);
+});
 
-resumeButton.addEventListener(
-  "click",
-  function () {
+resumeButton.addEventListener("click", function() {
 
-    enterStory(true);
+  enterStory(true);
 
-  }
-);
+});
 
 if (getSavedPosition()) {
 
@@ -3062,10 +2463,7 @@ if (getSavedPosition()) {
 
 }
 
-
-/* ========================================
-   OPEN SECRET ENDING
-======================================== */
+/* OPEN SECRET ENDING */
 
 async function openSecretEnding() {
 
@@ -3080,6 +2478,7 @@ async function openSecretEnding() {
   secretPortal.classList.add("is-opening");
 
   secretButton.disabled = true;
+
   secretSeal.disabled = true;
 
   clearSavedPosition();
@@ -3087,21 +2486,25 @@ async function openSecretEnding() {
   await wait(1200);
 
   await changeScreen(
+
     story,
+
     reunion,
+
     "reunion",
-    function () {
+
+    function() {
 
       initializeReunionStars();
 
-      story.querySelectorAll(".memory-section")
-        .forEach(function (memory) {
+      story.querySelectorAll(".memory-section").forEach(function(memory) {
 
-          memory.classList.remove("film-active");
+        memory.classList.remove("film-active");
 
-        });
+      });
 
     }
+
   );
 
   clearSavedPosition();
@@ -3120,10 +2523,7 @@ secretButton.addEventListener(
   openSecretEnding
 );
 
-
-/* ========================================
-   SOUNDTRACK PLAYER
-======================================== */
+/* SOUNDTRACK PLAYER */
 
 function stopSoundtrack() {
 
@@ -3133,8 +2533,7 @@ function stopSoundtrack() {
 
   musicPlaying = false;
 
-  musicButton.textContent =
-    "▶  PLAY OUR SOUNDTRACK";
+  musicButton.textContent = "▶  PLAY OUR SOUNDTRACK";
 
   musicButton.setAttribute(
     "aria-expanded",
@@ -3145,8 +2544,7 @@ function stopSoundtrack() {
 
 function playSoundtrack() {
 
-  const iframe =
-    document.createElement("iframe");
+  const iframe = document.createElement("iframe");
 
   iframe.src =
     "https://www.youtube-nocookie.com/embed/rCKzH0VPVMM?autoplay=1&playsinline=1&rel=0";
@@ -3168,8 +2566,7 @@ function playSoundtrack() {
 
   musicPlaying = true;
 
-  musicButton.textContent =
-    "■  CLOSE SOUNDTRACK";
+  musicButton.textContent = "■  CLOSE SOUNDTRACK";
 
   musicButton.setAttribute(
     "aria-expanded",
@@ -3178,27 +2575,21 @@ function playSoundtrack() {
 
 }
 
-musicButton.addEventListener(
-  "click",
-  function () {
+musicButton.addEventListener("click", function() {
 
-    if (musicPlaying) {
+  if (musicPlaying) {
 
-      stopSoundtrack();
+    stopSoundtrack();
 
-    } else {
+  } else {
 
-      playSoundtrack();
-
-    }
+    playSoundtrack();
 
   }
-);
 
+});
 
-/* ========================================
-   CHIBI REUNION INTERACTION
-======================================== */
+/* CHIBI REUNION */
 
 function toggleReunion() {
 
@@ -3209,8 +2600,7 @@ function toggleReunion() {
 
   clearTimeout(soundtrackTimer);
 
-  const joined =
-    reunion.classList.toggle("is-joined");
+  const joined = reunion.classList.toggle("is-joined");
 
   reunionButton.textContent = joined
     ? "REPLAY"
@@ -3228,22 +2618,17 @@ function toggleReunion() {
 
   if (joined) {
 
-    soundtrackTimer = setTimeout(
-      function () {
+    soundtrackTimer = setTimeout(function() {
 
-        if (
-          !reunion.classList.contains("is-joined")
-        ) return;
+      if (!reunion.classList.contains("is-joined")) return;
 
-        endingSoundtrack.hidden = false;
+      endingSoundtrack.hidden = false;
 
-        projectCredits.hidden = false;
+      projectCredits.hidden = false;
 
-        returnButton.hidden = false;
+      returnButton.hidden = false;
 
-      },
-      reducedMotion ? 0 : 2500
-    );
+    }, reducedMotion ? 0 : 2500);
 
   } else {
 
@@ -3271,40 +2656,31 @@ reunionButton.addEventListener(
   toggleReunion
 );
 
+/* RETURN TO THE BEGINNING */
 
-/* ========================================
-   RETURN TO THE BEGINNING
-======================================== */
+returnButton.addEventListener("click", async function() {
 
-returnButton.addEventListener(
-  "click",
-  async function () {
+  if (transitioning) return;
 
-    if (transitioning) return;
+  transitioning = true;
 
-    transitioning = true;
+  clearTimeout(soundtrackTimer);
 
-    clearTimeout(soundtrackTimer);
+  stopSoundtrack();
 
-    stopSoundtrack();
+  clearSavedPosition();
 
-    clearSavedPosition();
+  transition.classList.add("is-visible");
 
-    transition.classList.add("is-visible");
+  reunion.classList.add("screen-leaving");
 
-    reunion.classList.add("screen-leaving");
+  await wait(1500);
 
-    await wait(1500);
+  window.location.reload();
 
-    window.location.reload();
+});
 
-  }
-);
-
-
-/* ========================================
-   PERFORMANCE & PAGE VISIBILITY
-======================================== */
+/* PERFORMANCE & VISIBILITY */
 
 function updateVisibility() {
 
@@ -3326,19 +2702,15 @@ document.addEventListener(
   updateVisibility
 );
 
-window.addEventListener(
-  "scroll",
-  function () {
+window.addEventListener("scroll", function() {
 
-    requestProgress();
+  requestProgress();
 
-    scheduleSave();
+  scheduleSave();
 
-  },
-  {
-    passive: true
-  }
-);
+}, {
+  passive: true
+});
 
 window.addEventListener(
   "resize",
@@ -3355,20 +2727,14 @@ window.addEventListener(
   saveReadingPosition
 );
 
-story.querySelectorAll("img")
-  .forEach(function (image) {
+story.querySelectorAll("img").forEach(function(image) {
 
-    image.addEventListener(
-      "load",
-      requestProgress
-    );
+  image.addEventListener(
+    "load",
+    requestProgress
+  );
 
-  });
-
-
-/* ========================================
-   INITIALIZATION
-======================================== */
+});
 
 initializeSecretParticles();
 
@@ -3378,14 +2744,18 @@ updateVisibility();
 
 </script>
 
-
 <script>
+
+/* STORY RETURN BUTTON */
 
 const storyBackButton = document.createElement("button");
 
 storyBackButton.id = "storyBackButton";
+
 storyBackButton.className = "story-back-button";
+
 storyBackButton.type = "button";
+
 storyBackButton.textContent = "← RETURN TO THE BEGINNING";
 
 document.getElementById("story").prepend(storyBackButton);
@@ -3397,29 +2767,39 @@ storyBackButton.addEventListener("click", async () => {
   saveReadingPosition();
 
   await changeScreen(
+
     story,
+
     cover,
+
     "cover",
+
     () => {
+
       resumeButton.hidden = !getSavedPosition();
+
     }
+
   );
 
 });
 
 </script>
 
-
 <script>
 
+/* AUTOMATIC ENDING TITLE CROPPING */
+
 const endingTitle = document.querySelector(".reunion-title");
+
 const endingTitleImage = new Image();
 
-endingTitleImage.onload = function () {
+endingTitleImage.onload = function() {
 
   const canvas = document.createElement("canvas");
 
   canvas.width = endingTitleImage.naturalWidth;
+
   canvas.height = endingTitleImage.naturalHeight;
 
   const ctx = canvas.getContext("2d");
@@ -3427,28 +2807,40 @@ endingTitleImage.onload = function () {
   ctx.drawImage(endingTitleImage, 0, 0);
 
   const pixels = ctx.getImageData(
-    0, 0, canvas.width, canvas.height
+    0,
+    0,
+    canvas.width,
+    canvas.height
   ).data;
 
   let left = canvas.width;
+
   let right = -1;
+
   let top = canvas.height;
+
   let bottom = -1;
 
   for (let y = 0; y < canvas.height; y++) {
+
     for (let x = 0; x < canvas.width; x++) {
 
-      const alpha =
-        pixels[(y * canvas.width + x) * 4 + 3];
+      const alpha = pixels[(y * canvas.width + x) * 4 + 3];
 
       if (alpha > 0) {
+
         left = Math.min(left, x);
+
         right = Math.max(right, x);
+
         top = Math.min(top, y);
+
         bottom = Math.max(bottom, y);
+
       }
 
     }
+
   }
 
   if (right < left || bottom < top) return;
@@ -3456,20 +2848,27 @@ endingTitleImage.onload = function () {
   const cropped = document.createElement("canvas");
 
   cropped.width = right - left + 1;
+
   cropped.height = bottom - top + 1;
 
   cropped.getContext("2d").drawImage(
     canvas,
-    left, top,
-    cropped.width, cropped.height,
-    0, 0,
-    cropped.width, cropped.height
+    left,
+    top,
+    cropped.width,
+    cropped.height,
+    0,
+    0,
+    cropped.width,
+    cropped.height
   );
 
   const img = document.createElement("img");
 
   img.src = cropped.toDataURL("image/png");
+
   img.alt = "Ever After";
+
   img.className = "ending-title-artwork";
 
   endingTitle.replaceChildren(img);
@@ -3477,13 +2876,12 @@ endingTitleImage.onload = function () {
 };
 
 if (endingTitle) {
-  endingTitleImage.src =
-    "assets/Title_EVER_AFTER_MOBILE.png";
+
+  endingTitleImage.src = "assets/Title_EVER_AFTER_MOBILE.png";
+
 }
 
 </script>
 
 </body>
-
-
 </html>
